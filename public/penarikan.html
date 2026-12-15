@@ -1,0 +1,2960 @@
+<!doctype html><html lang="id"><head>
+  <link rel="icon" href="/assets/favicon.ico?v=20261213" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261213">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261213">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261213">
+  <meta name="theme-color" content="#05070b">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f6ff"><meta name="robots" content="noindex,nofollow"><title>Penarikan Saldo | ArulzXD Pay</title><link rel="stylesheet" href="/assets/axp-aurora-theme.css"><style>
+    body {
+      background-color: #FAF9F2;
+      color: #000000;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      background-image: radial-gradient(#00000018 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .neo-rect {
+      border: 3px solid #000000;
+      box-shadow: 6px 6px 0px #000000;
+      border-radius: 0px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .neo-box {
+      background-color: #FFFFFF;
+      border: 3px solid #000000;
+      box-shadow: 5px 5px 0px #000000;
+      border-radius: 0px;
+    }
+
+    .neo-btn-rect {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      border-radius: 0px;
+      transition: all 0.12s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .neo-btn-rect:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5.5px 5.5px 0px #000000;
+    }
+
+    .neo-btn-rect:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    .cyber-swal {
+      border: 3px solid #000000 !important;
+      border-radius: 0px !important;
+      box-shadow: 6px 6px 0px #000000 !important;
+      background: #FAF9F2 !important;
+      color: #000000 !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (hover: none) {
+      .neo-btn-rect:hover,
+      .neo-rect:hover,
+      .neo-box:hover {
+        transform: none;
+      }
+    }
+  
+/* Aurora payout controls */
+.payout-tab{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px}
+.payout-tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#withdrawForm select,#withdrawForm input{width:100%;min-height:48px;border:1px solid rgba(132,146,220,.32);border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(239,243,255,.94));color:#26345b;font-weight:700;outline:none;box-shadow:0 5px 18px rgba(83,94,180,.06);transition:border-color .2s,box-shadow .2s}
+#withdrawForm select{appearance:none;-webkit-appearance:none;padding-right:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237c6ee6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),linear-gradient(135deg,rgba(255,255,255,.96),rgba(239,243,255,.94));background-repeat:no-repeat;background-position:right 14px center;background-size:18px,auto}
+#withdrawForm select:focus,#withdrawForm input:focus{border-color:#8b7cf6;box-shadow:0 0 0 4px rgba(139,124,246,.13)}
+#withdrawForm select:invalid{color:#7b849e}
+#bankOtherName[hidden]{display:none}
+#withdrawAllBtn{min-height:48px;border-radius:14px!important}
+#withdrawAllBtn.is-active{background:linear-gradient(110deg,#e9f1ff,#e4f8f1)!important;border-color:rgba(102,141,244,.45)!important;color:#2b4785!important}
+</style>
+<style id="arulzxd-neo-refresh">
+    :root {
+      --neo-ink: #171717;
+      --neo-paper: #f5f1e5;
+      --neo-green: #087653;
+      --neo-line: 3px solid var(--neo-ink);
+    }
+
+    body {
+      background: var(--neo-paper) !important;
+      color: var(--neo-ink);
+    }
+
+    .neo-rect,
+    .neo-box {
+      border: 3px solid var(--neo-ink) !important;
+      box-shadow: 5px 5px 0 var(--neo-ink) !important;
+      border-radius: 12px !important;
+    }
+
+    .neo-btn-rect {
+      border: 3px solid var(--neo-ink) !important;
+      box-shadow: 4px 4px 0 var(--neo-ink) !important;
+      border-radius: 8px !important;
+      transition: transform .12s, box-shadow .12s;
+    }
+
+    .neo-btn-rect:active {
+      transform: translate(3px, 3px) !important;
+      box-shadow: 1px 1px 0 var(--neo-ink) !important;
+    }
+
+    input,
+    textarea {
+      border-radius: 7px !important;
+    }
+
+    .neo-select-shell {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .neo-select-shell.is-open {
+      z-index: 60;
+    }
+
+    .neo-select-native {
+      position: absolute !important;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .neo-select-trigger {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      background: #fff;
+      border: 3px solid #171717;
+      box-shadow: 3px 3px 0 #171717;
+      border-radius: 7px;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .1s, box-shadow .1s, background-color .12s;
+      color: #171717;
+    }
+
+    .neo-select-trigger:hover:not(:disabled) {
+      background: #fffdf5;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #171717;
+    }
+
+    .neo-select-shell.is-open .neo-select-trigger {
+      background: #ffdf4f;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 #171717;
+    }
+
+    .neo-select-trigger:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .neo-select-trigger-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .neo-select-trigger-arrow {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: #171717;
+      color: #ffdf4f;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 1;
+      transition: transform .16s ease;
+    }
+
+    .neo-select-shell.is-open .neo-select-trigger-arrow {
+      transform: rotate(180deg);
+    }
+
+    .neo-select-portal-menu {
+      position: fixed;
+      z-index: 99999;
+      box-sizing: border-box;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      background: #fff;
+      border: 3px solid #171717;
+      box-shadow: 6px 6px 0 #171717;
+      border-radius: 9px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .neo-select-portal-menu[hidden] {
+      display: none !important;
+    }
+
+    .neo-select-group-label {
+      padding: 6px 10px 3px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #525252;
+    }
+
+    .neo-select-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 11px;
+      text-align: left;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: #171717;
+      cursor: pointer;
+      transition: background-color .1s, border-color .1s;
+    }
+
+    .neo-select-option[aria-selected="true"] {
+      background: #ffdf4f;
+      border-color: #171717;
+      font-weight: 900;
+    }
+
+    .neo-select-option[aria-selected="true"]::after {
+      content: ""; width:14px; height:14px; border-radius:50%; background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23203f68%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m5 12 4 4L19 6%22/%3E%3C/svg%3E'); background-size:contain;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .neo-select-option:hover:not(:disabled),
+    .neo-select-option:focus-visible:not(:disabled) {
+      background: #c8f2e2;
+      border-color: #171717;
+      outline: none;
+    }
+
+    .neo-select-option:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      .neo-select-trigger {
+        padding: 9px 11px;
+        font-size: 12px;
+      }
+
+      .neo-select-option {
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .neo-rect,
+      .neo-box {
+        box-shadow: 3px 3px 0 var(--neo-ink) !important;
+      }
+    }
+  </style>
+<style id="arulzxd-smooth-ui">
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      animation: axpPageIn .22s ease-out;
+    }
+
+    @keyframes axpPageIn {
+      from {
+        opacity: .88;
+        transform: translateY(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    button,
+    a,
+    [role="button"],
+    input,
+    select,
+    textarea {
+      transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+    }
+
+    button:not(:disabled):active,
+    [role="button"]:active {
+      transform: translateY(1px);
+    }
+
+    .neo-rect,
+    .neo-box,
+    .panel,
+    .card,
+    .stat-card {
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #087653;
+      outline-offset: 2px;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #087653;
+      outline-offset: 3px;
+    }
+
+    @media (hover: hover) {
+      .neo-rect:hover,
+      .neo-box:hover,
+      .panel:hover,
+      .card:hover,
+      .stat-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body {
+        animation: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+<style id="axp-aurora-self-contained">
+    /* ArulzXD Pay Aurora UI */
+    :root {
+      --aurora-ink: #14223f;
+      --aurora-green: #00a86b;
+      --aurora-mint: #baf5dc;
+      --aurora-surface: rgba(255, 255, 255, .82);
+      --aurora-muted: #68758a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 8% 4%, rgba(115, 245, 197, .22), transparent 36%),
+        radial-gradient(ellipse at 92% 18%, rgba(139, 151, 255, .20), transparent 34%),
+        linear-gradient(145deg, #f7f9ff 0%, #f2f6ff 48%, #f7fffb 100%) !important;
+      color: #17243d !important;
+      padding-bottom: 115px !important;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -1;
+      pointer-events: none;
+      background: conic-gradient(from 110deg at 50% 50%, rgba(0, 168, 107, .08), rgba(130, 112, 255, .09), rgba(78, 196, 255, .08), rgba(0, 168, 107, .08));
+      filter: blur(55px);
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      from {
+        transform: translate3d(-2%, 1%, 0) rotate(-5deg);
+      }
+
+      to {
+        transform: translate3d(2%, -1%, 0) rotate(8deg);
+      }
+    }
+
+    .axp-header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 22px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .axp-brand {
+      font-size: 19px;
+      font-weight: 950;
+      color: #182b4c;
+      text-decoration: none;
+    }
+
+    .axp-brand b {
+      color: #00a86b;
+    }
+
+    .axp-eyebrow {
+      font-size: 10px;
+      letter-spacing: .15em;
+      font-weight: 900;
+      color: #07875b;
+    }
+
+    .axp-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 22px 130px;
+    }
+
+    .axp-hero {
+      padding: 28px 0 18px;
+    }
+
+    .axp-hero h1 {
+      font-size: clamp(27px, 5vw, 46px);
+      line-height: 1.08;
+      max-width: 760px;
+      color: #152746;
+      margin: 10px 0;
+    }
+
+    .axp-hero p,
+    .muted {
+      color: #68758a;
+      line-height: 1.65;
+    }
+
+    .axp-panel,
+    .surface,
+    .doc-content .surface,
+    .panel {
+      background: rgba(255, 255, 255, .82) !important;
+      border: 1px solid rgba(176, 194, 220, .55) !important;
+      border-radius: 24px !important;
+      box-shadow: 0 14px 42px rgba(37, 64, 108, .07) !important;
+      backdrop-filter: blur(18px);
+      padding: 22px;
+      margin: 18px 0;
+    }
+
+    .axp-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .plan-card {
+      padding: 22px;
+      border-radius: 23px;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(172, 193, 222, .6);
+      box-shadow: 0 12px 32px rgba(42, 70, 110, .07);
+      display: flex;
+      flex-direction: column;
+      min-height: 340px;
+    }
+
+    .plan-card.featured {
+      border: 1px solid rgba(0, 168, 107, .48);
+      box-shadow: 0 18px 42px rgba(0, 168, 107, .12);
+    }
+
+    .plan-card h2 {
+      font-size: 20px;
+      margin: 0 0 8px;
+      color: #172b4b;
+    }
+
+    .plan-card p {
+      color: #6d7b90;
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 62px;
+    }
+
+    .plan-price {
+      font-size: 30px;
+      font-weight: 950;
+      color: #00a86b;
+      margin-top: 10px;
+    }
+
+    .plan-card ul {
+      padding-left: 18px;
+      color: #4e5e74;
+      font-size: 13px;
+      line-height: 1.9;
+      flex: 1;
+    }
+
+    .plan-card .axp-btn {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .axp-btn {
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #00a86b, #35c99b);
+      color: #fff;
+      padding: 12px 17px;
+      font-weight: 850;
+      box-shadow: 0 8px 18px rgba(0, 168, 107, .2);
+      cursor: pointer;
+    }
+
+    .axp-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .axp-btn.secondary {
+      background: #eaf0fb;
+      color: #30425f;
+      box-shadow: none;
+    }
+
+    .axp-btn.danger {
+      background: #fff0f0;
+      color: #b52d3c;
+      box-shadow: none;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .checkout-qr {
+      width: min(300px, 100%);
+      border-radius: 18px;
+      padding: 12px;
+      background: white;
+      box-shadow: 0 8px 24px rgba(20, 40, 70, .1);
+    }
+
+    .checkout-total {
+      font-size: 32px;
+      font-weight: 950;
+      color: #00a86b;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 99px;
+      background: #fff5d9;
+      color: #936a00;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .status-pill.success {
+      background: #e4f9ef;
+      color: #087653;
+    }
+
+    .order-row {
+      padding: 13px 0;
+      border-bottom: 1px solid #e7edf5;
+      font-size: 13px;
+      font-weight: 750;
+      color: #40516b;
+    }
+
+    @media (max-width: 620px) {
+      .axp-header {
+        padding: 17px 16px 4px;
+      }
+
+      .axp-main {
+        padding: 15px 14px 125px;
+      }
+
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Project analytics and merchant cards */
+    .neo-rect,
+    .neo-box,
+    .stat-card,
+    .merchant-connected-card {
+      border-radius: 22px !important;
+      border: 1px solid rgba(173, 194, 222, .58) !important;
+      box-shadow: 0 12px 32px rgba(35, 63, 104, .075) !important;
+      overflow: hidden;
+    }
+
+    .neo-rect.bg-neoCyan,
+    .neo-rect.bg-neoYellow,
+    .neo-rect.bg-neoGreen {
+      background: linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(222, 250, 239, .9)) !important;
+      color: #172b4b !important;
+    }
+
+    .neo-rect.bg-white {
+      background: rgba(255, 255, 255, .86) !important;
+    }
+
+    /* Aurora Gradient — self-contained page theme */
+    :root {
+      --ax-ink: #12213b;
+      --ax-muted: #64748b;
+      --ax-glass: rgba(255, 255, 255, .82);
+      --ax-line: rgba(148, 163, 184, .22);
+      --ax-blue: #2563eb;
+      --ax-teal: #0d9488;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+      color: #14213d !important;
+      background: linear-gradient(125deg, #edf5ff, #f5f2ff 42%, #e9fbf7, #f7f9ff) !important;
+      background-size: 300% 300% !important;
+      animation: auroraFlow 24s ease-in-out infinite !important;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes auroraFlow {
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(91, 150, 255, .22), transparent 38%),
+        radial-gradient(ellipse at 85% 15%, rgba(164, 116, 255, .19), transparent 35%),
+        radial-gradient(ellipse at 55% 85%, rgba(45, 212, 191, .17), transparent 38%);
+      filter: blur(28px);
+      animation: auroraGlow 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraGlow {
+      from {
+        transform: translate3d(-2%, 0, 0) scale(1);
+      }
+
+      to {
+        transform: translate3d(2%, 2%, 0) scale(1.08);
+      }
+    }
+
+    header {
+      background: rgba(255, 255, 255, .82) !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(148, 163, 184, .22) !important;
+      box-shadow: 0 8px 30px rgba(34, 57, 92, .06) !important;
+      backdrop-filter: blur(18px);
+    }
+
+    .neo-rect,
+    .neo-box {
+      border: 1px solid rgba(148, 163, 184, .22) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 14px 40px rgba(34, 57, 92, .08) !important;
+    }
+
+    .neo-btn-rect {
+      border: 1px solid rgba(37, 99, 235, .2) !important;
+      border-radius: 14px !important;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .12) !important;
+    }
+
+    .bg-neoYellow {
+      background: #e9f1ff !important;
+    }
+
+    .bg-neoCyan {
+      background: #e6f7ff !important;
+    }
+
+    .bg-neoGreen {
+      background: #dcf8ef !important;
+    }
+
+    .text-black {
+      color: #14213d !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+
+    .skiptranslate {
+      display: none !important;
+    }
+  </style>
+<style id="axp-standalone-shell">
+    /* Standalone Aurora shell: header brand-left, menu button-right, right-side full-height drawer. */
+    :root {
+      --axp-shell-ink: #162541;
+      --axp-shell-muted: #71809a;
+      --axp-shell-line: rgba(135, 157, 194, .24);
+      --axp-shell-violet: #7568e8;
+      --axp-shell-cyan: #40bed0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-left: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    .axp-topbar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 1000 !important;
+      width: 100% !important;
+      min-height: 72px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+      padding: 12px clamp(16px, 4vw, 42px) !important;
+      margin: 0 !important;
+      background: rgba(249, 252, 255, .82) !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--axp-shell-line) !important;
+      box-shadow: 0 8px 30px rgba(28, 49, 83, .07) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+    }
+
+    .axp-top-brand {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 11px !important;
+      min-width: 0 !important;
+      text-decoration: none !important;
+      color: var(--axp-shell-ink) !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      letter-spacing: -.04em !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .axp-top-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #7165e9, #3bbdce);
+      color: #fff;
+      font-size: 21px;
+      font-weight: 950;
+      box-shadow: 0 8px 20px rgba(91, 105, 214, .24);
+    }
+
+    .axp-top-wordmark b {
+      color: #238f9e !important;
+    }
+
+    .axp-menu-toggle {
+      position: absolute !important;
+      left: auto !important;
+      right: clamp(16px, 4vw, 42px) !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      z-index: 1001 !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 1px solid rgba(125, 145, 184, .28) !important;
+      border-radius: 14px !important;
+      background: rgba(255, 255, 255, .94) !important;
+      color: #263958 !important;
+      box-shadow: 0 7px 20px rgba(30, 55, 92, .10) !important;
+      cursor: pointer !important;
+    }
+
+    .axp-menu-toggle span {
+      display: block !important;
+      width: 19px !important;
+      height: 2px !important;
+      border-radius: 4px !important;
+      background: currentColor !important;
+      transition: transform .2s, opacity .2s !important;
+    }
+
+    .axp-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 3px 0 24px;
+      border-bottom: 1px solid var(--axp-shell-line);
+    }
+
+    .axp-drawer-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--axp-shell-ink);
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .axp-drawer-title b {
+      display: block;
+      color: #238f9e;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .axp-drawer-nav {
+      display: grid;
+      gap: 7px;
+      padding: 22px 0 18px;
+    }
+
+    .axp-nav-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #edf2ff;
+      color: #5d5bd1;
+      font-size: 20px;
+      font-weight: 850;
+    }
+
+    .axp-nav-arrow {
+      margin-left: auto;
+      color: #98a5ba;
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .axp-translate-loading {
+      display: block;
+      color: var(--axp-shell-muted);
+      font-size: 12px;
+      padding: 10px 0;
+    }
+
+    body > .skiptranslate {
+      display: none !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+
+    .goog-tooltip,
+    .goog-tooltip:hover {
+      display: none !important;
+    }
+
+    .axp-drawer-bottom {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 22px;
+      color: #8996aa;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .axp-online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #27bf91;
+      box-shadow: 0 0 0 4px rgba(39, 191, 145, .12);
+    }
+
+    body .axp-main,
+    body main {
+      padding-bottom: 38px !important;
+    }
+  </style>
+<style id="axp-aurora-contrast-fixes">
+    /* Neo Aurora Gradient — light, balanced, high-contrast */
+    :root {
+      color-scheme: light;
+      --axp-ink: #192f50;
+      --axp-body: #344b68;
+      --axp-muted: #687d98;
+      --axp-line: rgba(121, 151, 193, .25);
+      --axp-shadow: 0 15px 40px rgba(46, 73, 119, .10);
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      max-width: 100%;
+      min-height: 100vh;
+      padding-bottom: 1px !important;
+      overflow-x: clip;
+      color: var(--axp-body) !important;
+      background: linear-gradient(132deg, #eaf6ff 0%, #f3efff 43%, #e8fbf7 76%, #f5f9ff 100%) !important;
+      background-attachment: fixed !important;
+      font-family: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: -18%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(78, 183, 255, .28), transparent 36%),
+        radial-gradient(ellipse at 84% 14%, rgba(169, 126, 255, .25), transparent 34%),
+        radial-gradient(ellipse at 56% 84%, rgba(75, 218, 185, .24), transparent 38%),
+        conic-gradient(from 135deg at 48% 52%, rgba(94, 187, 255, .08), rgba(167, 131, 255, .1), rgba(77, 218, 188, .1), rgba(94, 187, 255, .08));
+      filter: blur(42px);
+      animation: axpAuroraFlow 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes axpAuroraFlow {
+      0% {
+        transform: translate3d(-1.5%, 1%, 0) rotate(-3deg) scale(.98);
+      }
+
+      100% {
+        transform: translate3d(1.5%, -1%, 0) rotate(5deg) scale(1.04);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body:before {
+        animation: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body main,
+    body .page {
+      color: var(--axp-body) !important;
+    }
+
+    body main h1,
+    body main h2,
+    body main h3,
+    body main h4,
+    body .page h1,
+    body .page h2,
+    body .page h3,
+    body .page h4 {
+      color: var(--axp-ink) !important;
+      text-shadow: none !important;
+    }
+
+    body main p,
+    body main li,
+    body main label,
+    body .page p,
+    body .page li,
+    body .page label {
+      color: #405671;
+    }
+
+    body main .text-white,
+    body .page .text-white,
+    body main .text-slate-100,
+    body main .text-slate-200,
+    body main .text-gray-100,
+    body main .text-gray-200 {
+      color: #263d5b !important;
+    }
+
+    body button.text-white,
+    body a.text-white,
+    body .neo-btn-rect.text-white,
+    body .axp-btn.text-white {
+      color: #fff !important;
+    }
+
+    body .text-slate-500,
+    body .text-slate-600,
+    body .text-slate-700,
+    body .text-gray-500,
+    body .text-gray-600,
+    body .text-gray-700 {
+      color: #5c708b !important;
+    }
+
+    body .bg-neoBg {
+      background: #f1f6ff !important;
+      color: #263b59 !important;
+    }
+
+    body .bg-neoYellow {
+      background: #eaf1ff !important;
+      color: #1d3555 !important;
+    }
+
+    body .bg-neoCyan {
+      background: #e4f7ff !important;
+      color: #1d3a58 !important;
+    }
+
+    body .bg-neoGreen {
+      background: #e0f8ef !important;
+      color: #174b43 !important;
+    }
+
+    body .bg-neoPurple {
+      background: #eeeaff !important;
+      color: #34345e !important;
+    }
+
+    body .bg-neoPink {
+      background: #ffe9f2 !important;
+      color: #74364f !important;
+    }
+
+    body .bg-black {
+      background: #1c2b46 !important;
+      color: #fff !important;
+    }
+
+    body .neo-rect,
+    body .neo-box,
+    body .card,
+    body .panel,
+    body .axp-panel,
+    body .surface,
+    body .stat-card,
+    body .glass-card {
+      border: 1px solid rgba(133, 159, 201, .30) !important;
+      border-radius: 22px !important;
+      box-shadow: var(--axp-shadow), 0 2px 8px rgba(255, 255, 255, .7) inset !important;
+      backdrop-filter: blur(17px);
+      -webkit-backdrop-filter: blur(17px);
+      background: linear-gradient(140deg, rgba(255, 255, 255, .94), rgba(239, 247, 255, .88)) !important;
+      color: #243a59 !important;
+    }
+
+    body .neo-rect *,
+    body .neo-box *,
+    body .card *,
+    body .panel *,
+    body .axp-panel *,
+    body .surface *,
+    body .stat-card *,
+    body .glass-card * {
+      text-shadow: none !important;
+    }
+
+    body .neo-btn-rect,
+    body .axp-btn {
+      border: 1px solid rgba(78, 125, 194, .25) !important;
+      border-radius: 13px !important;
+      box-shadow: 0 8px 20px rgba(64, 103, 165, .14) !important;
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    }
+
+    body .neo-btn-rect:hover,
+    body .axp-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.025);
+    }
+
+    body input,
+    body select,
+    body textarea {
+      max-width: 100%;
+      color: #243a59 !important;
+      background: rgba(255, 255, 255, .96) !important;
+      border-color: rgba(126, 153, 193, .42) !important;
+    }
+
+    body input::placeholder,
+    body textarea::placeholder {
+      color: #8392a8 !important;
+      opacity: 1;
+    }
+
+    body input:focus,
+    body select:focus,
+    body textarea:focus {
+      outline: 3px solid rgba(92, 150, 238, .20) !important;
+      border-color: #6a9be9 !important;
+    }
+
+    img,
+    svg,
+    canvas,
+    video {
+      max-width: 100%;
+    }
+
+    /* Header and right-side drawer: half of the viewport */
+    .axp-topbar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 9000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      min-height: 78px !important;
+      padding: 12px clamp(16px, 3vw, 32px) !important;
+      background: rgba(255, 255, 255, .82) !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(130, 155, 196, .22) !important;
+      box-shadow: 0 8px 26px rgba(44, 67, 111, .07) !important;
+      backdrop-filter: blur(20px) !important;
+    }
+
+    .axp-top-brand {
+      color: #1c3151 !important;
+      text-decoration: none !important;
+    }
+
+    .axp-top-brand b {
+      color: #248eaa !important;
+    }
+
+    .axp-menu-toggle {
+      position: relative !important;
+      inset: auto 0 auto auto !important;
+      transform: none !important;
+      z-index: 9002 !important;
+      flex: 0 0 46px !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      margin-left: auto !important;
+      border: 1px solid rgba(124, 150, 192, .3) !important;
+      border-radius: 15px !important;
+      background: #fff !important;
+      color: #263c5a !important;
+      box-shadow: 0 7px 20px rgba(40, 65, 109, .1) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+    }
+
+    .axp-menu-toggle span {
+      display: block !important;
+      width: 19px !important;
+      height: 2px !important;
+      border-radius: 4px !important;
+      background: currentColor !important;
+    }
+
+    .axp-sidebar,
+    #axpRightDrawer {
+      position: fixed !important;
+      inset: 0 0 0 auto !important;
+      left: auto !important;
+      right: 0 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      width: 50vw !important;
+      max-width: 50% !important;
+      min-width: 0 !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      z-index: 1000001 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      margin: 0 !important;
+      padding: calc(18px + env(safe-area-inset-top)) clamp(13px, 2.2vw, 25px) calc(20px + env(safe-area-inset-bottom)) !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+      border: 0 !important;
+      border-left: 1px solid rgba(128, 151, 194, .28) !important;
+      border-radius: 0 !important;
+      background: linear-gradient(155deg, rgba(250, 253, 255, .985), rgba(241, 247, 255, .985) 52%, rgba(235, 252, 249, .985)) !important;
+      box-shadow: -22px 0 66px rgba(20, 38, 73, .2) !important;
+      backdrop-filter: blur(24px) !important;
+      transform: translate3d(105%, 0, 0) !important;
+      visibility: hidden !important;
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility .3s !important;
+    }
+
+    body.axp-sidebar-open .axp-sidebar,
+    body.axp-sidebar-open #axpRightDrawer {
+      transform: translate3d(0, 0, 0) !important;
+      visibility: visible !important;
+    }
+
+    .axp-sidebar-scrim,
+    #axpDrawerScrim {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1000000 !important;
+      display: block !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: rgba(17, 31, 56, .42) !important;
+      backdrop-filter: blur(3px) !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: opacity .24s, visibility .24s !important;
+    }
+
+    body.axp-sidebar-open .axp-sidebar-scrim,
+    body.axp-sidebar-open #axpDrawerScrim {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    .axp-menu-lock {
+      overflow: hidden !important;
+    }
+
+    .axp-drawer-top {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 3px 0 18px !important;
+      border-bottom: 1px solid rgba(126, 151, 190, .22) !important;
+    }
+
+    .axp-drawer-title {
+      display: flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      min-width: 0;
+      color: #223957 !important;
+      font-size: 14px !important;
+      font-weight: 850 !important;
+    }
+
+    .axp-drawer-title b {
+      display: block;
+      margin-top: 3px;
+      color: #288da4 !important;
+      font-size: 10px !important;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .axp-sidebar .axp-drawer-close {
+      position: relative !important;
+      inset: auto !important;
+      flex: 0 0 38px !important;
+      width: 38px !important;
+      height: 38px !important;
+      display: grid !important;
+      place-items: center !important;
+      padding: 0 !important;
+      border: 1px solid rgba(125, 149, 188, .25) !important;
+      border-radius: 12px !important;
+      background: #fff !important;
+      color: #344963 !important;
+      font-size: 24px !important;
+      line-height: 1 !important;
+      box-shadow: 0 4px 14px rgba(40, 65, 110, .07) !important;
+    }
+
+    .axp-drawer-nav {
+      display: grid !important;
+      gap: 6px !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 18px 0 14px !important;
+    }
+
+    .axp-side-link {
+      display: flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 48px !important;
+      margin: 0 !important;
+      padding: 8px 9px !important;
+      border: 1px solid transparent !important;
+      border-radius: 13px !important;
+      color: #405571 !important;
+      font-size: 13px !important;
+      font-weight: 760 !important;
+      text-decoration: none !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    .axp-side-link:hover,
+    .axp-side-link.is-active {
+      background: linear-gradient(100deg, rgba(118, 139, 235, .12), rgba(70, 194, 194, .12)) !important;
+      border-color: rgba(119, 145, 205, .2) !important;
+      color: #4053a1 !important;
+    }
+
+    .axp-nav-icon {
+      flex: 0 0 30px !important;
+      width: 30px !important;
+      height: 30px !important;
+      display: grid !important;
+      place-items: center !important;
+      border-radius: 10px !important;
+      background: #edf2ff !important;
+      color: #6262c7 !important;
+      font-size: 17px !important;
+    }
+
+    .axp-nav-arrow {
+      margin-left: auto !important;
+      color: #91a0b5 !important;
+      font-size: 20px !important;
+    }
+
+    .axp-drawer-bottom {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin-top: auto !important;
+      padding-top: 16px !important;
+      color: #7c8ba2 !important;
+      font-size: 10px !important;
+      font-weight: 750 !important;
+    }
+
+    .axp-online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #28bd96;
+      box-shadow: 0 0 0 4px rgba(40, 189, 150, .12);
+    }
+
+    .neo-select-portal-menu {
+      z-index: 2000002 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      padding: 14px !important;
+      max-height: min(64dvh, 620px) !important;
+      overflow-y: auto !important;
+      background: linear-gradient(145deg, #fbfdff, #f1f7ff 55%, #edfffb) !important;
+      border: 1px solid rgba(126, 151, 190, .28) !important;
+      border-radius: 18px 18px 0 0 !important;
+      box-shadow: 0 -18px 50px rgba(25, 48, 88, .18) !important;
+    }
+
+    .neo-select-portal-menu[hidden],
+    .axp-select-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .neo-select-option {
+      min-height: 43px !important;
+      padding: 10px 12px !important;
+      border: 1px solid rgba(126, 151, 190, .2) !important;
+      border-radius: 11px !important;
+      background: #fff !important;
+      color: #263d5c !important;
+      font-size: 13px !important;
+      text-align: left !important;
+    }
+
+    .neo-select-option[aria-selected=true] {
+      border-color: rgba(81, 145, 213, .38) !important;
+      background: #e9f3ff !important;
+      color: #203f68 !important;
+    }
+
+    .neo-select-group-label {
+      color: #66809d !important;
+    }
+
+    .axp-select-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 2000001 !important;
+      background: rgba(17, 31, 56, .42) !important;
+      backdrop-filter: blur(3px) !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+
+    /* Server Status Card (OS Monitor) */
+    .axp-server-card {
+      padding: 24px;
+      border: 1px solid rgba(133, 159, 201, .32);
+      border-radius: 23px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, .94), rgba(238, 247, 255, .9));
+      box-shadow: 0 15px 40px rgba(46, 73, 119, .09);
+      backdrop-filter: blur(18px);
+    }
+
+    .axp-server-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .axp-server-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #e0f8ef;
+      border: 1px solid rgba(8, 118, 83, .22);
+      color: #087653;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .04em;
+    }
+
+    .axp-server-pill.offline {
+      background: #ffe9f2;
+      border-color: rgba(181, 45, 60, .25);
+      color: #b52d3c;
+    }
+
+    .axp-server-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00a86b;
+      box-shadow: 0 0 0 4px rgba(0, 168, 107, .16);
+    }
+
+    .axp-server-pill.offline .axp-server-dot {
+      background: #e11d48;
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, .16);
+    }
+
+    .axp-server-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .axp-server-metric {
+      padding: 16px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(133, 159, 201, .24);
+      box-shadow: 0 6px 18px rgba(42, 70, 110, .05);
+    }
+
+    .axp-metric-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #687d98;
+    }
+
+    .axp-metric-value {
+      font-size: 20px;
+      font-weight: 900;
+      color: #192f50;
+      margin-top: 6px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .axp-metric-sub {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: #5c708b;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .axp-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5eef9;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .axp-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #00a86b);
+      transition: width .35s ease;
+    }
+
+    .axp-server-specs {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 15px;
+      background: rgba(238, 245, 255, .75);
+      border: 1px solid rgba(133, 159, 201, .22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #405671;
+    }
+
+    /* Shared footer identik dengan dashboard (dengan jeda spasi bawah) */
+    .gp-footer {
+      display: block !important;
+      width: min(1240px, calc(100% - 32px)) !important;
+      max-width: 1240px !important;
+      margin: 48px auto 96px !important;
+      padding: 0 !important;
+      border: 1px solid rgba(132, 157, 199, .25) !important;
+      border-radius: 23px !important;
+      background: rgba(255, 255, 255, .84) !important;
+      color: #455a75 !important;
+      box-shadow: 0 16px 42px rgba(46, 72, 116, .09) !important;
+      backdrop-filter: blur(18px) !important;
+      overflow: hidden !important;
+    }
+
+    .gp-footer-inner {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+    }
+
+    .gp-footer-top {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.7fr) minmax(130px, .65fr) minmax(150px, .8fr) !important;
+      align-items: start !important;
+      gap: 28px !important;
+      padding: 28px 30px 24px !important;
+    }
+
+    .gp-footer-about {
+      min-width: 0 !important;
+    }
+
+    .gp-footer-brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      color: #1e3557 !important;
+      font-size: 17px !important;
+      font-weight: 900 !important;
+    }
+
+    .gp-footer-mark {
+      display: inline-grid !important;
+      place-items: center !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 12px !important;
+      background: linear-gradient(135deg, #6c8bf0, #43c6c4) !important;
+      color: #fff !important;
+      font-weight: 950 !important;
+      box-shadow: 0 7px 18px rgba(95, 129, 221, .2) !important;
+    }
+
+    .gp-footer p {
+      max-width: 430px !important;
+      margin: 13px 0 14px !important;
+      color: #647791 !important;
+      font-size: 12px !important;
+      line-height: 1.75 !important;
+    }
+
+    .gp-socials {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .gp-socials a {
+      display: grid !important;
+      place-items: center !important;
+      width: 34px !important;
+      height: 34px !important;
+      border: 1px solid rgba(126, 151, 190, .22) !important;
+      border-radius: 11px !important;
+      background: linear-gradient(135deg, #f4f7ff, #eaf8f7) !important;
+      color: #506b9e !important;
+      text-decoration: none !important;
+    }
+
+    .gp-socials a:hover {
+      background: #ffffff !important;
+      color: #2563eb !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .gp-socials svg {
+      display: block !important;
+      width: 18px !important;
+      height: 18px !important;
+      fill: currentColor !important;
+      stroke: none !important;
+    }
+
+    .gp-footer-column {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+      min-width: 0 !important;
+    }
+
+    .gp-footer-column strong {
+      margin: 2px 0 5px !important;
+      color: #263e5e !important;
+      font-size: 10px !important;
+      font-weight: 900 !important;
+      letter-spacing: .12em !important;
+    }
+
+    .gp-footer-column a {
+      display: block !important;
+      color: #60748e !important;
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+      font-weight: 650 !important;
+      text-decoration: none !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    .gp-footer-column a:hover {
+      color: #367eaa !important;
+    }
+
+    .gp-footer-bottom {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px 24px !important;
+      flex-wrap: wrap !important;
+      padding: 15px 30px !important;
+      border-top: 1px solid rgba(132, 157, 199, .18) !important;
+      background: rgba(237, 245, 255, .64) !important;
+      color: #7789a0 !important;
+      font-size: 10px !important;
+      line-height: 1.6 !important;
+    }
+
+    .gp-footer-bottom span {
+      color: inherit !important;
+    }
+
+    /* Pricing cards */
+    .axp-home-pricing {
+      margin: 32px auto !important;
+      max-width: 1180px !important;
+      padding: 0 22px !important;
+    }
+
+    .axp-price-head {
+      margin: 0 0 18px !important;
+    }
+
+    .axp-price-badges {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .axp-price-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      min-height: 27px !important;
+      padding: 5px 10px !important;
+      border: 1px solid rgba(111, 142, 197, .22) !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, .72) !important;
+      color: #536b8c !important;
+      font-size: 10px !important;
+      font-weight: 850 !important;
+      letter-spacing: .07em !important;
+    }
+
+    .axp-price-badge.primary {
+      background: linear-gradient(100deg, #e9f1ff, #e6faf6) !important;
+      color: #385b92 !important;
+    }
+
+    .plan-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)) !important;
+      gap: 16px !important;
+      align-items: stretch !important;
+    }
+
+    .plan-card {
+      display: flex !important;
+      flex-direction: column !important;
+      min-width: 0 !important;
+      padding: 22px !important;
+      border: 1px solid rgba(128, 156, 199, .27) !important;
+      border-radius: 21px !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(237, 247, 255, .91)) !important;
+      box-shadow: 0 13px 34px rgba(49, 77, 124, .09) !important;
+      color: #304662 !important;
+    }
+
+    .plan-card h2 {
+      margin: 0 0 8px !important;
+      color: #1d3557 !important;
+      font-size: 20px !important;
+      font-weight: 900 !important;
+    }
+
+    .plan-card p {
+      min-height: 0 !important;
+      color: #5f728d !important;
+      font-size: 13px !important;
+      line-height: 1.65 !important;
+    }
+
+    .plan-card .plan-price {
+      margin-top: 12px !important;
+      color: #168d83 !important;
+      font-size: 29px !important;
+      font-weight: 950 !important;
+    }
+
+    .plan-card ul {
+      flex: 1 1 auto !important;
+      padding-left: 19px !important;
+      color: #405775 !important;
+      font-size: 12px !important;
+      line-height: 1.8 !important;
+    }
+
+    .plan-card li {
+      color: #405775 !important;
+    }
+
+    .plan-card .axp-btn {
+      width: 100% !important;
+      margin-top: 16px !important;
+    }
+
+    /* Live Chat light aurora + WhatsApp-style compose widget identik dengan dashboard */
+    #axpLiveChat {
+      position: fixed !important;
+      right: 20px !important;
+      bottom: 20px !important;
+      z-index: 9999 !important;
+      color: #243a59 !important;
+      font-family: inherit !important;
+    }
+
+    #axpChatToggle {
+      border: 1px solid rgba(255, 255, 255, .45) !important;
+      border-radius: 999px !important;
+      padding: 13px 18px !important;
+      background: linear-gradient(115deg, #3f9bd0, #776bd4) !important;
+      color: #fff !important;
+      font-weight: 850 !important;
+      box-shadow: 0 12px 32px rgba(67, 103, 174, .28) !important;
+      cursor: pointer;
+    }
+
+    #axpChatPanel {
+      display: none;
+      position: absolute !important;
+      right: 0 !important;
+      bottom: 64px !important;
+      width: min(370px, calc(100vw - 32px)) !important;
+      height: min(560px, 70vh) !important;
+      border: 1px solid rgba(125, 151, 193, .28) !important;
+      border-radius: 22px !important;
+      background: linear-gradient(150deg, rgba(255, 255, 255, .98), rgba(237, 246, 255, .98)) !important;
+      color: #263d5c !important;
+      box-shadow: 0 24px 65px rgba(28, 49, 87, .22) !important;
+      overflow: hidden !important;
+      backdrop-filter: blur(20px) !important;
+    }
+
+    #axpChatPanel.open {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .axp-chat-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 14px 16px !important;
+      background: linear-gradient(110deg, #4b9ed1, #8274d9) !important;
+      color: #fff !important;
+      font-weight: 850 !important;
+    }
+
+    .axp-chat-head button {
+      color: #fff !important;
+      background: rgba(255, 255, 255, .18) !important;
+      border: 1px solid rgba(255, 255, 255, .25) !important;
+      border-radius: 9px !important;
+      min-width: 30px;
+      min-height: 30px;
+      cursor: pointer;
+    }
+
+    .axp-chat-body {
+      display: flex !important;
+      flex: 1 !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      padding: 14px !important;
+      overflow: auto !important;
+      color: #344b68 !important;
+      background: linear-gradient(180deg, rgba(238, 245, 252, .72), rgba(232, 247, 243, .65)) !important;
+    }
+
+    .axp-chat-msg {
+      max-width: 84% !important;
+      padding: 10px 13px !important;
+      border: 1px solid rgba(126, 151, 190, .18) !important;
+      border-radius: 16px 16px 16px 4px !important;
+      background: #fff !important;
+      color: #314966 !important;
+      overflow-wrap: anywhere !important;
+      box-shadow: 0 3px 10px rgba(44, 70, 111, .06) !important;
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+    }
+
+    .axp-chat-msg.mine {
+      align-self: flex-end !important;
+      border-radius: 16px 16px 4px 16px !important;
+      background: linear-gradient(135deg, #00a884, #0d9488) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+
+    .axp-chat-msg small {
+      display: block !important;
+      margin-top: 4px !important;
+      color: #71839b !important;
+      font-size: 10px !important;
+      text-align: right !important;
+    }
+
+    .axp-chat-msg.mine small {
+      color: rgba(255, 255, 255, .86) !important;
+    }
+
+    .axp-chat-msg img {
+      display: block !important;
+      max-width: 100% !important;
+      max-height: 180px !important;
+      margin-bottom: 6px !important;
+      border-radius: 10px !important;
+    }
+
+    .axp-chat-quick {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      padding: 8px 12px !important;
+      background: rgba(255, 255, 255, .65) !important;
+      border-top: 1px solid rgba(126, 151, 190, .14) !important;
+    }
+
+    .axp-chat-quick button {
+      border: 1px solid rgba(97, 151, 202, .25) !important;
+      border-radius: 20px !important;
+      padding: 5px 10px !important;
+      background: #edf5ff !important;
+      color: #365b80 !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+    }
+
+    /* Tampilan Compose Chat ala WhatsApp */
+    .axp-chat-compose {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 9px 11px !important;
+      border-top: 1px solid rgba(126, 151, 190, .2) !important;
+      background: #f0f4f9 !important;
+    }
+
+    .axp-wa-input-pill {
+      display: flex !important;
+      align-items: center !important;
+      flex: 1 !important;
+      min-width: 0 !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(126, 151, 190, .28) !important;
+      border-radius: 9999px !important;
+      padding: 3px 6px 3px 14px !important;
+      box-shadow: 0 2px 6px rgba(24, 45, 80, .05) !important;
+    }
+
+    .axp-wa-input-pill input[type="text"],
+    .axp-wa-input-pill #axpChatText {
+      min-width: 0 !important;
+      flex: 1 !important;
+      border: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 7px 6px 7px 0 !important;
+      font-size: 13px !important;
+      color: #1e3352 !important;
+    }
+
+    .axp-wa-attach-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 34px !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50% !important;
+      color: #54656f !important;
+      background: transparent !important;
+      cursor: pointer !important;
+      transition: background .15s ease, color .15s ease !important;
+    }
+
+    .axp-wa-attach-btn:hover {
+      background: #eef3f9 !important;
+      color: #00a884 !important;
+    }
+
+    .axp-wa-send-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 42px !important;
+      width: 42px !important;
+      height: 42px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 50% !important;
+      background: linear-gradient(135deg, #00a884, #087653) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(0, 168, 132, .32) !important;
+      cursor: pointer !important;
+      transition: transform .15s ease, filter .15s ease !important;
+    }
+
+    .axp-wa-send-btn:hover:not(:disabled) {
+      transform: scale(1.04) !important;
+      filter: brightness(1.05) !important;
+    }
+
+    .axp-wa-send-btn:disabled {
+      opacity: 0.6 !important;
+      cursor: not-allowed !important;
+    }
+
+    #axpChatPreview {
+      max-height: 84px !important;
+      padding: 6px 12px !important;
+      background: #f0f4f9 !important;
+    }
+
+    #axpChatPreview:empty {
+      display: none !important;
+    }
+
+    #axpChatPreview img {
+      height: 68px !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(126, 151, 190, .3) !important;
+    }
+
+    @media (max-width: 700px) {
+      .axp-topbar {
+        min-height: 66px !important;
+        padding: 9px 15px !important;
+      }
+
+      .axp-menu-toggle {
+        flex-basis: 43px !important;
+        width: 43px !important;
+        height: 43px !important;
+      }
+
+      .axp-sidebar,
+      #axpRightDrawer {
+        width: 50vw !important;
+        max-width: 50% !important;
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+      }
+
+      .axp-drawer-title {
+        font-size: 12px !important;
+      }
+
+      .axp-side-link {
+        min-height: 45px !important;
+        gap: 6px !important;
+        padding: 7px 5px !important;
+        font-size: 11px !important;
+      }
+
+      .axp-nav-icon {
+        flex-basis: 27px !important;
+        width: 27px !important;
+        height: 27px !important;
+        font-size: 15px !important;
+      }
+
+      .gp-footer {
+        width: calc(100% - 24px) !important;
+        margin: 34px 12px 88px !important;
+        border-radius: 19px !important;
+      }
+
+      .gp-footer-top {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 20px 14px !important;
+        padding: 19px !important;
+      }
+
+      .gp-footer-about {
+        grid-column: 1 / -1 !important;
+      }
+
+      .gp-footer-column {
+        gap: 8px !important;
+      }
+
+      .gp-footer-column a {
+        font-size: 11px !important;
+      }
+
+      .gp-footer-bottom {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 13px 19px !important;
+      }
+
+      .axp-home-pricing {
+        padding: 0 14px !important;
+      }
+
+      #axpLiveChat {
+        right: 14px !important;
+        bottom: 14px !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .axp-sidebar,
+      #axpRightDrawer {
+        width: 50vw !important;
+        max-width: 50% !important;
+      }
+
+      .axp-side-link {
+        font-size: 10px !important;
+      }
+
+      #axpChatToggle {
+        padding: 11px 14px !important;
+        font-size: 12px !important;
+      }
+    }
+  body{top:0!important}
+  .swal2-container{z-index:2147483000!important;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 14px!important}
+  .swal2-container.swal2-top-end,.swal2-container.swal2-top-right{align-items:flex-start!important;justify-content:flex-end!important}
+  .swal2-container.swal2-top-end .swal2-popup,.swal2-container.swal2-top-right .swal2-popup{margin-top:0!important}
+  .swal2-popup{z-index:2147483001!important}
+  .swal2-container .swal2-select,.swal2-container select{appearance:auto!important;position:static!important;opacity:1!important;pointer-events:auto!important}
+  .swal2-container .neo-select-shell{display:contents!important}
+  .swal2-container .neo-select-trigger,.swal2-container .neo-select-portal-menu{display:none!important}
+  .swal2-toast{max-width:min(420px,calc(100vw - 28px))!important;box-shadow:0 12px 32px rgba(18,35,65,.24)!important;border-radius:14px!important}
+  @media(max-width:700px){.swal2-container{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px!important}.swal2-toast{width:auto!important}}
+</style>
+<style id="axp-customer-service-refresh">
+  /* Navigasi utama: ikon SVG konsisten di seluruh halaman */
+  .axp-side-link .axp-nav-icon {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 11px !important;
+    background: #edf4ff !important;
+    color: #2457ef !important;
+    font-size: 0 !important;
+  }
+  .axp-side-link .axp-nav-icon svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  .axp-side-link:hover .axp-nav-icon,
+  .axp-side-link.is-active .axp-nav-icon {
+    background: #e4edff !important;
+    color: #1748e8 !important;
+  }
+
+  /* Tombol pembuka customer service memakai ikon biru yang diberikan */
+  #axpLiveChat #axpChatToggle {
+    display: grid !important;
+    place-items: center !important;
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px !important;
+    min-height: 70px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    line-height: 0 !important;
+    transition: transform .2s ease, filter .2s ease !important;
+  }
+  #axpLiveChat #axpChatToggle:hover {
+    transform: translateY(-3px) scale(1.04) !important;
+    filter: drop-shadow(0 9px 16px rgba(37, 83, 245, .24)) !important;
+  }
+  #axpLiveChat #axpChatToggle:focus-visible {
+    outline: 3px solid rgba(37, 83, 245, .3) !important;
+    outline-offset: 4px !important;
+  }
+  #axpLiveChat #axpChatToggle img {
+    display: block !important;
+    width: 70px !important;
+    height: 70px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    pointer-events: none !important;
+    filter: drop-shadow(0 7px 13px rgba(37, 83, 245, .17)) !important;
+  }
+
+  /* Header chat menampilkan avatar customer service dan status 24/7 */
+  #axpLiveChat .axp-chat-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 76px !important;
+    padding: 13px 16px !important;
+    background: linear-gradient(115deg, #2057f0, #3478ff) !important;
+    color: #fff !important;
+  }
+  #axpLiveChat .axp-chat-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    min-width: 0 !important;
+  }
+  #axpLiveChat .axp-chat-brand > img {
+    display: block !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 2px !important;
+    border: 2px solid rgba(255,255,255,.85) !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    color: #fff !important;
+    line-height: 1.2 !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy strong {
+    display: block !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.2px !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy small {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: rgba(255,255,255,.9) !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy small i {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #60f0a4 !important;
+    box-shadow: 0 0 0 3px rgba(96,240,164,.17) !important;
+  }
+  #axpLiveChat .axp-chat-head > button {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  #axpLiveChat #axpChatPanel {
+    bottom: 86px !important;
+  }
+  @media (max-width: 520px) {
+    #axpLiveChat #axpChatToggle,
+    #axpLiveChat #axpChatToggle img {
+      width: 62px !important;
+      height: 62px !important;
+      min-width: 62px !important;
+      min-height: 62px !important;
+    }
+    #axpLiveChat #axpChatPanel {
+      right: 0 !important;
+      bottom: 76px !important;
+      width: min(370px, calc(100vw - 24px)) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #axpLiveChat #axpChatToggle { transition: none !important; }
+  }
+</style>
+<style id="axp-server-monitor-aurora">
+    .axp-monitor-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.76);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,247,255,.92) 55%,rgba(231,255,249,.93));box-shadow:0 16px 42px rgba(50,91,150,.10),inset 0 1px 0 #fff}
+    .axp-monitor-card:before{content:"";position:absolute;inset:-55% -20%;background:linear-gradient(115deg,transparent 35%,rgba(115,191,255,.15),rgba(160,132,255,.14),rgba(99,232,203,.16),transparent 70%);filter:blur(18px);animation:axpMonitorAurora 9s ease-in-out infinite alternate;pointer-events:none}
+    @keyframes axpMonitorAurora{from{transform:translateX(-8%) rotate(-7deg)}to{transform:translateX(8%) rotate(7deg)}}
+    .axp-monitor-chart{width:100%;height:118px;display:block;overflow:visible}
+    .axp-monitor-grid{stroke:rgba(100,125,160,.25);stroke-dasharray:4 6;stroke-width:1}
+    .axp-monitor-line{fill:none;stroke:#258bd7;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgba(37,139,215,.18))}
+    .axp-monitor-value{font-size:32px;font-weight:900;letter-spacing:-1.5px;color:#17365f}
+    .axp-monitor-label{font-size:12px;font-weight:900;letter-spacing:.07em;color:#1766ad}
+    .axp-monitor-meta{font-size:10px;color:#71839c;font-weight:700}
+    @media(max-width:700px){#axpServerMonitor{gap:16px!important}.axp-monitor-card{padding:20px!important}.axp-monitor-value{font-size:30px}}
+  </style>
+<style>
+.axp-page{max-width:1160px;margin:0 auto;padding:34px 18px 64px;min-height:65vh}.axp-page-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}.axp-page-kicker{font-size:10px;font-weight:950;letter-spacing:.16em;color:#7888a8;text-transform:uppercase}.axp-page-title{font-size:clamp(28px,5vw,40px);font-weight:950;letter-spacing:-.04em;color:#24375e;margin:5px 0}.axp-page-desc{font-size:13px;line-height:1.7;color:#71809c;max-width:720px}.axp-panel{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.88);border-radius:23px;padding:21px;box-shadow:0 14px 42px rgba(67,86,150,.08);backdrop-filter:blur(18px)}.axp-panel-title{font-size:17px;font-weight:900;color:#293c63}.axp-muted{font-size:12px;color:#7887a2;line-height:1.65}.axp-field{display:grid;gap:7px}.axp-field label{font-size:10px;font-weight:900;letter-spacing:.1em;color:#74839e;text-transform:uppercase}.axp-field input,.axp-field select,.axp-field textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #dce5f4;border-radius:13px;background:rgba(255,255,255,.88);color:#26385e;font-weight:700;outline:none}.axp-field input:focus,.axp-field select:focus{border-color:#91a9f5;box-shadow:0 0 0 4px rgba(117,143,241,.12)}.axp-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(110deg,#668df4,#987fe7);color:#fff;font-weight:900;box-shadow:0 8px 22px rgba(109,126,220,.2);cursor:pointer}.axp-action:disabled{opacity:.55;cursor:not-allowed}.axp-action-soft{background:rgba(255,255,255,.8);color:#52678f;border:1px solid #dce5f4;box-shadow:none}.axp-alert{font-size:12px;font-weight:750;line-height:1.6;min-height:18px}.axp-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.axp-stat{padding:17px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(237,243,255,.68));border:1px solid rgba(255,255,255,.9)}.axp-stat small{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;color:#8190aa;text-transform:uppercase}.axp-stat strong{display:block;font-size:clamp(20px,4vw,29px);font-weight:950;color:#2a3d65;margin:5px 0}.axp-stat p{font-size:11px;color:#7b89a3}.neo-select-shell{position:relative;width:100%}.neo-select-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.neo-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:11px 13px;border:1px solid #dce5f4;border-radius:13px;background:rgba(255,255,255,.9);color:#34486e;font-weight:800;text-align:left}.neo-select-trigger-arrow{color:#8193b8}.neo-select-shell.is-open .neo-select-trigger{border-color:#91a9f5;box-shadow:0 0 0 4px rgba(117,143,241,.12)}.neo-select-portal-menu{position:fixed;z-index:10020;inset:auto 0 0;width:100vw;max-height:min(64dvh,680px);overflow:auto;padding:14px 16px 24px;border:1px solid rgba(255,255,255,.9);border-radius:24px 24px 0 0;background:linear-gradient(145deg,rgba(249,251,255,.98),rgba(237,242,255,.98),rgba(245,239,255,.98));box-shadow:0 -18px 55px rgba(50,68,126,.2);backdrop-filter:blur(24px)}.neo-select-portal-menu[hidden],.axp-select-backdrop[hidden]{display:none!important}.neo-select-option{display:block;width:100%;padding:14px;border:0;border-bottom:1px solid rgba(151,169,207,.2);background:transparent;color:#34486e;text-align:left;font-weight:800}.neo-select-option[aria-selected=true]{color:#536ed0;background:rgba(125,153,242,.12);border-radius:12px}.neo-select-group-label{padding:12px 8px 5px;color:#8291ac;font-size:10px;font-weight:950;letter-spacing:.13em}.axp-select-backdrop{position:fixed;inset:0;z-index:10010;background:rgba(31,43,76,.26);backdrop-filter:blur(3px)}.axp-select-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px;color:#7182a2;font-size:10px;font-weight:950;letter-spacing:.13em}.axp-select-sheet-close{width:34px;height:34px;border:0;border-radius:11px;background:rgba(255,255,255,.85);color:#53688f;font-size:22px}.axp-page .gp-footer{margin-top:40px}@media(min-width:760px){.axp-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.axp-panel{padding:25px}}
+</style><script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/assets/axp-chat.css?v=20261213-launcherfix3">
+<link rel="stylesheet" href="/assets/axp-global-chat.css?v=20261213-touchreply2">
+<link rel="stylesheet" href="/assets/axp-money-input.css?v=20261213-money1"><link rel="stylesheet" href="/assets/axp-community.css?v=20261213-community1">
+
+<style id="axp-unified-footer-aurora">
+.axp-site-footer{
+  width:min(1160px,calc(100% - 32px));
+  margin:30px auto calc(104px + env(safe-area-inset-bottom,0px));
+  position:relative;
+  z-index:1;
+  color:#34486f;
+  font-family:inherit;
+}
+.axp-footer-shell{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:26px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(244,247,255,.91) 52%,rgba(235,251,248,.90));
+  box-shadow:0 20px 54px rgba(65,84,148,.13),0 3px 12px rgba(98,122,190,.07);
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+  isolation:isolate;
+}
+.axp-footer-shell:before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(108,157,255,.23),transparent 39%),
+    radial-gradient(ellipse at 92% 8%,rgba(180,129,255,.20),transparent 36%),
+    radial-gradient(ellipse at 56% 100%,rgba(57,213,190,.16),transparent 42%);
+}
+.axp-footer-top{
+  padding:24px 26px 22px;
+  border-bottom:1px solid rgba(137,158,211,.20);
+}
+.axp-footer-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#26385f;
+  font-size:clamp(19px,3vw,25px);
+  line-height:1.15;
+  font-weight:950;
+  letter-spacing:-.045em;
+}
+.axp-footer-mark{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:15px;
+  color:#fff;
+  font-size:19px;
+  font-weight:950;
+  background:linear-gradient(135deg,#5d91f2 0%,#8c70e8 52%,#20b6aa 100%);
+  box-shadow:0 8px 20px rgba(103,119,220,.25),inset 0 1px 0 rgba(255,255,255,.34);
+}
+.axp-footer-about p{
+  max-width:720px;
+  margin:13px 0 0;
+  color:#687a9b;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.75;
+}
+.axp-footer-socials{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+}
+.axp-footer-socials a{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(139,158,209,.26);
+  border-radius:13px;
+  color:#536b9b;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(234,241,255,.82));
+  box-shadow:0 5px 14px rgba(79,99,157,.08);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.axp-footer-socials a:hover{
+  transform:translateY(-3px);
+  border-color:rgba(116,127,224,.56);
+  color:#fff;
+  background:linear-gradient(120deg,#648ff0,#9077e8 58%,#20b4a8);
+  box-shadow:0 10px 22px rgba(101,119,219,.22);
+}
+.axp-footer-socials svg{width:18px;height:18px;display:block;fill:currentColor}
+.axp-footer-socials svg[stroke]{fill:none}
+.axp-footer-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  background:linear-gradient(120deg,rgba(241,246,255,.70),rgba(238,251,249,.68));
+}
+.axp-footer-section{
+  min-width:0;
+  padding:21px 26px 23px;
+}
+.axp-footer-section+ .axp-footer-section{
+  border-left:1px solid rgba(137,158,211,.22);
+}
+.axp-footer-section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.axp-footer-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  border:1px solid rgba(125,145,217,.20);
+  border-radius:999px;
+  color:#4e6090;
+  background:linear-gradient(110deg,rgba(113,155,246,.14),rgba(165,130,239,.13),rgba(77,207,188,.13));
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:.075em;
+}
+.axp-footer-kicker{
+  color:#8b98b1;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+.axp-footer-channels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.axp-footer-channel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+  padding:11px;
+  border:1px solid rgba(137,158,211,.23);
+  border-radius:15px;
+  color:#42577f;
+  text-decoration:none;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 6px 16px rgba(68,89,151,.06);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.axp-footer-channel:hover{
+  transform:translateY(-2px);
+  border-color:rgba(111,132,224,.48);
+  box-shadow:0 11px 22px rgba(68,89,151,.12);
+}
+.axp-footer-channel-main{display:flex;align-items:center;gap:9px;min-width:0}
+.axp-footer-channel-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 35px;
+  width:35px;
+  height:35px;
+  border-radius:12px;
+  color:#fff;
+  background:linear-gradient(135deg,#5c91ef,#8c70e5 60%,#21b6a8);
+  box-shadow:0 5px 12px rgba(95,117,215,.18);
+}
+.axp-footer-channel-icon svg{width:17px;height:17px;fill:currentColor}
+.axp-footer-channel-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.axp-footer-channel-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d527c;font-size:11px;font-weight:950}
+.axp-footer-channel-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8996ae;font-size:9px;font-weight:650}
+.axp-footer-external{flex:0 0 auto;width:14px;height:14px;color:#8493b0}
+.axp-footer-nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 14px;
+}
+.axp-footer-nav a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  color:#637595;
+  font-size:11px;
+  font-weight:850;
+  line-height:1.4;
+  text-decoration:none;
+  transition:color .18s ease,transform .18s ease;
+}
+.axp-footer-nav a:hover{color:#655fbd;transform:translateX(2px)}
+.axp-footer-nav-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6998f3,#9a7ce8,#39cbb5);
+  box-shadow:0 0 0 3px rgba(124,145,226,.10);
+}
+.axp-footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding:14px 26px;
+  color:rgba(255,255,255,.88);
+  background:linear-gradient(110deg,#344b86 0%,#625cae 54%,#168f91 100%);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.015em;
+}
+.axp-footer-bottom strong{color:#fff;font-weight:950}
+.axp-footer-bottom span:last-child{text-align:right;color:rgba(255,255,255,.78)}
+@media(max-width:680px){
+  .axp-site-footer{width:calc(100% - 22px);margin-top:24px;margin-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+  .axp-footer-shell{border-radius:21px}
+  .axp-footer-top{padding:20px 18px}
+  .axp-footer-main{grid-template-columns:1fr}
+  .axp-footer-section{padding:18px}
+  .axp-footer-section+.axp-footer-section{border-left:0;border-top:1px solid rgba(137,158,211,.22)}
+  .axp-footer-bottom{padding:14px 18px;align-items:flex-start;flex-direction:column}
+  .axp-footer-bottom span:last-child{text-align:left}
+}
+@media(max-width:390px){
+  .axp-footer-channels{grid-template-columns:1fr}
+  .axp-footer-nav{gap:10px}
+  .axp-footer-channel{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .axp-footer-socials a,.axp-footer-channel,.axp-footer-nav a{transition:none}
+}
+</style>
+
+<link rel="stylesheet" href="/assets/axp-swal-aurora.css?v=20261213">
+<script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script defer src="/assets/axp-swal-aurora.js?v=20261213"></script>
+
+  <link rel="stylesheet" href="/assets/axp-navigation.css?v=20261215-aurora-card1">
+</head><body class="antialiased"><header class="axp-topbar" role="banner"><a class="axp-top-brand" href="/" aria-label="ArulzXD Pay — Beranda"><span class="axp-top-mark">A</span><span class="axp-top-wordmark">ArulzXD <b>Pay</b></span></a><button class="axp-menu-toggle" id="axpMenuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="axpRightDrawer" aria-expanded="false"><span></span><span></span><span></span></button></header><main class="axp-page"><div class="axp-page-hero"><div><div class="axp-page-kicker">SALDO AKUN · PAYOUT CENTER</div><h1 class="axp-page-title">Penarikan Saldo</h1><p class="axp-page-desc">Ajukan pencairan saldo transaksi berhasil ke rekening bank atau e-wallet. Permintaan akan masuk ke administrator untuk ditinjau.</p></div><a class="axp-action axp-action-soft" href="/transactions">Lihat transaksi ↗</a></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-5"><section class="axp-panel lg:col-span-7"><div class="flex flex-wrap items-start justify-between gap-4"><div><div class="axp-page-kicker">SALDO TERSEDIA</div><div id="availableBalance" class="text-4xl font-black tracking-tight text-slate-800 mt-2">Rp0</div><p id="walletMeta" class="axp-muted mt-1">Mengambil saldo akun…</p></div><span class="inline-flex rounded-full px-3 py-2 text-xs font-black text-emerald-700 bg-emerald-50">● Akun aktif</span></div><div class="grid grid-cols-2 gap-3 mt-6"><button type="button" id="tabEwallet" class="axp-action payout-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18m-5 5h2"/></svg><span>E-Wallet</span></button><button type="button" id="tabBank" class="axp-action axp-action-soft payout-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18L12 3 3 9Zm2 2v7m5-7v7m4-7v7m5-7v7M3 21h18M2 18h20"/></svg><span>Bank</span></button></div><form id="withdrawForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5"><div class="axp-field sm:col-span-2"><div class="flex items-center justify-between gap-2"><label for="amount">Nominal penarikan</label><span id="maxWithdrawHint" class="text-[11px] font-bold text-slate-500">Maks. Rp0</span></div><div class="flex items-stretch gap-2.5"><input id="amount" type="text" inputmode="numeric" data-money-input placeholder="10.000" required class="flex-1 min-w-0"><button type="button" id="withdrawAllBtn" class="axp-action axp-action-soft shrink-0 whitespace-nowrap px-4 text-xs sm:text-sm font-black" title="Isi nominal maksimal sesuai saldo tersedia dikurangi biaya layanan">Tarik Semua</button></div><p class="axp-muted">Nominal yang diminta sebelum biaya penarikan.</p></div><div class="axp-field"><label for="accountName">Nama pemilik</label><input id="accountName" maxlength="100" autocomplete="name" placeholder="Nama sesuai akun tujuan" required></div><div class="axp-field"><label for="accountNumber" id="accountNumberLabel">Nomor e-wallet</label><input id="accountNumber" inputmode="numeric" maxlength="40" placeholder="Contoh: 081234567890" required></div><div class="axp-field sm:col-span-2" id="walletField"><label for="walletProvider">Penyedia E-Wallet</label><select id="walletProvider" name="walletProvider" required><option value="" disabled selected>Pilih E-Wallet</option><option value="DANA">DANA</option><option value="OVO">OVO</option><option value="GoPay">GoPay</option><option value="ShopeePay">ShopeePay</option><option value="LinkAja">LinkAja</option></select></div><div class="axp-field sm:col-span-2" id="bankField" hidden><label for="bankName">Bank tujuan</label><select id="bankName" name="bankName"><option value="" disabled selected>Pilih Bank</option><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option><option>BSI</option><option>BTN</option><option>Bank Jateng</option><option value="Lainnya">Bank lainnya…</option></select><input id="bankOtherName" type="text" maxlength="100" placeholder="Ketik nama bank tujuan" autocomplete="off" hidden class="mt-3" aria-label="Nama bank lainnya"></div><div class="sm:col-span-2 rounded-2xl p-4 bg-indigo-50/70 border border-indigo-100 grid grid-cols-2 gap-3"><div><small class="block text-[10px] font-black uppercase tracking-wider text-slate-500">Biaya layanan</small><strong id="feeAmount" class="block text-xl font-black text-slate-800 mt-1">Rp1.500</strong></div><div><small class="block text-[10px] font-black uppercase tracking-wider text-slate-500">Total saldo terpotong</small><strong id="deductAmount" class="block text-xl font-black text-slate-800 mt-1">Rp0</strong></div><p id="balanceHint" class="axp-muted col-span-2">Saldo harus mencukupi nominal dan biaya penarikan.</p></div><div class="sm:col-span-2"><button class="axp-action w-full" id="submitWithdrawal" type="submit">Kirim Permintaan Penarikan</button><p id="withdrawMessage" class="axp-alert mt-3" role="status" aria-live="polite"></p></div></form></section><aside class="lg:col-span-5 space-y-5"><section class="axp-panel"><div class="axp-panel-title">Jadwal Settlement</div><p class="axp-muted mt-1">Estimasi pencairan mengikuti waktu transaksi yang diproses.</p><div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="rounded-2xl p-4 bg-blue-50/80"><div class="text-xs font-black text-blue-700">00:00–23:29 WIB</div><div class="text-2xl font-black text-slate-800 mt-1">H+1</div><p class="axp-muted">Hari kerja berikutnya.</p></div><div class="rounded-2xl p-4 bg-violet-50/80"><div class="text-xs font-black text-violet-700">23:30–23:59 WIB</div><div class="text-2xl font-black text-slate-800 mt-1">H+2</div><p class="axp-muted">Dua hari kerja berikutnya.</p></div></div><p class="axp-muted mt-3">Sabtu, Minggu, dan hari libur nasional tidak dihitung sebagai hari kerja. Estimasi mengikuti kalender libur yang dikonfigurasi pada server.</p></section><section class="axp-panel"><div class="flex items-center justify-between gap-3"><div><h2 class="axp-panel-title">Biaya Penarikan</h2><p class="axp-muted mt-1">Biaya dipotong dari saldo akun.</p></div></div><div class="mt-4 space-y-3"><div class="flex items-center justify-between rounded-xl bg-white/70 p-3"><span class="text-sm font-bold text-slate-600">E-Wallet · min. Rp10.000</span><b class="text-slate-800">Rp1.500</b></div><div class="flex items-center justify-between rounded-xl bg-white/70 p-3"><span class="text-sm font-bold text-slate-600">Bank · min. Rp10.000</span><b class="text-slate-800">Rp2.500</b></div></div></section></aside></div><section class="axp-panel mt-5"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="axp-panel-title">Riwayat Penarikan</h2><p class="axp-muted mt-1">Daftar permintaan penarikan milik akun ini.</p></div><button type="button" id="refreshHistory" class="axp-action axp-action-soft">↻ Refresh</button></div><div id="withdrawHistory" class="mt-4"><p class="axp-muted">Memuat riwayat…</p></div></section></main><button aria-label="Tutup menu navigasi" class="axp-sidebar-scrim" id="axpDrawerScrim" tabindex="-1" type="button"></button><aside aria-hidden="true" aria-label="Menu navigasi utama" class="axp-sidebar" id="axpRightDrawer">
+<div class="axp-drawer-top">
+<div class="axp-drawer-title">
+<span aria-hidden="true" class="axp-top-mark">A</span>
+<span>Menu <b>ArulzXD Pay</b></span>
+</div>
+<button aria-label="Tutup menu" class="axp-drawer-close" id="axpDrawerClose" type="button">×</button>
+</div>
+<nav aria-label="Navigasi utama" class="axp-drawer-nav">
+      <a class="axp-side-link" data-route="/" href="/">
+<span class="axp-nav-icon"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>
+<span>Beranda</span>
+<span class="axp-nav-arrow">›</span>
+</a>
+      <a class="axp-side-link" data-route="/proyek" href="/proyek">
+<span class="axp-nav-icon"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M3 9h18M8 4v5m8-5v5M7 13h3m4 0h3M7 16h3"></path></svg></span>
+<span>Project</span>
+<span class="axp-nav-arrow">›</span>
+</a>
+      <a class="axp-side-link" data-route="/penarikan" href="/penarikan"><span class="axp-nav-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7M5 15h14"/></svg></span><span>Penarikan Saldo</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/docs" href="/docs">
+<span class="axp-nav-icon"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M10 13l-2 2 2 2m4-4 2 2-2 2"></path></svg></span>
+<span>Dokumentasi API</span>
+<span class="axp-nav-arrow">›</span>
+</a>
+      <a class="axp-side-link" data-route="/status" href="/status"><span class="axp-nav-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span><span>Status Server</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/profile" href="/profile">
+<span class="axp-nav-icon"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
+<span>Profil/Akun</span>
+<span class="axp-nav-arrow">›</span>
+</a>
+    </nav>
+<div class="axp-drawer-bottom">
+<span class="axp-online-dot"></span> ArulzXD Pay · Platform Pembayaran Digital
+    </div>
+</aside><footer class="axp-site-footer" aria-label="Footer ArulzXD Pay">
+  <div class="axp-footer-shell">
+    <div class="axp-footer-top">
+      <div class="axp-footer-about">
+        <div class="axp-footer-brand">
+          <span class="axp-footer-mark" aria-hidden="true">A</span>
+          <span>ArulzXD <span style="background:linear-gradient(110deg,#668ff0,#9275e7,#20b2a8);-webkit-background-clip:text;background-clip:text;color:transparent">Pay</span></span>
+        </div>
+        <p>ArulzXD Pay menyediakan infrastruktur pembayaran digital untuk penerbitan tagihan QRIS, pemantauan transaksi, rekonsiliasi, pencairan saldo, serta integrasi API merchant melalui satu layanan terpadu.</p>
+        <div class="axp-footer-socials" aria-label="Media sosial ArulzXD Pay">
+          <a href="https://www.tiktok.com/@arulzxd8" target="_blank" rel="noopener noreferrer" aria-label="TikTok ArulzXD" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/arulzz.xd" target="_blank" rel="noopener noreferrer" aria-label="Instagram ArulzXD" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://t.me/arulzxd" target="_blank" rel="noopener noreferrer" aria-label="Telegram ArulzXD" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@arulzxd" target="_blank" rel="noopener noreferrer" aria-label="YouTube ArulzXD" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://wa.me/6285122629940" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ArulzXD" title="WhatsApp Admin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="axp-footer-main">
+      <section class="axp-footer-section" aria-label="Saluran dan komunitas">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">SALURAN &amp; KOMUNITAS</span>
+          <span class="axp-footer-kicker">INFO PRODUK &amp; UPDATE</span>
+        </div>
+        <div class="axp-footer-channels">
+          <a class="axp-footer-channel" href="https://whatsapp.com/channel/0029Vb94zQcJUM2hE0pYz40U" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.443.517-.148.147-.302.307-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel WhatsApp</b><small>Informasi dan pengumuman resmi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="axp-footer-channel" href="https://t.me/information_arulz" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 2 15 22 11 13 2 9 22 2Z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel Telegram</b><small>Update layanan dan integrasi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="axp-footer-section" aria-label="Navigasi dan legal">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">NAVIGASI &amp; LEGAL</span>
+        </div>
+        <nav class="axp-footer-nav" aria-label="Navigasi footer">
+          <a href="/"><span class="axp-footer-nav-dot"></span>Beranda</a>
+          <a href="/proyek"><span class="axp-footer-nav-dot"></span>Project</a>
+          <a href="/qris"><span class="axp-footer-nav-dot"></span>QRIS</a>
+          <a href="/transactions"><span class="axp-footer-nav-dot"></span>Transaksi</a>
+          <a href="/penarikan"><span class="axp-footer-nav-dot"></span>Penarikan Saldo</a>
+          <a href="/docs"><span class="axp-footer-nav-dot"></span>Dokumentasi API</a>
+          <a href="/profile"><span class="axp-footer-nav-dot"></span>Profil Akun</a>
+          <a href="/status"><span class="axp-footer-nav-dot"></span>Status Server</a>
+          <a href="/privacy"><span class="axp-footer-nav-dot"></span>Kebijakan Privasi</a>
+          <a href="/terms"><span class="axp-footer-nav-dot"></span>Syarat Layanan</a>
+        </nav>
+      </section>
+    </div>
+
+    <div class="axp-footer-bottom">
+      <span><strong>© 2026 ArulzXD Pay.</strong> Hak cipta atas materi orisinal milik ArulzXD Pay dilindungi. Penyalinan, adaptasi, atau distribusi ulang memerlukan izin tertulis, kecuali diizinkan oleh hukum.</span>
+      <span>Infrastruktur Pembayaran Digital · QRIS, Merchant &amp; API</span>
+    </div>
+  </div>
+</footer><script>(()=>{'use strict';const $=id=>document.getElementById(id);let category='ewallet',balance=0,submitting=false,isWithdrawAll=false;const rp=n=>'Rp'+Math.max(0,Number(n)||0).toLocaleString('id-ID');const fee=()=>category==='bank'?2500:1500;const maxWithdrawable=()=>Math.max(0,balance-fee());const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function parseAmount(){const raw=String($('amount').value||'');if(typeof window.axpParseMoney==='function')return Math.max(0,Math.round(Number(window.axpParseMoney(raw))||0));return Math.max(0,Math.round(Number(raw.replace(/\D/g,''))||0));}function setAmountValue(num){const clean=Math.max(0,Math.round(Number(num)||0));const input=$('amount');input.value=clean>0?clean.toLocaleString('id-ID'):'';input.dispatchEvent(new Event('input',{bubbles:true}));}function updateCost(){const amount=parseAmount();const maxAmt=maxWithdrawable();$('feeAmount').textContent=rp(fee());$('deductAmount').textContent=rp(amount+fee());$('maxWithdrawHint').textContent=`Maks. ${rp(maxAmt)}`;$('withdrawAllBtn').disabled=submitting||balance<=fee();$('withdrawAllBtn').classList.toggle('is-active',isWithdrawAll&&amount>0&&amount===maxAmt);const enough=amount>=10000&&amount+fee()<=balance;if(amount>0&&amount<10000){$('balanceHint').textContent=`Nominal penarikan minimal Rp10.000 (maksimal tarik semua saat ini ${rp(maxAmt)}).`;}else if(enough){$('balanceHint').textContent=`Saldo setelah penarikan: ${rp(balance-amount-fee())}.`;}else{$('balanceHint').textContent=`Saldo harus mencukupi ${rp(amount+fee())} termasuk biaya layanan.`;}$('submitWithdrawal').disabled=!enough||submitting;}function choose(next){category=next;$('tabBank').classList.toggle('axp-action-soft',next!=='bank');$('tabEwallet').classList.toggle('axp-action-soft',next!=='ewallet');$('bankField').hidden=next!=='bank';$('walletField').hidden=next!=='ewallet';$('bankName').required=next==='bank';$('walletProvider').required=next==='ewallet';$('accountNumberLabel').textContent=next==='bank'?'Nomor rekening':'Nomor e-wallet';$('accountNumber').placeholder=next==='bank'?'Masukkan nomor rekening':'Contoh: 081234567890';if(next!=='bank'){$('bankOtherName').hidden=true;$('bankOtherName').required=false;}else{$('bankOtherName').required=$('bankName').value==='Lainnya';}if(isWithdrawAll){setAmountValue(maxWithdrawable());}else{updateCost();}}async function jsonFetch(url,opts={}){const r=await fetch(url,{credentials:'same-origin',cache:'no-store',...opts,headers:{Accept:'application/json',...(opts.headers||{})}});let j={};try{j=await r.json()}catch{}if(r.status===401){location.href='/login?returnTo='+encodeURIComponent(location.pathname);throw Error('Sesi berakhir. Silakan login kembali.')}if(!r.ok||j.status===false)throw Error(j.message||'Permintaan gagal.');return j;}async function loadWallet(){try{const j=await jsonFetch('/api/dashboard/me');balance=Number(j.wallet?.balance?.availableBalance??j.merchantBalance?.availableBalance??j.balance?.availableBalance??0);$('availableBalance').textContent=rp(balance);$('walletMeta').textContent='Saldo akun yang dapat digunakan untuk penarikan.';if(isWithdrawAll){setAmountValue(maxWithdrawable());}else{updateCost();}}catch(e){$('walletMeta').textContent=e.message;$('availableBalance').textContent='—';$('submitWithdrawal').disabled=true;$('withdrawAllBtn').disabled=true;}}async function loadHistory(){const box=$('withdrawHistory');box.innerHTML='<p class="axp-muted">Memuat riwayat…</p>';try{const j=await jsonFetch('/api/withdrawals?limit=50');const list=Array.isArray(j.withdrawals)?j.withdrawals:[];box.innerHTML=list.length?list.map(w=>{const dest=w.category==='bank'?w.bankName:w.walletProvider;const state=String(w.status||'pending').toLowerCase();const color=state==='approved'?'text-emerald-700 bg-emerald-50':state==='rejected'?'text-rose-700 bg-rose-50':'text-amber-700 bg-amber-50';return `<article class="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-indigo-100/70 last:border-0"><div class="min-w-0"><b class="text-sm text-slate-800">${rp(w.amount)}</b><p class="text-xs text-slate-500 mt-1">${esc(dest)} · ${esc(w.accountNumber)}<br>Biaya ${rp(w.feeAmount)} · ${w.createdAt?new Date(w.createdAt).toLocaleString('id-ID'):''}</p>${w.settlementAt?`<p class="text-xs text-slate-500 mt-1">Estimasi settlement: ${new Date(w.settlementAt).toLocaleDateString('id-ID')}</p>`:''}</div><span class="rounded-full px-3 py-1.5 text-[10px] font-black uppercase ${color}">${esc(state)}</span></article>`}).join(''):'<p class="axp-muted py-4">Belum ada permintaan penarikan.</p>';}catch(e){box.innerHTML=`<p class="text-sm font-bold text-rose-600">${esc(e.message)}</p>`;}}$('tabBank').addEventListener('click',()=>choose('bank'));$('tabEwallet').addEventListener('click',()=>choose('ewallet'));$('withdrawAllBtn').addEventListener('click',()=>{if(submitting)return;const maxAmt=maxWithdrawable();isWithdrawAll=true;$('withdrawMessage').textContent='';setAmountValue(maxAmt);});$('bankName').addEventListener('change',()=>{$('bankOtherName').hidden=$('bankName').value!=='Lainnya';$('bankOtherName').required=$('bankName').value==='Lainnya';if(!$('bankOtherName').hidden)$('bankOtherName').focus();});$('amount').addEventListener('input',e=>{if(e.isTrusted){const current=parseAmount();const maxAmt=maxWithdrawable();isWithdrawAll=current>0&&current===maxAmt;}updateCost();});$('refreshHistory').addEventListener('click',loadHistory);$('withdrawForm').addEventListener('submit',async e=>{e.preventDefault();if(submitting)return;const amount=parseAmount(),message=$('withdrawMessage');if(amount<10000){message.textContent='Nominal minimum Rp10.000.';message.className='axp-alert mt-3 text-rose-600';return}if(amount+fee()>balance){message.textContent='Saldo akun tidak mencukupi nominal dan biaya penarikan.';message.className='axp-alert mt-3 text-rose-600';return}const body={category,amount,accountName:$('accountName').value.trim(),accountNumber:$('accountNumber').value.trim(),bankName:category==='bank'?($('bankName').value==='Lainnya'?$('bankOtherName').value.trim():$('bankName').value):'',walletProvider:category==='ewallet'?$('walletProvider').value:''};const numberLabel=category==='bank'?'nomor rekening':'nomor e-wallet';if(body.accountName.length<2||body.accountNumber.replace(/\D/g,'').length<8){message.textContent=`Periksa nama pemilik dan ${numberLabel}.`;message.className='axp-alert mt-3 text-rose-600';return}if(category==='bank'&&(!$('bankName').value||($('bankName').value==='Lainnya'&&body.bankName.length<2))||category==='ewallet'&&!body.walletProvider){message.textContent='Pilih bank atau penyedia e-wallet.';message.className='axp-alert mt-3 text-rose-600';return}const btn=$('submitWithdrawal');submitting=true;btn.disabled=true;btn.textContent='Mengirim permintaan…';message.textContent='';try{const j=await jsonFetch('/api/withdrawals',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});message.textContent=j.message||'Permintaan dikirim ke administrator.';message.className='axp-alert mt-3 text-emerald-700';isWithdrawAll=false;$('amount').value='';await Promise.all([loadWallet(),loadHistory()]);}catch(err){message.textContent=err.message;message.className='axp-alert mt-3 text-rose-600';}finally{submitting=false;btn.textContent='Kirim Permintaan Penarikan';updateCost();}});choose('ewallet');loadWallet();loadHistory();})();</script><script>
+    (() => {
+      const activeInstances = new Set();
+
+      function closeAll(exceptInstance = null) {
+        activeInstances.forEach((inst) => {
+          if (inst !== exceptInstance) inst.close();
+        });
+      }
+
+      function enhance(select) {
+        if (!select || select.dataset.neoEnhanced === '1' || select.multiple || select.size > 1 || select.classList.contains('goog-te-combo') || select.closest('.swal2-container')) return;
+        select.dataset.neoEnhanced = '1';
+
+        const shell = document.createElement('div');
+        shell.className = 'neo-select-shell';
+        select.parentNode.insertBefore(shell, select);
+        shell.appendChild(select);
+        select.classList.add('neo-select-native');
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'neo-select-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const label = document.createElement('span');
+        label.className = 'neo-select-trigger-label';
+        const arrow = document.createElement('span');
+        arrow.className = 'neo-select-trigger-arrow';
+        arrow.textContent = '▾';
+        arrow.setAttribute('aria-hidden', 'true');
+        trigger.append(label, arrow);
+
+        const menu = document.createElement('div');
+        menu.className = 'neo-select-portal-menu';
+        menu.hidden = true;
+        menu.setAttribute('role', 'listbox');
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'axp-select-backdrop';
+        backdrop.hidden = true;
+        backdrop.addEventListener('click', () => close());
+        document.body.appendChild(backdrop);
+
+        const sheetHead = document.createElement('div');
+        sheetHead.className = 'axp-select-sheet-head';
+
+        const sheetTitle = document.createElement('span');
+        sheetTitle.className = 'axp-select-sheet-title';
+        sheetTitle.textContent = 'PILIH ' + (select.getAttribute('aria-label') || select.name || 'OPSI').toUpperCase();
+
+        const sheetClose = document.createElement('button');
+        sheetClose.type = 'button';
+        sheetClose.className = 'axp-select-sheet-close';
+        sheetClose.setAttribute('aria-label', 'Tutup pilihan');
+        sheetClose.textContent = '×';
+        sheetClose.addEventListener('click', () => close());
+
+        sheetHead.append(sheetTitle, sheetClose);
+        menu.appendChild(sheetHead);
+        document.body.appendChild(menu);
+
+        shell.appendChild(trigger);
+
+        let isOpen = false;
+
+        function positionMenu() {
+          if (!isOpen) return;
+          menu.style.left = '0px';
+          menu.style.right = '0px';
+          menu.style.bottom = '0px';
+          menu.style.top = 'auto';
+          menu.style.width = '100vw';
+          menu.style.maxHeight = 'min(64dvh, 680px)';
+        }
+
+        function open() {
+          if (select.disabled || isOpen) return;
+          closeAll(instance);
+          isOpen = true;
+          shell.classList.add('is-open');
+          menu.hidden = false;
+          backdrop.hidden = false;
+          document.body.classList.add('axp-select-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          positionMenu();
+          const selectedBtn = menu.querySelector('.neo-select-option[aria-selected="true"]');
+          if (selectedBtn) {
+            selectedBtn.scrollIntoView({ block: 'nearest' });
+          }
+        }
+
+        function close() {
+          if (!isOpen) return;
+          isOpen = false;
+          shell.classList.remove('is-open');
+          menu.hidden = true;
+          backdrop.hidden = true;
+          document.body.classList.remove('axp-select-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        function buildOptionButton(opt, flatIndex) {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'neo-select-option';
+          item.textContent = opt.textContent.trim();
+          item.disabled = opt.disabled || opt.parentElement?.disabled;
+          item.setAttribute('role', 'option');
+          item.setAttribute('aria-selected', String(opt.selected));
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (item.disabled) return;
+            select.selectedIndex = flatIndex;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            refresh();
+            close();
+            trigger.focus();
+          });
+          return item;
+        }
+
+        function refresh() {
+          const selectedOpt = select.selectedOptions[0];
+          label.textContent = selectedOpt?.textContent?.trim() || select.getAttribute('placeholder') || 'Pilih opsi';
+          menu.replaceChildren();
+
+          let flatIndex = 0;
+          Array.from(select.children).forEach((child) => {
+            if (child.tagName === 'OPTGROUP') {
+              const grp = document.createElement('div');
+              grp.className = 'neo-select-group-label';
+              grp.textContent = child.label || '';
+              menu.appendChild(grp);
+              Array.from(child.children).forEach((opt) => {
+                if (opt.tagName === 'OPTION') {
+                  const optionIndex = flatIndex++;
+                  if (!opt.hidden) menu.appendChild(buildOptionButton(opt, optionIndex));
+                }
+              });
+            } else if (child.tagName === 'OPTION') {
+              const optionIndex = flatIndex++;
+              if (!child.hidden) menu.appendChild(buildOptionButton(child, optionIndex));
+            }
+          });
+
+          trigger.disabled = select.disabled;
+          if (select.disabled) close();
+          if (isOpen) positionMenu();
+        }
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isOpen) close();
+          else open();
+        });
+
+        select.addEventListener('change', refresh);
+        new MutationObserver(refresh).observe(select, { childList: true, subtree: true, attributes: true });
+
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            close();
+          } else if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+            if (!isOpen) {
+              e.preventDefault();
+              open();
+              menu.querySelector('.neo-select-option:not(:disabled)')?.focus();
+            }
+          }
+        });
+
+        menu.addEventListener('keydown', (e) => {
+          const items = Array.from(menu.querySelectorAll('.neo-select-option:not(:disabled)'));
+          const currentIdx = items.indexOf(document.activeElement);
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            close();
+            trigger.focus();
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const next = items[(currentIdx + 1) % items.length];
+            next?.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prev = items[(currentIdx - 1 + items.length) % items.length];
+            prev?.focus();
+          }
+        });
+
+        const instance = { shell, menu, close, positionMenu };
+        activeInstances.add(instance);
+        refresh();
+      }
+
+      document.addEventListener('click', (e) => {
+        activeInstances.forEach((inst) => {
+          if (!inst.shell.contains(e.target) && !inst.menu.contains(e.target)) {
+            inst.close();
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        activeInstances.forEach((inst) => inst.positionMenu());
+      });
+
+      window.addEventListener('scroll', (e) => {
+        activeInstances.forEach((inst) => {
+          if (e.target && inst.menu.contains(e.target)) return;
+          inst.positionMenu();
+        });
+      }, true);
+
+      document.querySelectorAll('select').forEach(enhance);
+      new MutationObserver((records) => {
+        records.forEach((r) => {
+          r.addedNodes.forEach((n) => {
+            if (n.nodeType !== 1) return;
+            if (n.matches?.('select')) enhance(n);
+            n.querySelectorAll?.('select').forEach(enhance);
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script><script src="/assets/axp-money-input.js?v=20261213-money1" defer></script><script src="/assets/axp-chat.js?v=20261213-replyfix4" defer></script><script src="/assets/axp-merchant-nav.js?v=20261210-2" defer></script><script src="/assets/axp-global-chat.js?v=20261213-replyfix4" defer></script>
+<script src="/assets/axp-navigation.js?v=20261215-cardnav2" defer></script>
+</body></html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <link rel="icon" href="/assets/favicon.ico?v=20261213" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261213">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261213">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261213">
+  <meta name="theme-color" content="#05070b">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#eaf1ff">
+  <title>Pembayaran QRIS · ArulzXD Pay</title>
+  <style>
+    :root{color-scheme:light;font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172b49;background:#edf3ff;font-synthesis:none;--muted:#71819b;--line:rgba(111,139,190,.18);--blue:#376fe4;--violet:#7562df;--teal:#16a99c;--shadow:0 26px 80px rgba(46,69,124,.14)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;padding:clamp(18px,4vh,44px) 14px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 8% 0%,rgba(143,197,255,.4),transparent 38%),radial-gradient(ellipse at 96% 8%,rgba(193,177,255,.38),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(132,232,212,.2),transparent 42%),linear-gradient(145deg,#f5f8ff,#edf3ff 58%,#edfbf8)}
+    .wrap{width:min(100%,520px);margin:0 auto}
+    .brand{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 22px;color:#243959;text-decoration:none;font-size:19px;font-weight:950;letter-spacing:-.045em}
+    .mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.7);border-radius:14px;background:linear-gradient(135deg,#3673e8,#7561dd 58%,#18aa9d);color:#fff;box-shadow:0 9px 22px rgba(76,100,196,.25)}
+    .brand b{color:#3d8fa9}
+    .card{overflow:hidden;border:1px solid rgba(255,255,255,.88);border-radius:28px;background:rgba(255,255,255,.76);box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+    .head{position:relative;padding:27px 25px 23px;text-align:center;background:linear-gradient(125deg,rgba(222,235,255,.94),rgba(234,228,255,.88) 58%,rgba(216,246,240,.92));border-bottom:1px solid rgba(115,142,196,.18)}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(90,125,192,.18);border-radius:999px;background:rgba(255,255,255,.52);color:#60769b;font-size:9px;font-weight:950;letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#13ae91;box-shadow:0 0 0 4px rgba(19,174,145,.12)}
+    .head h1{margin:13px 0 5px;color:#1d3457;font-size:clamp(22px,5vw,27px);font-weight:950;letter-spacing:-.05em}
+    .merchant{color:#637794;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+    .amount{margin:18px 0 4px;color:#1d3152;font-size:clamp(30px,7vw,38px);font-weight:950;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+    .hint{color:#8796ad;font-size:11px;line-height:1.5}
+    .body{padding:23px 25px 25px}
+    .qr-wrap{display:grid;place-items:center;width:min(100%,290px);aspect-ratio:1;margin:0 auto 14px;padding:14px;border:1px solid rgba(100,132,192,.22);border-radius:23px;background:linear-gradient(145deg,#f8fbff,#eaf5ff 54%,#e9faf6);box-shadow:0 12px 32px rgba(70,101,167,.1)}
+    .qr-wrap img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px;background:#fff}
+    .paid-mark{display:grid;place-items:center;width:100%;height:100%;border-radius:15px;background:linear-gradient(145deg,#dff8ed,#e2f5ff);color:#168766;font-size:76px;font-weight:900}
+    .scan{text-align:center;margin:0 auto 18px;max-width:330px;color:#71829d;font-size:12px;line-height:1.65}
+    .status{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 13px;border:1px solid rgba(199,145,44,.16);border-radius:14px;background:linear-gradient(110deg,#fff3d8,#fff7e9);color:#946619;font-size:12px;font-weight:900;text-align:center}
+    .status.paid{border-color:rgba(27,157,111,.16);background:linear-gradient(110deg,#dff8ed,#e8f9f4);color:#16815e}
+    .status.failed{border-color:rgba(210,88,83,.16);background:linear-gradient(110deg,#ffebe9,#fff1f0);color:#ac4e49}
+    .dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(148,102,25,.1)}
+    .details{display:grid;gap:0;margin:18px 0 0;padding:5px 15px;border:1px solid rgba(111,139,190,.17);border-radius:17px;background:rgba(238,245,255,.68)}
+    .detail-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(116,142,187,.13);color:#74849d;font-size:12px}
+    .detail-row:last-child{border-bottom:0}
+    .detail-row b{color:#405675;text-align:right;overflow-wrap:anywhere;font-weight:800}
+    .detail-row.total{align-items:center;margin-top:2px;padding-top:14px;color:#304867;font-weight:850}
+    .detail-row.total b{color:#1d3d68;font-size:15px;font-weight:950}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 17px;border:1px solid rgba(93,128,193,.22);border-radius:13px;background:linear-gradient(120deg,#fff,#edf4ff);color:#4c6387;font:inherit;font-size:12px;font-weight:900;box-shadow:0 5px 14px rgba(59,88,145,.07);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+    .btn.primary{border-color:transparent;background:linear-gradient(120deg,#3475e8,#715fdd 58%,#16a99a);color:#fff;box-shadow:0 9px 20px rgba(72,99,194,.22)}
+    .btn:active{transform:translateY(1px)}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .btn svg{width:17px;height:17px}
+    .notice{display:none;margin-top:14px;padding:13px 14px;border:1px solid rgba(208,108,98,.15);border-radius:13px;background:linear-gradient(110deg,#fff0ed,#fff6f4);color:#a54e48;text-align:center;font-size:12px;line-height:1.55}
+    .notice.success{border-color:rgba(27,157,111,.15);background:linear-gradient(110deg,#e2f8ef,#eaf9f3);color:#287c62}
+    .loading{padding:44px 20px;text-align:center;color:#7e8fa9;font-size:13px;line-height:1.6}
+    .spinner{width:28px;height:28px;margin:0 auto 13px;border:3px solid rgba(100,130,191,.17);border-top-color:#6575e5;border-radius:50%;animation:spin .8s linear infinite}
+    .foot{max-width:420px;margin:16px auto 0;color:#8b9ab0;font-size:10px;line-height:1.7;text-align:center}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:480px){body{padding:16px 10px calc(22px + env(safe-area-inset-bottom))}.brand{margin-bottom:17px}.head{padding:23px 17px 19px}.body{padding:19px 16px 21px}.card{border-radius:23px}.qr-wrap{width:min(100%,270px);padding:11px}.details{padding:4px 12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+<link rel="stylesheet" href="/assets/axp-community.css?v=20261213-community1">
+
+<style id="axp-unified-footer-aurora">
+.axp-site-footer{
+  width:min(1160px,calc(100% - 32px));
+  margin:30px auto calc(104px + env(safe-area-inset-bottom,0px));
+  position:relative;
+  z-index:1;
+  color:#34486f;
+  font-family:inherit;
+}
+.axp-footer-shell{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:26px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(244,247,255,.91) 52%,rgba(235,251,248,.90));
+  box-shadow:0 20px 54px rgba(65,84,148,.13),0 3px 12px rgba(98,122,190,.07);
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+  isolation:isolate;
+}
+.axp-footer-shell:before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(108,157,255,.23),transparent 39%),
+    radial-gradient(ellipse at 92% 8%,rgba(180,129,255,.20),transparent 36%),
+    radial-gradient(ellipse at 56% 100%,rgba(57,213,190,.16),transparent 42%);
+}
+.axp-footer-top{
+  padding:24px 26px 22px;
+  border-bottom:1px solid rgba(137,158,211,.20);
+}
+.axp-footer-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#26385f;
+  font-size:clamp(19px,3vw,25px);
+  line-height:1.15;
+  font-weight:950;
+  letter-spacing:-.045em;
+}
+.axp-footer-mark{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:15px;
+  color:#fff;
+  font-size:19px;
+  font-weight:950;
+  background:linear-gradient(135deg,#5d91f2 0%,#8c70e8 52%,#20b6aa 100%);
+  box-shadow:0 8px 20px rgba(103,119,220,.25),inset 0 1px 0 rgba(255,255,255,.34);
+}
+.axp-footer-about p{
+  max-width:720px;
+  margin:13px 0 0;
+  color:#687a9b;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.75;
+}
+.axp-footer-socials{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+}
+.axp-footer-socials a{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(139,158,209,.26);
+  border-radius:13px;
+  color:#536b9b;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(234,241,255,.82));
+  box-shadow:0 5px 14px rgba(79,99,157,.08);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.axp-footer-socials a:hover{
+  transform:translateY(-3px);
+  border-color:rgba(116,127,224,.56);
+  color:#fff;
+  background:linear-gradient(120deg,#648ff0,#9077e8 58%,#20b4a8);
+  box-shadow:0 10px 22px rgba(101,119,219,.22);
+}
+.axp-footer-socials svg{width:18px;height:18px;display:block;fill:currentColor}
+.axp-footer-socials svg[stroke]{fill:none}
+.axp-footer-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  background:linear-gradient(120deg,rgba(241,246,255,.70),rgba(238,251,249,.68));
+}
+.axp-footer-section{
+  min-width:0;
+  padding:21px 26px 23px;
+}
+.axp-footer-section+ .axp-footer-section{
+  border-left:1px solid rgba(137,158,211,.22);
+}
+.axp-footer-section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.axp-footer-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  border:1px solid rgba(125,145,217,.20);
+  border-radius:999px;
+  color:#4e6090;
+  background:linear-gradient(110deg,rgba(113,155,246,.14),rgba(165,130,239,.13),rgba(77,207,188,.13));
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:.075em;
+}
+.axp-footer-kicker{
+  color:#8b98b1;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+.axp-footer-channels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.axp-footer-channel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+  padding:11px;
+  border:1px solid rgba(137,158,211,.23);
+  border-radius:15px;
+  color:#42577f;
+  text-decoration:none;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 6px 16px rgba(68,89,151,.06);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.axp-footer-channel:hover{
+  transform:translateY(-2px);
+  border-color:rgba(111,132,224,.48);
+  box-shadow:0 11px 22px rgba(68,89,151,.12);
+}
+.axp-footer-channel-main{display:flex;align-items:center;gap:9px;min-width:0}
+.axp-footer-channel-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 35px;
+  width:35px;
+  height:35px;
+  border-radius:12px;
+  color:#fff;
+  background:linear-gradient(135deg,#5c91ef,#8c70e5 60%,#21b6a8);
+  box-shadow:0 5px 12px rgba(95,117,215,.18);
+}
+.axp-footer-channel-icon svg{width:17px;height:17px;fill:currentColor}
+.axp-footer-channel-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.axp-footer-channel-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d527c;font-size:11px;font-weight:950}
+.axp-footer-channel-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8996ae;font-size:9px;font-weight:650}
+.axp-footer-external{flex:0 0 auto;width:14px;height:14px;color:#8493b0}
+.axp-footer-nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 14px;
+}
+.axp-footer-nav a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  color:#637595;
+  font-size:11px;
+  font-weight:850;
+  line-height:1.4;
+  text-decoration:none;
+  transition:color .18s ease,transform .18s ease;
+}
+.axp-footer-nav a:hover{color:#655fbd;transform:translateX(2px)}
+.axp-footer-nav-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6998f3,#9a7ce8,#39cbb5);
+  box-shadow:0 0 0 3px rgba(124,145,226,.10);
+}
+.axp-footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding:14px 26px;
+  color:rgba(255,255,255,.88);
+  background:linear-gradient(110deg,#344b86 0%,#625cae 54%,#168f91 100%);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.015em;
+}
+.axp-footer-bottom strong{color:#fff;font-weight:950}
+.axp-footer-bottom span:last-child{text-align:right;color:rgba(255,255,255,.78)}
+@media(max-width:680px){
+  .axp-site-footer{width:calc(100% - 22px);margin-top:24px;margin-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+  .axp-footer-shell{border-radius:21px}
+  .axp-footer-top{padding:20px 18px}
+  .axp-footer-main{grid-template-columns:1fr}
+  .axp-footer-section{padding:18px}
+  .axp-footer-section+.axp-footer-section{border-left:0;border-top:1px solid rgba(137,158,211,.22)}
+  .axp-footer-bottom{padding:14px 18px;align-items:flex-start;flex-direction:column}
+  .axp-footer-bottom span:last-child{text-align:left}
+}
+@media(max-width:390px){
+  .axp-footer-channels{grid-template-columns:1fr}
+  .axp-footer-nav{gap:10px}
+  .axp-footer-channel{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .axp-footer-socials a,.axp-footer-channel,.axp-footer-nav a{transition:none}
+}
+</style>
+
+<link rel="stylesheet" href="/assets/axp-swal-aurora.css?v=20261213">
+<script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script defer src="/assets/axp-swal-aurora.js?v=20261213"></script>
+</head>
+<body>
+  <main class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">A</span><span>ArulzXD <b>Pay</b></span></a>
+    <section class="card" aria-live="polite">
+      <header class="head">
+        <div class="eyebrow">Secure QRIS Payment</div>
+        <h1>Bayar pesanan</h1>
+        <div class="merchant" id="merchantName">Memuat merchant…</div>
+        <div class="amount" id="totalAmount">—</div>
+        <div class="hint">Total tagihan termasuk biaya layanan dan kode unik jika berlaku.</div>
+      </header>
+      <div class="body" id="paymentBody">
+        <div class="loading"><div class="spinner"></div>Menyiapkan detail pembayaran…</div>
+      </div>
+    </section>
+    <footer class="axp-site-footer" aria-label="Footer ArulzXD Pay">
+  <div class="axp-footer-shell">
+    <div class="axp-footer-top">
+      <div class="axp-footer-about">
+        <div class="axp-footer-brand">
+          <span class="axp-footer-mark" aria-hidden="true">A</span>
+          <span>ArulzXD <span style="background:linear-gradient(110deg,#668ff0,#9275e7,#20b2a8);-webkit-background-clip:text;background-clip:text;color:transparent">Pay</span></span>
+        </div>
+        <p>ArulzXD Pay menyediakan infrastruktur pembayaran digital untuk penerbitan tagihan QRIS, pemantauan transaksi, rekonsiliasi, pencairan saldo, serta integrasi API merchant melalui satu layanan terpadu.</p>
+        <div class="axp-footer-socials" aria-label="Media sosial ArulzXD Pay">
+          <a href="https://www.tiktok.com/@arulzxd8" target="_blank" rel="noopener noreferrer" aria-label="TikTok ArulzXD" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/arulzz.xd" target="_blank" rel="noopener noreferrer" aria-label="Instagram ArulzXD" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://t.me/arulzxd" target="_blank" rel="noopener noreferrer" aria-label="Telegram ArulzXD" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@arulzxd" target="_blank" rel="noopener noreferrer" aria-label="YouTube ArulzXD" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://wa.me/6285122629940" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ArulzXD" title="WhatsApp Admin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="axp-footer-main">
+      <section class="axp-footer-section" aria-label="Saluran dan komunitas">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">SALURAN &amp; KOMUNITAS</span>
+          <span class="axp-footer-kicker">INFO PRODUK &amp; UPDATE</span>
+        </div>
+        <div class="axp-footer-channels">
+          <a class="axp-footer-channel" href="https://whatsapp.com/channel/0029Vb94zQcJUM2hE0pYz40U" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.443.517-.148.147-.302.307-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel WhatsApp</b><small>Informasi dan pengumuman resmi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="axp-footer-channel" href="https://t.me/information_arulz" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 2 15 22 11 13 2 9 22 2Z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel Telegram</b><small>Update layanan dan integrasi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="axp-footer-section" aria-label="Navigasi dan legal">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">NAVIGASI &amp; LEGAL</span>
+        </div>
+        <nav class="axp-footer-nav" aria-label="Navigasi footer">
+          <a href="/"><span class="axp-footer-nav-dot"></span>Beranda</a>
+          <a href="/proyek"><span class="axp-footer-nav-dot"></span>Project</a>
+          <a href="/qris"><span class="axp-footer-nav-dot"></span>QRIS</a>
+          <a href="/transactions"><span class="axp-footer-nav-dot"></span>Transaksi</a>
+          <a href="/penarikan"><span class="axp-footer-nav-dot"></span>Penarikan Saldo</a>
+          <a href="/docs"><span class="axp-footer-nav-dot"></span>Dokumentasi API</a>
+          <a href="/profile"><span class="axp-footer-nav-dot"></span>Profil Akun</a>
+          <a href="/status"><span class="axp-footer-nav-dot"></span>Status Server</a>
+          <a href="/privacy"><span class="axp-footer-nav-dot"></span>Kebijakan Privasi</a>
+          <a href="/terms"><span class="axp-footer-nav-dot"></span>Syarat Layanan</a>
+        </nav>
+      </section>
+    </div>
+
+    <div class="axp-footer-bottom">
+      <span><strong>© 2026 ArulzXD Pay.</strong> Hak cipta atas materi orisinal milik ArulzXD Pay dilindungi. Penyalinan, adaptasi, atau distribusi ulang memerlukan izin tertulis, kecuali diizinkan oleh hukum.</span>
+      <span>Infrastruktur Pembayaran Digital · QRIS, Merchant &amp; API</span>
+    </div>
+  </div>
+</footer>
+  </main>
+<script>
+(() => {
+  'use strict';
+  const token = decodeURIComponent(location.pathname.split('/').filter(Boolean).at(-1) || '');
+  const body = document.getElementById('paymentBody');
+  const $ = (id) => document.getElementById(id);
+  let pollTimer = null;
+  let currentQrSource = '';
+  let loading = false;
+  const money = (value) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', maximumFractionDigits:0 }).format(Number(value || 0));
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeQrSource = (value) => {
+    const source = String(value || '').trim();
+    if (/^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(source)) return source;
+    try {
+      const url = new URL(source, location.origin);
+      return (url.protocol === 'https:' || url.origin === location.origin) ? url.href : '';
+    } catch { return ''; }
+  };
+  function showError(message) {
+    body.innerHTML = `<div class="loading"><strong>Link pembayaran tidak dapat dibuka</strong><p>${escapeHtml(message)}</p></div>`;
+  }
+  async function downloadQr() {
+    if (!currentQrSource) return;
+    const button = $('downloadQr');
+    if (button) button.disabled = true;
+    try {
+      const response = await fetch(currentQrSource, { cache:'no-store', credentials: currentQrSource.startsWith(location.origin) ? 'same-origin' : 'omit' });
+      if (!response.ok) throw new Error('QRIS tidak dapat diunduh.');
+      const blob = await response.blob();
+      if (!blob.type.startsWith('image/')) throw new Error('Berkas QRIS bukan gambar.');
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const invoice = String($('merchantName').dataset.invoice || 'pembayaran').replace(/[^a-z0-9_-]/gi, '-').slice(0, 50);
+      link.href = objectUrl;
+      link.download = `QRIS-${invoice || 'pembayaran'}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+    } catch (error) {
+      const fallback = document.createElement('a');
+      fallback.href = currentQrSource;
+      fallback.download = 'QRIS-ArulzXD-Pay.png';
+      fallback.target = '_blank';
+      fallback.rel = 'noopener';
+      document.body.appendChild(fallback);
+      fallback.click();
+      fallback.remove();
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+  function render(data) {
+    $('merchantName').textContent = data.merchant_name || 'Merchant QRIS';
+    $('merchantName').dataset.invoice = data.invoice_id || 'pembayaran';
+    $('totalAmount').textContent = money(data.total_amount);
+    const paid = data.status === 'paid';
+    const closed = ['expired','cancelled','failed'].includes(data.status);
+    const cls = paid ? 'paid' : closed ? 'failed' : '';
+    const statusLabel = paid ? 'Pembayaran berhasil diterima' : data.status === 'expired' ? 'Invoice kedaluwarsa' : data.status === 'cancelled' ? 'Invoice dibatalkan' : data.status === 'failed' ? 'Pembayaran gagal' : 'Menunggu pembayaran';
+    currentQrSource = !closed && !paid ? safeQrSource(data.qr_image) : '';
+    body.innerHTML = `
+      ${currentQrSource ? `<div class="qr-wrap"><img src="${escapeHtml(currentQrSource)}" alt="Kode QRIS pembayaran" decoding="async"></div><p class="scan">Buka aplikasi pembayaran yang mendukung QRIS, lalu pindai kode di atas.</p>` : ''}
+      ${paid ? '<div class="qr-wrap"><div class="paid-mark" aria-label="Pembayaran berhasil">✓</div></div>' : ''}
+      <div class="status ${cls}"><span class="dot" aria-hidden="true"></span>${statusLabel}</div>
+      <div class="details">
+        <div class="detail-row"><span>Invoice ID</span><b>${escapeHtml(data.invoice_id || '—')}</b></div>
+        <div class="detail-row"><span>Nominal</span><b>${money(data.amount)}</b></div>
+        <div class="detail-row"><span>Fee</span><b>${money(data.fee_amount)}</b></div>
+        <div class="detail-row"><span>Kode unik</span><b>${money(data.unique_code)}</b></div>
+        <div class="detail-row total"><span>Total pembayaran</span><b>${money(data.total_amount)}</b></div>
+      </div>
+      ${closed ? '<div class="notice" style="display:block">Invoice ini sudah tidak dapat dibayar. Silakan hubungi merchant untuk membuat invoice baru.</div>' : ''}
+      ${paid ? `<div class="notice success" style="display:block">Pembayaran sudah dikonfirmasi oleh merchant${data.paid_at ? ` pada ${escapeHtml(new Date(data.paid_at).toLocaleString('id-ID'))}` : ''}.</div>` : ''}
+      ${!closed && !paid ? `<div class="actions">${currentQrSource ? '<button type="button" class="btn primary" id="downloadQr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Download QRIS</button>' : ''}<button type="button" class="btn" id="refreshPayment">Perbarui status</button></div>` : ''}
+    `;
+    $('downloadQr')?.addEventListener('click', downloadQr);
+    $('refreshPayment')?.addEventListener('click', () => load(true));
+    if (paid || closed) { clearInterval(pollTimer); pollTimer = null; }
+  }
+  async function load(manual = false) {
+    if (loading) return;
+    if (!token || !/^[A-Za-z0-9_-]{24,80}$/.test(token)) return showError('Periksa kembali tautan pembayaran yang diberikan merchant.');
+    loading = true;
+    const refreshButton = $('refreshPayment');
+    if (manual && refreshButton) refreshButton.disabled = true;
+    try {
+      const response = await fetch(`/api/public/pay/${encodeURIComponent(token)}`, { cache:'no-store', credentials:'omit' });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || 'Link pembayaran tidak ditemukan.');
+      render(data);
+    } catch (error) {
+      if (!body.querySelector('.status')) showError(error.message || 'Terjadi kesalahan jaringan.');
+      else if (manual) {
+        const notice = document.createElement('div');
+        notice.className = 'notice'; notice.style.display = 'block';
+        notice.textContent = error.message || 'Status belum dapat diperbarui. Coba lagi.';
+        body.prepend(notice);
+      }
+    } finally { loading = false; }
+  }
+  load();
+  pollTimer = setInterval(() => load(), 7000);
+})();
+</script>
+</body>
+</html>

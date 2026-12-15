@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="icon" href="/assets/favicon.ico?v=20261213" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261213">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261213">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261213">
+  <meta name="theme-color" content="#05070b">
+
+<script id="axp-instant-cache">
+(() => {
+  const nativeFetch = window.fetch.bind(window);
+  const prefix = 'axp:data:v3:';
+  const cacheable = (url, method) => method === 'GET' && /^\/api\/(dashboard\/me|transactions(?:\?|$)|merchant\/accounts|merchant\/connection-status)/.test(url);
+  const keyFor = url => prefix + url;
+  const removeAll = () => {
+    try {
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith('axp:data:v2:') || key.startsWith(prefix)) sessionStorage.removeItem(key);
+      }
+    } catch {}
+  };
+  const save = async (key, response) => {
+    if (!response || !response.ok) return;
+    try {
+      const body = await response.clone().text();
+      sessionStorage.setItem(key, JSON.stringify({ body, status: response.status, statusText: response.statusText, headers: [...response.headers], savedAt: Date.now() }));
+    } catch {}
+  };
+  const inFlight = new Map();
+  const refresh = (key, input, init) => {
+    if (inFlight.has(key)) return inFlight.get(key);
+    const task = nativeFetch(input, { ...init, cache: 'no-store' }).then(async response => {
+      if (response.ok) await save(key, response);
+      else if (response.status === 401 || response.status === 403) {
+        removeAll();
+        if (response.status === 401 && /\/api\/(dashboard\/me|transactions|merchant\/accounts|merchant\/connection-status)/.test(key)) {
+          window.dispatchEvent(new Event('axp:cache-auth-expired'));
+        }
+      }
+      return response;
+    }).finally(() => inFlight.delete(key));
+    inFlight.set(key, task);
+    return task;
+  };
+  window.fetch = function(input, init = {}) {
+    let url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = String(init.method || (input && input.method) || 'GET').toUpperCase();
+    try { const parsed = new URL(url, location.href); url = parsed.pathname + parsed.search; } catch {}
+    if (!cacheable(url, method)) {
+      return nativeFetch(input, init).then(response => {
+        if (method !== 'GET' && response.ok && url.startsWith('/api/')) removeAll();
+        if ((response.status === 401 || response.status === 403) && url.startsWith('/api/')) removeAll();
+        return response;
+      });
+    }
+    const key = keyFor(url);
+    if (init.cache === 'no-store') {
+      return nativeFetch(input, init).then(async response => {
+        if (response.ok) await save(key, response);
+        else if (response.status === 401 || response.status === 403) removeAll();
+        return response;
+      });
+    }
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch {}
+    if (cached && typeof cached.body === 'string') {
+      // Return the last successful payload immediately, then refresh silently.
+      void refresh(key, input, init).catch(() => {});
+      return Promise.resolve(new Response(cached.body, {
+        status: cached.status || 200,
+        statusText: cached.statusText || 'OK',
+        headers: cached.headers || []
+      }));
+    }
+    try { sessionStorage.removeItem(key); } catch {}
+    return refresh(key, input, init);
+  };
+  window.addEventListener('axp:cache-auth-expired', () => {
+    const returnTo = location.pathname + location.search;
+    window.location.replace('/login?returnTo=' + encodeURIComponent(returnTo));
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'axp:logout') removeAll();
+  });
+})();
+</script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profil Akun — ArulzXD Pay</title>
+<meta content="#eaf6ff" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        }
+      }
+    }
+  };
+</script>
+<style id="axp-aurora-theme">
+  :root {
+    color-scheme: light;
+    --axp-ink: #172b4d;
+    --axp-body: #344b68;
+    --axp-muted: #687d98;
+    --axp-line: rgba(130, 156, 198, 0.26);
+    --axp-shadow: 0 16px 40px rgba(42, 70, 118, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 86px;
+  }
+
+  body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 1px;
+    color: var(--axp-body);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background: linear-gradient(132deg, #eaf6ff 0%, #f3efff 44%, #e8fbf7 78%, #f5f9ff 100%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -18%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 12% 18%, rgba(78, 183, 255, 0.26), transparent 36%),
+      radial-gradient(ellipse at 85% 14%, rgba(169, 126, 255, 0.22), transparent 35%),
+      radial-gradient(ellipse at 55% 85%, rgba(75, 218, 185, 0.22), transparent 38%);
+    filter: blur(44px);
+    animation: axpAuroraDrift 24s ease-in-out infinite alternate;
+  }
+
+  @keyframes axpAuroraDrift {
+    0% { transform: translate3d(-1.5%, 1%, 0) rotate(-3deg) scale(0.98); }
+    100% { transform: translate3d(1.5%, -1%, 0) rotate(5deg) scale(1.04); }
+  }
+
+  /* Glass Card & Surface */
+  .aurora-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(240, 247, 255, 0.86));
+    border: 1px solid var(--axp-line);
+    border-radius: 24px;
+    box-shadow: var(--axp-shadow), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .aurora-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(130, 156, 198, 0.18);
+    background: linear-gradient(105deg, rgba(235, 244, 255, 0.72), rgba(236, 252, 248, 0.72));
+  }
+
+  .aurora-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--axp-ink);
+    letter-spacing: -0.01em;
+  }
+
+  .aurora-icon-pill {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    background: linear-gradient(135deg, rgba(113, 101, 233, 0.14), rgba(59, 189, 206, 0.16));
+    color: #3f58a8;
+    border: 1px solid rgba(113, 101, 233, 0.18);
+    flex-shrink: 0;
+  }
+
+  .aurora-subbox {
+    background: rgba(246, 250, 255, 0.86);
+    border: 1px solid rgba(130, 156, 198, 0.24);
+    border-radius: 16px;
+  }
+
+  .aurora-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: linear-gradient(100deg, #e7f0ff, #e4faf4);
+    color: #26568b;
+    border: 1px solid rgba(111, 146, 201, 0.26);
+  }
+
+  .aurora-badge.success {
+    background: #e1f8ef;
+    color: #087653;
+    border-color: rgba(8, 118, 83, 0.22);
+  }
+
+  .aurora-badge.warning {
+    background: #fff6dc;
+    color: #8f6200;
+    border-color: rgba(180, 130, 16, 0.25);
+  }
+
+  .aurora-badge.danger {
+    background: #ffe9ef;
+    color: #b42846;
+    border-color: rgba(180, 40, 70, 0.22);
+  }
+
+  /* Buttons */
+  .axp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 13px;
+    border: 1px solid rgba(78, 125, 194, 0.22);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  .axp-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.02);
+  }
+
+  .axp-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .axp-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .axp-btn-primary {
+    background: linear-gradient(115deg, #4b8fe2, #7366e6);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(84, 108, 214, 0.24);
+  }
+
+  .axp-btn-emerald {
+    background: linear-gradient(115deg, #0ea674, #2ec49b);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(14, 166, 116, 0.22);
+  }
+
+  .axp-btn-soft {
+    background: rgba(255, 255, 255, 0.92);
+    color: #243b5a;
+    border-color: rgba(126, 153, 193, 0.34);
+    box-shadow: 0 4px 12px rgba(40, 65, 109, 0.06);
+  }
+
+  .axp-btn-soft:hover:not(:disabled) {
+    background: #f1f6ff;
+  }
+
+  .axp-btn-danger {
+    background: #fff0f3;
+    color: #be2a49;
+    border-color: rgba(190, 42, 73, 0.24);
+  }
+
+  /* Inputs */
+  .aurora-input {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1px solid rgba(126, 153, 193, 0.38);
+    background: rgba(255, 255, 255, 0.95);
+    color: #1c3252;
+    font-size: 13px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .aurora-input:focus {
+    outline: none;
+    border-color: #5b8fe6;
+    box-shadow: 0 0 0 3px rgba(91, 143, 230, 0.18);
+  }
+
+  .aurora-input[readonly] {
+    background: #f3f7fd;
+    color: #2b4466;
+  }
+
+  .aurora-file-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 1px dashed rgba(99, 134, 189, 0.5);
+    background: rgba(246, 250, 255, 0.9);
+    color: #354e70;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  .aurora-file-input::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(113, 101, 233, 0.25);
+    background: linear-gradient(115deg, #eef3ff, #e6faf6);
+    color: #2c4a7a;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* SweetAlert Aurora */
+  .aurora-swal {
+    border-radius: 22px !important;
+    border: 1px solid rgba(130, 156, 198, 0.35) !important;
+    background: linear-gradient(145deg, #ffffff, #f2f7ff) !important;
+    color: #172b4d !important;
+    box-shadow: 0 22px 55px rgba(28, 52, 92, 0.18) !important;
+  }
+
+  /* Top Header & Right-Side Half-Screen Drawer */
+  .axp-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 74px;
+    padding: 12px clamp(16px, 3.5vw, 36px);
+    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid rgba(130, 155, 196, 0.22);
+    box-shadow: 0 8px 26px rgba(44, 67, 111, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .axp-top-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: #1c3151;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+
+  .axp-top-brand b { color: #248eaa; }
+
+  .axp-top-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7165e9, #3bbdce);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    box-shadow: 0 8px 20px rgba(91, 105, 214, 0.24);
+  }
+
+  .axp-menu-toggle {
+    position: relative;
+    z-index: 9002;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(124, 150, 192, 0.3);
+    border-radius: 15px;
+    background: #fff;
+    color: #263c5a;
+    box-shadow: 0 7px 20px rgba(40, 65, 109, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .axp-menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 4px;
+    background: currentColor;
+  }
+
+  .axp-sidebar {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: 50vw;
+    max-width: 430px;
+    min-width: 280px;
+    height: 100dvh;
+    z-index: 1000001;
+    display: flex;
+    flex-direction: column;
+    padding: calc(18px + env(safe-area-inset-top)) clamp(14px, 2.2vw, 24px) calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-left: 1px solid rgba(128, 151, 194, 0.28);
+    background: linear-gradient(155deg, rgba(250, 253, 255, 0.985), rgba(241, 247, 255, 0.985) 52%, rgba(235, 252, 249, 0.985));
+    box-shadow: -22px 0 66px rgba(20, 38, 73, 0.2);
+    backdrop-filter: blur(24px);
+    transform: translate3d(105%, 0, 0);
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.3s;
+  }
+
+  body.axp-sidebar-open .axp-sidebar {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+
+  .axp-sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000;
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    background: rgba(17, 31, 56, 0.42);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s, visibility 0.24s;
+    cursor: pointer;
+  }
+
+  body.axp-sidebar-open .axp-sidebar-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .axp-menu-lock { overflow: hidden; }
+
+  .axp-drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 3px 0 18px;
+    border-bottom: 1px solid rgba(126, 151, 190, 0.22);
+  }
+
+  .axp-drawer-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #223957;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .axp-drawer-title b {
+    display: block;
+    margin-top: 2px;
+    color: #288da4;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .axp-drawer-close {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(125, 149, 188, 0.25);
+    border-radius: 12px;
+    background: #fff;
+    color: #344963;
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(40, 65, 110, 0.07);
+    cursor: pointer;
+  }
+
+  .axp-drawer-nav {
+    display: grid;
+    gap: 6px;
+    padding: 18px 0 14px;
+  }
+
+  .axp-side-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 11px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    color: #405571;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.18s, border-color 0.18s, color 0.18s;
+  }
+
+  .axp-side-link:hover,
+  .axp-side-link.is-active {
+    background: linear-gradient(100deg, rgba(118, 139, 235, 0.12), rgba(70, 194, 194, 0.12));
+    border-color: rgba(119, 145, 205, 0.2);
+    color: #4053a1;
+  }
+
+  .axp-nav-icon {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf2ff;
+    color: #6262c7;
+    font-size: 17px;
+  }
+
+  .axp-nav-arrow {
+    margin-left: auto;
+    color: #91a0b5;
+    font-size: 20px;
+  }
+
+  .axp-drawer-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    color: #7c8ba2;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .axp-online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #28bd96;
+    box-shadow: 0 0 0 4px rgba(40, 189, 150, 0.14);
+  }
+  body { top: 0 !important; }
+
+  /* Shared Footer (100% Identik Dashboard) */
+  .gp-footer {
+    display: block !important;
+    width: min(1240px, calc(100% - 32px)) !important;
+    max-width: 1240px !important;
+    margin: 48px auto 96px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(132, 157, 199, .25) !important;
+    border-radius: 23px !important;
+    background: rgba(255, 255, 255, .84) !important;
+    color: #455a75 !important;
+    box-shadow: 0 16px 42px rgba(46, 72, 116, .09) !important;
+    backdrop-filter: blur(18px) !important;
+    overflow: hidden !important;
+  }
+
+  .gp-footer-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .gp-footer-top {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.7fr) minmax(130px, .65fr) minmax(150px, .8fr) !important;
+    align-items: start !important;
+    gap: 28px !important;
+    padding: 28px 30px 24px !important;
+  }
+
+  .gp-footer-about {
+    min-width: 0 !important;
+  }
+
+  .gp-footer-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    color: #1e3557 !important;
+    font-size: 17px !important;
+    font-weight: 900 !important;
+  }
+
+  .gp-footer-mark {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #6c8bf0, #43c6c4) !important;
+    color: #fff !important;
+    font-weight: 950 !important;
+    box-shadow: 0 7px 18px rgba(95, 129, 221, .2) !important;
+  }
+
+  .gp-footer p {
+    max-width: 430px !important;
+    margin: 13px 0 14px !important;
+    color: #647791 !important;
+    font-size: 12px !important;
+    line-height: 1.75 !important;
+  }
+
+  .gp-socials {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .gp-socials a {
+    display: grid !important;
+    place-items: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    border: 1px solid rgba(126, 151, 190, .22) !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, #f4f7ff, #eaf8f7) !important;
+    color: #506b9e !important;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .gp-socials a:hover {
+    background: #ffffff !important;
+    color: #2563eb !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+  }
+
+  .gp-socials svg {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    fill: currentColor !important;
+    stroke: none !important;
+  }
+
+  .gp-footer-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+  }
+
+  .gp-footer-column strong {
+    margin: 2px 0 5px !important;
+    color: #263e5e !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    letter-spacing: .12em !important;
+  }
+
+  .gp-footer-column a {
+    display: block !important;
+    color: #60748e !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    font-weight: 650 !important;
+    text-decoration: none !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .gp-footer-column a:hover {
+    color: #367eaa !important;
+  }
+
+  .gp-footer-bottom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 24px !important;
+    flex-wrap: wrap !important;
+    padding: 15px 30px !important;
+    border-top: 1px solid rgba(132, 157, 199, .18) !important;
+    background: rgba(237, 245, 255, .64) !important;
+    color: #7789a0 !important;
+    font-size: 10px !important;
+    line-height: 1.6 !important;
+  }
+
+  .gp-footer-bottom span {
+    color: inherit !important;
+  }
+
+  /* Live Chat light aurora + WhatsApp-style compose widget (100% Identik Dashboard) */
+  #axpLiveChat {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    z-index: 9999 !important;
+    color: #243a59 !important;
+    font-family: inherit !important;
+  }
+
+  #axpChatToggle {
+    border: 1px solid rgba(255, 255, 255, .45) !important;
+    border-radius: 999px !important;
+    padding: 13px 18px !important;
+    background: linear-gradient(115deg, #3f9bd0, #776bd4) !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 850 !important;
+    box-shadow: 0 12px 32px rgba(67, 103, 174, .28) !important;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  #axpChatToggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(67, 103, 174, .34) !important;
+  }
+
+  #axpChatPanel {
+    display: none;
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 64px !important;
+    width: min(370px, calc(100vw - 32px)) !important;
+    height: min(560px, 70vh) !important;
+    border: 1px solid rgba(125, 151, 193, .28) !important;
+    border-radius: 22px !important;
+    background: linear-gradient(150deg, rgba(255, 255, 255, .98), rgba(237, 246, 255, .98)) !important;
+    color: #263d5c !important;
+    box-shadow: 0 24px 65px rgba(28, 49, 87, .22) !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(20px) !important;
+  }
+
+  #axpChatPanel.open {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .axp-chat-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 14px 16px !important;
+    background: linear-gradient(110deg, #4b9ed1, #8274d9) !important;
+    color: #fff !important;
+    font-size: 13.5px !important;
+    font-weight: 850 !important;
+  }
+
+  .axp-chat-head button {
+    color: #fff !important;
+    background: rgba(255, 255, 255, .18) !important;
+    border: 1px solid rgba(255, 255, 255, .25) !important;
+    border-radius: 9px !important;
+    min-width: 30px;
+    min-height: 30px;
+    cursor: pointer;
+  }
+
+  .axp-chat-body {
+    display: flex !important;
+    flex: 1 !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 14px !important;
+    overflow: auto !important;
+    color: #344b68 !important;
+    background: linear-gradient(180deg, rgba(238, 245, 252, .72), rgba(232, 247, 243, .65)) !important;
+  }
+
+  .axp-chat-msg {
+    max-width: 84% !important;
+    padding: 10px 13px !important;
+    border: 1px solid rgba(126, 151, 190, .18) !important;
+    border-radius: 16px 16px 16px 4px !important;
+    background: #fff !important;
+    color: #314966 !important;
+    overflow-wrap: anywhere !important;
+    box-shadow: 0 3px 10px rgba(44, 70, 111, .06) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  .axp-chat-msg.mine {
+    align-self: flex-end !important;
+    border-radius: 16px 16px 4px 16px !important;
+    background: linear-gradient(135deg, #00a884, #0d9488) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+  }
+
+  .axp-chat-msg small {
+    display: block !important;
+    margin-top: 4px !important;
+    color: #71839b !important;
+    font-size: 10px !important;
+    text-align: right !important;
+  }
+
+  .axp-chat-msg.mine small {
+    color: rgba(255, 255, 255, .86) !important;
+  }
+
+  .axp-chat-msg img {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 180px !important;
+    margin-bottom: 6px !important;
+    border-radius: 10px !important;
+  }
+
+  .axp-chat-quick {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 8px 12px !important;
+    background: rgba(255, 255, 255, .65) !important;
+    border-top: 1px solid rgba(126, 151, 190, .14) !important;
+  }
+
+  .axp-chat-quick button {
+    border: 1px solid rgba(97, 151, 202, .25) !important;
+    border-radius: 20px !important;
+    padding: 5px 10px !important;
+    background: #edf5ff !important;
+    color: #365b80 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+  }
+
+  /* Tampilan Compose Chat ala WhatsApp */
+  .axp-chat-compose {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 9px 11px !important;
+    border-top: 1px solid rgba(126, 151, 190, .2) !important;
+    background: #f0f4f9 !important;
+  }
+
+  .axp-wa-input-pill {
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(126, 151, 190, .28) !important;
+    border-radius: 9999px !important;
+    padding: 3px 6px 3px 14px !important;
+    box-shadow: 0 2px 6px rgba(24, 45, 80, .05) !important;
+  }
+
+  .axp-wa-input-pill input[type="text"],
+  .axp-wa-input-pill #axpChatText {
+    min-width: 0 !important;
+    flex: 1 !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 7px 6px 7px 0 !important;
+    font-size: 13px !important;
+    color: #1e3352 !important;
+  }
+
+  .axp-wa-attach-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    color: #54656f !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    transition: background .15s ease, color .15s ease !important;
+  }
+
+  .axp-wa-attach-btn:hover {
+    background: #eef3f9 !important;
+    color: #00a884 !important;
+  }
+
+  .axp-wa-send-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #00a884, #087653) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 168, 132, .32) !important;
+    cursor: pointer !important;
+    transition: transform .15s ease, filter .15s ease !important;
+  }
+
+  .axp-wa-send-btn:hover:not(:disabled) {
+    transform: scale(1.04) !important;
+    filter: brightness(1.05) !important;
+  }
+
+  .axp-wa-send-btn:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+  }
+
+  #axpChatPreview {
+    max-height: 84px !important;
+    padding: 6px 12px !important;
+    background: #f0f4f9 !important;
+  }
+
+  #axpChatPreview:empty {
+    display: none !important;
+  }
+
+  #axpChatPreview img {
+    height: 68px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(126, 151, 190, .3) !important;
+  }
+
+  @media (max-width: 700px) {
+    .axp-topbar { min-height: 66px; padding: 9px 15px; }
+    .axp-sidebar { width: 50vw; min-width: 245px; }
+    .gp-footer {
+      width: calc(100% - 24px) !important;
+      margin: 34px 12px 88px !important;
+      border-radius: 19px !important;
+    }
+    .gp-footer-top {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 20px 14px !important;
+      padding: 19px !important;
+    }
+    .gp-footer-about { grid-column: 1 / -1 !important; }
+    .gp-footer-column { gap: 8px !important; }
+    .gp-footer-column a { font-size: 11px !important; }
+    .gp-footer-bottom {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      padding: 13px 19px !important;
+    }
+    #axpLiveChat { right: 14px !important; bottom: 14px !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+  body{top:0!important}
+  .swal2-container{z-index:2147483000!important;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 14px!important}
+  .swal2-container.swal2-top-end,.swal2-container.swal2-top-right{align-items:flex-start!important;justify-content:flex-end!important}
+  .swal2-container.swal2-top-end .swal2-popup,.swal2-container.swal2-top-right .swal2-popup{margin-top:0!important}
+  .swal2-popup{z-index:2147483001!important}
+  .swal2-container .swal2-select,.swal2-container select{appearance:auto!important;position:static!important;opacity:1!important;pointer-events:auto!important}
+  .swal2-container .neo-select-shell{display:contents!important}
+  .swal2-container .neo-select-trigger,.swal2-container .neo-select-portal-menu{display:none!important}
+  .swal2-toast{max-width:min(420px,calc(100vw - 28px))!important;box-shadow:0 12px 32px rgba(18,35,65,.24)!important;border-radius:14px!important}
+  @media(max-width:700px){.swal2-container{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px!important}.swal2-toast{width:auto!important}}
+</style>
+<style id="axp-customer-service-refresh">
+  /* Navigasi utama: ikon SVG konsisten di seluruh halaman */
+  .axp-side-link .axp-nav-icon {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 11px !important;
+    background: #edf4ff !important;
+    color: #2457ef !important;
+    font-size: 0 !important;
+  }
+  .axp-side-link .axp-nav-icon svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  .axp-side-link:hover .axp-nav-icon,
+  .axp-side-link.is-active .axp-nav-icon {
+    background: #e4edff !important;
+    color: #1748e8 !important;
+  }
+
+  /* Tombol pembuka customer service memakai ikon biru yang diberikan */
+  #axpLiveChat #axpChatToggle {
+    display: grid !important;
+    place-items: center !important;
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px !important;
+    min-height: 70px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    line-height: 0 !important;
+    transition: transform .2s ease, filter .2s ease !important;
+  }
+  #axpLiveChat #axpChatToggle:hover {
+    transform: translateY(-3px) scale(1.04) !important;
+    filter: drop-shadow(0 9px 16px rgba(37, 83, 245, .24)) !important;
+  }
+  #axpLiveChat #axpChatToggle:focus-visible {
+    outline: 3px solid rgba(37, 83, 245, .3) !important;
+    outline-offset: 4px !important;
+  }
+  #axpLiveChat #axpChatToggle img {
+    display: block !important;
+    width: 70px !important;
+    height: 70px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    pointer-events: none !important;
+    filter: drop-shadow(0 7px 13px rgba(37, 83, 245, .17)) !important;
+  }
+
+  /* Header chat menampilkan avatar customer service dan status 24/7 */
+  #axpLiveChat .axp-chat-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 76px !important;
+    padding: 13px 16px !important;
+    background: linear-gradient(115deg, #2057f0, #3478ff) !important;
+    color: #fff !important;
+  }
+  #axpLiveChat .axp-chat-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    min-width: 0 !important;
+  }
+  #axpLiveChat .axp-chat-brand > img {
+    display: block !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 2px !important;
+    border: 2px solid rgba(255,255,255,.85) !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    color: #fff !important;
+    line-height: 1.2 !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy strong {
+    display: block !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.2px !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy small {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: rgba(255,255,255,.9) !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy small i {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #60f0a4 !important;
+    box-shadow: 0 0 0 3px rgba(96,240,164,.17) !important;
+  }
+  #axpLiveChat .axp-chat-head > button {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  #axpLiveChat #axpChatPanel {
+    bottom: 86px !important;
+  }
+  @media (max-width: 520px) {
+    #axpLiveChat #axpChatToggle,
+    #axpLiveChat #axpChatToggle img {
+      width: 62px !important;
+      height: 62px !important;
+      min-width: 62px !important;
+      min-height: 62px !important;
+    }
+    #axpLiveChat #axpChatPanel {
+      right: 0 !important;
+      bottom: 76px !important;
+      width: min(370px, calc(100vw - 24px)) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #axpLiveChat #axpChatToggle { transition: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/axp-chat.css?v=20261213-launcherfix3">
+
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+
+<link rel="stylesheet" href="/assets/axp-aurora-theme.css">
+
+<style id="axp-profile-aurora-select">
+.aurora-select-shell{position:relative;display:block;width:100%;min-width:0;isolation:isolate}
+.aurora-select-native{position:absolute!important;inset:0;width:100%;height:100%;opacity:0!important;pointer-events:none!important}
+.aurora-select-trigger{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:1px solid rgba(111,139,203,.3);border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(238,245,255,.94) 58%,rgba(231,255,249,.9));color:#31476b;font-size:12px;font-weight:800;text-align:left;box-shadow:0 8px 20px rgba(75,105,165,.07);cursor:pointer;transition:.2s}
+.aurora-select-trigger:focus-visible{outline:3px solid rgba(102,145,245,.25);border-color:#7799ed}.aurora-select-trigger:disabled{opacity:.55;cursor:not-allowed}.aurora-select-option:disabled{opacity:.42;cursor:not-allowed}.aurora-select-option:focus-visible{outline:2px solid #7799ed;outline-offset:1px}
+.aurora-select-trigger:after{content:"";width:8px;height:8px;border-right:2px solid #7189b8;border-bottom:2px solid #7189b8;transform:rotate(45deg) translateY(-2px);margin-right:3px}
+.aurora-select-menu{position:fixed;z-index:300000;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;max-height:min(60vh,420px);overflow:auto;padding:10px;border:1px solid rgba(115,143,203,.3);border-radius:16px;background:linear-gradient(145deg,#fff,#f0f5ff 60%,#eafff8);box-shadow:0 18px 50px rgba(40,65,115,.2)}
+.aurora-select-menu[hidden],.aurora-select-backdrop[hidden]{display:none!important}
+.aurora-select-option{width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:rgba(255,255,255,.82);color:#415675;text-align:left;font-size:12px;font-weight:750;cursor:pointer}
+.aurora-select-option:hover,.aurora-select-option[aria-selected="true"]{border-color:rgba(104,142,226,.3);background:linear-gradient(100deg,rgba(216,231,255,.95),rgba(221,250,243,.95));color:#2e5aa6}
+.aurora-select-backdrop{position:fixed;inset:0;z-index:299999;background:rgba(26,42,72,.16);backdrop-filter:blur(2px)}
+</style>
+<link rel="stylesheet" href="/assets/axp-global-chat.css?v=20261213-touchreply2">
+<style>.profile-avatar-camera{position:absolute;right:-7px;bottom:-7px;display:grid;place-items:center;width:31px;height:31px;border:2px solid #fff;border-radius:50%;background:linear-gradient(135deg,#327de6,#7664df 60%,#18a99e);color:#fff;box-shadow:0 5px 15px #4668b744;cursor:pointer}.profile-avatar-camera:disabled{opacity:.55;cursor:wait}</style>
+<link rel="stylesheet" href="/assets/axp-community.css?v=20261213-community1">
+
+<style id="axp-unified-footer-aurora">
+.axp-site-footer{
+  width:min(1160px,calc(100% - 32px));
+  margin:30px auto calc(104px + env(safe-area-inset-bottom,0px));
+  position:relative;
+  z-index:1;
+  color:#34486f;
+  font-family:inherit;
+}
+.axp-footer-shell{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:26px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(244,247,255,.91) 52%,rgba(235,251,248,.90));
+  box-shadow:0 20px 54px rgba(65,84,148,.13),0 3px 12px rgba(98,122,190,.07);
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+  isolation:isolate;
+}
+.axp-footer-shell:before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(108,157,255,.23),transparent 39%),
+    radial-gradient(ellipse at 92% 8%,rgba(180,129,255,.20),transparent 36%),
+    radial-gradient(ellipse at 56% 100%,rgba(57,213,190,.16),transparent 42%);
+}
+.axp-footer-top{
+  padding:24px 26px 22px;
+  border-bottom:1px solid rgba(137,158,211,.20);
+}
+.axp-footer-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#26385f;
+  font-size:clamp(19px,3vw,25px);
+  line-height:1.15;
+  font-weight:950;
+  letter-spacing:-.045em;
+}
+.axp-footer-mark{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:15px;
+  color:#fff;
+  font-size:19px;
+  font-weight:950;
+  background:linear-gradient(135deg,#5d91f2 0%,#8c70e8 52%,#20b6aa 100%);
+  box-shadow:0 8px 20px rgba(103,119,220,.25),inset 0 1px 0 rgba(255,255,255,.34);
+}
+.axp-footer-about p{
+  max-width:720px;
+  margin:13px 0 0;
+  color:#687a9b;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.75;
+}
+.axp-footer-socials{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+}
+.axp-footer-socials a{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(139,158,209,.26);
+  border-radius:13px;
+  color:#536b9b;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(234,241,255,.82));
+  box-shadow:0 5px 14px rgba(79,99,157,.08);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.axp-footer-socials a:hover{
+  transform:translateY(-3px);
+  border-color:rgba(116,127,224,.56);
+  color:#fff;
+  background:linear-gradient(120deg,#648ff0,#9077e8 58%,#20b4a8);
+  box-shadow:0 10px 22px rgba(101,119,219,.22);
+}
+.axp-footer-socials svg{width:18px;height:18px;display:block;fill:currentColor}
+.axp-footer-socials svg[stroke]{fill:none}
+.axp-footer-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  background:linear-gradient(120deg,rgba(241,246,255,.70),rgba(238,251,249,.68));
+}
+.axp-footer-section{
+  min-width:0;
+  padding:21px 26px 23px;
+}
+.axp-footer-section+ .axp-footer-section{
+  border-left:1px solid rgba(137,158,211,.22);
+}
+.axp-footer-section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.axp-footer-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  border:1px solid rgba(125,145,217,.20);
+  border-radius:999px;
+  color:#4e6090;
+  background:linear-gradient(110deg,rgba(113,155,246,.14),rgba(165,130,239,.13),rgba(77,207,188,.13));
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:.075em;
+}
+.axp-footer-kicker{
+  color:#8b98b1;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+.axp-footer-channels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.axp-footer-channel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+  padding:11px;
+  border:1px solid rgba(137,158,211,.23);
+  border-radius:15px;
+  color:#42577f;
+  text-decoration:none;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 6px 16px rgba(68,89,151,.06);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.axp-footer-channel:hover{
+  transform:translateY(-2px);
+  border-color:rgba(111,132,224,.48);
+  box-shadow:0 11px 22px rgba(68,89,151,.12);
+}
+.axp-footer-channel-main{display:flex;align-items:center;gap:9px;min-width:0}
+.axp-footer-channel-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 35px;
+  width:35px;
+  height:35px;
+  border-radius:12px;
+  color:#fff;
+  background:linear-gradient(135deg,#5c91ef,#8c70e5 60%,#21b6a8);
+  box-shadow:0 5px 12px rgba(95,117,215,.18);
+}
+.axp-footer-channel-icon svg{width:17px;height:17px;fill:currentColor}
+.axp-footer-channel-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.axp-footer-channel-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d527c;font-size:11px;font-weight:950}
+.axp-footer-channel-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8996ae;font-size:9px;font-weight:650}
+.axp-footer-external{flex:0 0 auto;width:14px;height:14px;color:#8493b0}
+.axp-footer-nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 14px;
+}
+.axp-footer-nav a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  color:#637595;
+  font-size:11px;
+  font-weight:850;
+  line-height:1.4;
+  text-decoration:none;
+  transition:color .18s ease,transform .18s ease;
+}
+.axp-footer-nav a:hover{color:#655fbd;transform:translateX(2px)}
+.axp-footer-nav-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6998f3,#9a7ce8,#39cbb5);
+  box-shadow:0 0 0 3px rgba(124,145,226,.10);
+}
+.axp-footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding:14px 26px;
+  color:rgba(255,255,255,.88);
+  background:linear-gradient(110deg,#344b86 0%,#625cae 54%,#168f91 100%);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.015em;
+}
+.axp-footer-bottom strong{color:#fff;font-weight:950}
+.axp-footer-bottom span:last-child{text-align:right;color:rgba(255,255,255,.78)}
+@media(max-width:680px){
+  .axp-site-footer{width:calc(100% - 22px);margin-top:24px;margin-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+  .axp-footer-shell{border-radius:21px}
+  .axp-footer-top{padding:20px 18px}
+  .axp-footer-main{grid-template-columns:1fr}
+  .axp-footer-section{padding:18px}
+  .axp-footer-section+.axp-footer-section{border-left:0;border-top:1px solid rgba(137,158,211,.22)}
+  .axp-footer-bottom{padding:14px 18px;align-items:flex-start;flex-direction:column}
+  .axp-footer-bottom span:last-child{text-align:left}
+}
+@media(max-width:390px){
+  .axp-footer-channels{grid-template-columns:1fr}
+  .axp-footer-nav{gap:10px}
+  .axp-footer-channel{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .axp-footer-socials a,.axp-footer-channel,.axp-footer-nav a{transition:none}
+}
+</style>
+
+<link rel="stylesheet" href="/assets/axp-swal-aurora.css?v=20261213">
+<script defer src="/assets/axp-swal-aurora.js?v=20261213"></script>
+
+  <style id="axp-fee-payer-cards">
+    .axp-fee-payer-options {
+      display: grid;
+      gap: 14px;
+    }
+
+    .axp-fee-payer-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      min-width: 0;
+      padding: 22px 24px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 22px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .axp-fee-payer-option:hover {
+      border-color: #9acbd8;
+      background: #f4fbff;
+    }
+
+    .axp-fee-payer-option.is-selected {
+      border-color: #41aabd;
+      background: #eff9fd;
+      box-shadow: inset 0 0 0 1px rgba(65, 170, 189, .12);
+    }
+
+    .axp-fee-payer-option input[type="radio"] {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      margin: 4px 0 0;
+      accent-color: #147bd1;
+      cursor: pointer;
+    }
+
+    .axp-fee-payer-copy {
+      display: grid;
+      min-width: 0;
+      gap: 10px;
+    }
+
+    .axp-fee-payer-copy strong {
+      color: #172033;
+      font-size: 18px;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    .axp-fee-payer-copy span {
+      color: #778394;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 640px) {
+      .axp-fee-payer-option {
+        gap: 15px;
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+
+      .axp-fee-payer-copy strong {
+        font-size: 16px;
+      }
+
+      .axp-fee-payer-copy span {
+        font-size: 13px;
+      }
+    }
+  </style>
+
+
+  <link rel="stylesheet" href="/assets/axp-navigation.css?v=20261215-aurora-card1">
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-slate-900">
+
+<!-- TOP HEADER -->
+<header class="axp-topbar" role="banner">
+  <a class="axp-top-brand" href="/" aria-label="ArulzXD Pay — Beranda">
+    <span class="axp-top-mark" aria-hidden="true">A</span>
+    <span>ArulzXD <b>Pay</b></span>
+  </a>
+  <button class="axp-menu-toggle" id="axpMenuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="axpRightDrawer" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-7 space-y-6">
+  <section id="accountReviewNotice" class="hidden rounded-2xl border border-amber-200 bg-amber-50/90 px-5 py-4 text-amber-900 shadow-sm" role="status">
+    <div class="flex items-start gap-3"><span class="mt-0.5 text-lg">◷</span><div><strong id="accountReviewTitle" class="block text-sm font-extrabold">Akun menunggu peninjauan</strong><p id="accountReviewText" class="mt-1 text-xs leading-relaxed">Lengkapi tujuan penggunaan website atau toko digital Anda. Akun akan aktif setelah disetujui administrator.</p></div></div>
+  </section>
+
+  <!-- 1. PROFIL MERCHANT & AKUN -->
+  <section class="aurora-card">
+    <div class="aurora-card-head">
+      <h1 class="aurora-card-title">
+        <span class="aurora-icon-pill">◎</span>
+        <span>Profil &amp; Akun</span>
+      </h1>
+      <span class="aurora-badge" id="profilePlanBadge">AKUN AKTIF</span>
+    </div>
+    <div class="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <div class="flex items-center gap-4 min-w-0">
+        <div class="relative shrink-0">
+          <div id="profileAvatarBox" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-teal-400 text-white shadow-md flex items-center justify-center font-extrabold text-xl overflow-hidden">AX</div>
+          <button type="button" id="profileAvatarChange" class="profile-avatar-camera" aria-label="Ubah foto profil" title="Ubah foto profil"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h-4l-2 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+          <input type="file" id="profileAvatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <div class="space-y-1 min-w-0">
+          <h2 id="profileName" class="text-xl sm:text-2xl font-extrabold text-slate-900 truncate">Memuat...</h2>
+          <p id="profileEmail" class="font-mono text-xs font-semibold text-slate-600 truncate">-</p>
+          <p id="profileJoined" class="text-xs font-medium text-slate-500">Bergabung: -</p>
+        </div>
+      </div>
+      <div class="w-full sm:w-auto flex gap-2.5 shrink-0">
+        <button type="button" onclick="editProfileName()" class="flex-1 sm:flex-none axp-btn axp-btn-soft">
+          Edit Nama
+        </button>
+        <button type="button" onclick="logout()" class="flex-1 sm:flex-none axp-btn axp-btn-danger">
+          Logout
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ringkasan akun dan batas request -->
+  
+
+  <!-- 3. GABUNGAN: KREDENSIAL API, WEBHOOK & PENGATURAN INTEGRASI -->
+  <section class="aurora-card" id="webhook">
+    <div class="aurora-card-head">
+      <h2 class="aurora-card-title">
+        <span class="aurora-icon-pill">⌘</span>
+        <span>Kredensial API, Webhook &amp; Integrasi</span>
+      </h2>
+      <span class="aurora-badge">HMAC-SHA256</span>
+    </div>
+    <div class="p-6 space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- X-API-KEY -->
+        <div class="space-y-1.5">
+          <label for="profileApiKey" class="block text-xs font-bold uppercase tracking-wide text-slate-600">API Key Akun</label>
+          <div class="flex gap-2">
+            <input id="profileApiKey" type="text" readonly class="aurora-input font-mono text-xs font-bold flex-1 min-w-0" placeholder="axp_live_..."/>
+            <button type="button" onclick="copyProfileApiKey()" class="axp-btn axp-btn-soft shrink-0">Salin</button>
+            <button type="button" onclick="resetProfileApiKey()" class="axp-btn axp-btn-danger shrink-0">Reset</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Sertakan pada header <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">X-API-Key</code> saat memanggil REST API.</p>
+        </div>
+
+        <!-- WEBHOOK SECRET -->
+        <div class="space-y-1.5">
+          <label for="integrationWebhookSecret" class="block text-xs font-bold uppercase tracking-wide text-slate-600">Webhook Secret (HMAC-SHA256)</label>
+          <div class="flex gap-2">
+            <input id="integrationWebhookSecret" type="text" readonly autocomplete="off" class="aurora-input font-mono text-xs font-bold flex-1 min-w-0" placeholder="whsec_..."/>
+            <button type="button" onclick="copyIntegrationWebhookSecret()" class="axp-btn axp-btn-soft shrink-0">Salin Secret</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Simpan secara privat di server backend untuk memverifikasi <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">X-ArulzXD-Signature</code>.</p>
+        </div>
+
+        <!-- WEBHOOK URL -->
+        <div class="space-y-1.5">
+          <label for="integrationWebhookUrl" class="block text-xs font-bold uppercase tracking-wide text-slate-600">Webhook HTTPS URL</label>
+          <input id="integrationWebhookUrl" type="url" class="aurora-input text-xs" placeholder="https://domain-anda.com/api/webhook/arulzxd"/>
+          <p class="text-[11px] text-slate-500">Wajib menggunakan protokol <strong>HTTPS</strong> publik yang valid.</p>
+        </div>
+
+        <!-- PENANGGUNG BIAYA DEPOSIT -->
+        <fieldset class="md:col-span-2 space-y-3">
+          <legend id="integrationFeePayerLabel" class="block text-xs font-bold uppercase tracking-wide text-slate-600">
+            Penanggung Biaya Deposit
+          </legend>
+
+          <div class="axp-fee-payer-options" role="radiogroup" aria-labelledby="integrationFeePayerLabel">
+            <label class="axp-fee-payer-option" data-fee-option="customer" for="integrationFeePayerCustomer">
+              <input
+                id="integrationFeePayerCustomer"
+                type="radio"
+                name="integrationFeePayer"
+                value="customer"
+              >
+              <span class="axp-fee-payer-copy">
+                <strong>Pembeli</strong>
+                <span>Fee ditambahkan ke total bayar. Saldo Anda masuk penuh sesuai nominal.</span>
+              </span>
+            </label>
+
+            <label class="axp-fee-payer-option" data-fee-option="merchant" for="integrationFeePayerMerchant">
+              <input
+                id="integrationFeePayerMerchant"
+                type="radio"
+                name="integrationFeePayer"
+                value="merchant"
+              >
+              <span class="axp-fee-payer-copy">
+                <strong>Merchant (Saya)</strong>
+                <span>Pembeli bayar sesuai nominal. Fee dipotong dari saldo yang masuk ke Anda.</span>
+              </span>
+            </label>
+          </div>
+
+          <p class="text-[11px] text-slate-500">
+            Pilih pihak yang menanggung biaya deposit. Pengaturan ini digunakan untuk transaksi deposit berikutnya.
+          </p>
+        </fieldset>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/70">
+        <p id="integrationSettingsMessage" aria-live="polite" class="text-xs font-semibold text-teal-700"></p>
+        <button type="button" onclick="saveIntegrationSettings()" id="saveIntegrationBtn" class="axp-btn axp-btn-primary">
+          Simpan Pengaturan Webhook &amp; Fee
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KONEKSI saldo akun & UPLOAD QRIS STATIS -->
+  
+
+  
+  
+
+
+  <section class="aurora-card" id="profile-account-security">
+    <div class="aurora-card-head"><h2 class="aurora-card-title"><span class="aurora-icon-pill">◎</span><span>Identitas &amp; Keamanan Akun</span></h2></div>
+    <div class="p-6 grid gap-4 md:grid-cols-2">
+      <div><p class="text-xs font-bold uppercase text-slate-500">ID Pengguna</p><p id="profileAccountIdentity" class="font-mono font-extrabold text-slate-900">Memuat…</p></div>
+      <div class="md:col-span-2 rounded-xl border border-slate-200 bg-white/70 p-4"><p class="text-xs font-bold uppercase text-slate-500">Tujuan Penggunaan (Website / Toko Digital)</p><p id="profileAccountPurpose" class="text-sm font-semibold text-slate-800 mt-1">Memuat…</p><textarea id="profilePurposeInput" maxlength="1000" minlength="10" rows="3" class="aurora-input mt-3 w-full" placeholder="Jelaskan alamat website/toko digital, produk atau layanan yang dijual, dan tujuan penggunaan ArulzXD Pay."></textarea><div class="mt-2 flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] text-slate-500">Minimal 10 karakter. Perubahan tujuan akan mengirim akun untuk ditinjau ulang.</span><button type="button" id="profileSavePurpose" class="axp-btn axp-btn-primary">Simpan Tujuan</button></div><p id="profilePurposeMessage" class="mt-2 text-xs font-semibold" aria-live="polite"></p></div>
+      <div class="md:col-span-2 border-t border-slate-200 pt-5" id="profile-totp-security">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900">Google Authenticator</h3>
+            <p class="text-xs text-slate-500 mt-1">Verifikasi dua langkah untuk login dan pemulihan password.</p>
+          </div>
+          <span id="profileTotpStatus" class="rounded-full border border-slate-200 bg-slate-100 px-3 py-1.5 text-[11px] font-extrabold text-slate-600">MEMERIKSA STATUS…</span>
+        </div>
+        <p id="profileTotpDescription" class="text-sm text-slate-600 mt-3">Hubungkan Google Authenticator untuk meminta kode 6 digit setiap kali masuk ke akun.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button type="button" id="profileTotpConnectBtn" class="axp-btn axp-btn-primary">Hubungkan Google Authenticator</button>
+          <button type="button" id="profileTotpDisableBtn" class="axp-btn hidden" style="background:#fff1f2;color:#be123c;border:1px solid #fecdd3">Putuskan Koneksi</button>
+        </div>
+        <div id="profileTotpSetupPanel" class="hidden mt-4 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 space-y-4">
+          <div>
+            <h4 class="font-extrabold text-slate-900">1. Siapkan aplikasi authenticator</h4>
+            <p class="text-xs leading-relaxed text-slate-600 mt-1">Pasang Google Authenticator di Android atau iPhone/iPad. Buka aplikasi lalu pilih tambah akun (+) dan pindai QR di bawah. Anda juga dapat memilih masukkan kunci setup secara manual.</p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <a class="inline-flex rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700" href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank" rel="noopener">Google Authenticator — Android</a>
+              <a class="inline-flex rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700" href="https://apps.apple.com/app/google-authenticator/id388497605" target="_blank" rel="noopener">Google Authenticator — iOS</a>
+            </div>
+          </div>
+          <div class="grid gap-4 md:grid-cols-[auto_1fr] md:items-center">
+            <div class="w-fit rounded-xl border border-slate-200 bg-white p-3"><img id="profileTotpQr" alt="QR Code Google Authenticator ArulzXD Pay" class="h-52 w-52 object-contain" /></div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold uppercase text-slate-700">Kunci setup manual</p>
+              <p id="profileTotpManualKey" class="mt-2 break-all rounded-lg border border-slate-200 bg-white p-3 font-mono text-sm font-extrabold tracking-wider text-slate-900 select-all">—</p>
+              <button type="button" id="profileTotpCopyKey" class="mt-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700">Salin Kunci</button>
+              <p id="profileTotpExpires" class="mt-2 text-[11px] text-amber-700">QR berlaku 10 menit.</p>
+              <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Jangan bagikan QR atau kunci manual ini kepada siapa pun. Jangan kirimkan melalui chat.</p>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-slate-900">2. Verifikasi kode</h4>
+            <p class="text-xs text-slate-600 mt-1">Masukkan 6 digit yang sedang tampil di aplikasi untuk menyelesaikan pemasangan.</p>
+            <div class="mt-3 flex flex-col sm:flex-row gap-2">
+              <input id="profileTotpVerifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" class="aurora-input sm:max-w-56 text-center font-mono font-extrabold tracking-[0.3em]" placeholder="000000" />
+              <button type="button" id="profileTotpVerifyBtn" class="axp-btn axp-btn-primary">Verifikasi &amp; Aktifkan</button>
+              <button type="button" id="profileTotpCancelBtn" class="axp-btn">Batal</button>
+            </div>
+          </div>
+        </div>
+        <div id="profileTotpRecoveryPanel" class="hidden mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <h4 class="font-extrabold text-amber-950">Simpan recovery code</h4>
+          <p class="text-xs leading-relaxed text-amber-900 mt-1">Kode ini hanya ditampilkan sekali. Simpan di tempat aman dan gunakan satu kode jika Anda tidak dapat membuka authenticator. Setiap kode hanya bisa digunakan sekali.</p>
+          <div id="profileTotpRecoveryCodes" class="mt-3 grid grid-cols-2 gap-2 font-mono text-xs font-extrabold"></div>
+          <button type="button" id="profileTotpCopyRecovery" class="mt-3 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold">Salin Semua Recovery Code</button>
+          <button type="button" id="profileTotpRecoveryDone" class="mt-3 ml-2 rounded-lg bg-amber-900 px-3 py-2 text-xs font-bold text-white">Saya Sudah Menyimpan</button>
+        </div>
+        <div class="mt-4 rounded-xl border border-slate-200 bg-white/80 p-4">
+          <h4 class="text-sm font-extrabold text-slate-900">Petunjuk perangkat dan penghapusan</h4>
+          <ol class="mt-2 list-decimal pl-5 space-y-1.5 text-xs leading-relaxed text-slate-600">
+            <li><strong>Android / iPhone / iPad:</strong> instal aplikasi Google Authenticator melalui tautan resmi di atas, lalu pindai QR atau masukkan kunci manual.</li>
+            <li><strong>PC / laptop:</strong> buka halaman Profile di komputer untuk menampilkan QR, kemudian pindai dengan Google Authenticator di HP. Situs ini tetap dapat dibuka di browser komputer; Google Authenticator resmi digunakan pada perangkat Android/iOS.</li>
+            <li><strong>Memutuskan koneksi:</strong> tekan tombol “Putuskan Koneksi” di halaman Profile dan konfirmasi menggunakan password serta kode authenticator/recovery code. Setelah itu login tidak lagi meminta kode authenticator.</li>
+            <li><strong>Menghapus kode dari aplikasi:</strong> setelah koneksi diputus dari Profile, buka Google Authenticator, cari entri “ArulzXD Pay”, geser ke kanan untuk menampilkan opsi hapus, lalu konfirmasi penghapusan. Jangan menghapus entri aplikasi sebelum memutus koneksi dari Profile karena akun masih akan meminta kode tersebut.</li>
+          </ol>
+          <p class="mt-3 text-[11px] text-slate-500">Menghapus entri di aplikasi saja tidak memutus keamanan di server. Jika kode disinkronkan ke Akun Google, penghapusan entri dapat tersinkron ke perangkat lain.</p>
+        </div>
+        <p id="profileTotpMessage" class="mt-3 text-xs font-semibold" aria-live="polite"></p>
+      </div>
+      <div class="md:col-span-2 border-t border-slate-200 pt-4"><h3 class="font-extrabold text-slate-900 mb-3">Ganti Password</h3>
+        <div class="grid gap-3 md:grid-cols-2"><input id="profileCurrentPassword" type="password" autocomplete="current-password" class="aurora-input" placeholder="Password saat ini"><input id="profileNewPassword" type="password" minlength="8" autocomplete="new-password" class="aurora-input" placeholder="Password baru (min. 8 karakter)"></div>
+        <button type="button" id="profileChangePasswordBtn" class="axp-btn axp-btn-primary mt-3">Simpan Password Baru</button><p id="profilePasswordMessage" class="text-xs mt-2" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- RIGHT-SIDE DRAWER NAVIGATION -->
+<button class="axp-sidebar-scrim" id="axpDrawerScrim" type="button" aria-label="Tutup menu navigasi" tabindex="-1"></button>
+<aside class="axp-sidebar" id="axpRightDrawer" aria-label="Menu navigasi utama" aria-hidden="true">
+  <div class="axp-drawer-top">
+    <div class="axp-drawer-title">
+      <span class="axp-top-mark" aria-hidden="true">A</span>
+      <span>Menu <b>ArulzXD Pay</b></span>
+    </div>
+    <button class="axp-drawer-close" id="axpDrawerClose" type="button" aria-label="Tutup menu">×</button>
+  </div>
+  <nav class="axp-drawer-nav" aria-label="Navigasi utama">
+      <a class="axp-side-link" data-route="/" href="/"><span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Beranda</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/proyek" href="/proyek"><span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5M7 13h3m4 0h3M7 16h3"/></svg></span><span>Project</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/penarikan" href="/penarikan"><span class="axp-nav-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7M5 15h14"/></svg></span><span>Penarikan Saldo</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/docs" href="/docs"><span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 13l-2 2 2 2m4-4 2 2-2 2"/></svg></span><span>Dokumentasi API</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/status" href="/status"><span class="axp-nav-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><span>Status Server</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/profile" href="/profile"><span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Profil/Akun</span><span class="axp-nav-arrow">›</span></a>
+    </nav>
+  <div class="axp-drawer-bottom"><span class="axp-online-dot"></span> ArulzXD Pay · Platform Pembayaran Digital</div>
+</aside>
+
+<!-- FOOTER (100% IDENTIK DASHBOARD) -->
+<footer class="axp-site-footer" aria-label="Footer ArulzXD Pay">
+  <div class="axp-footer-shell">
+    <div class="axp-footer-top">
+      <div class="axp-footer-about">
+        <div class="axp-footer-brand">
+          <span class="axp-footer-mark" aria-hidden="true">A</span>
+          <span>ArulzXD <span style="background:linear-gradient(110deg,#668ff0,#9275e7,#20b2a8);-webkit-background-clip:text;background-clip:text;color:transparent">Pay</span></span>
+        </div>
+        <p>ArulzXD Pay menyediakan infrastruktur pembayaran digital untuk penerbitan tagihan QRIS, pemantauan transaksi, rekonsiliasi, pencairan saldo, serta integrasi API merchant melalui satu layanan terpadu.</p>
+        <div class="axp-footer-socials" aria-label="Media sosial ArulzXD Pay">
+          <a href="https://www.tiktok.com/@arulzxd8" target="_blank" rel="noopener noreferrer" aria-label="TikTok ArulzXD" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/arulzz.xd" target="_blank" rel="noopener noreferrer" aria-label="Instagram ArulzXD" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://t.me/arulzxd" target="_blank" rel="noopener noreferrer" aria-label="Telegram ArulzXD" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@arulzxd" target="_blank" rel="noopener noreferrer" aria-label="YouTube ArulzXD" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://wa.me/6285122629940" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ArulzXD" title="WhatsApp Admin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="axp-footer-main">
+      <section class="axp-footer-section" aria-label="Saluran dan komunitas">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">SALURAN &amp; KOMUNITAS</span>
+          <span class="axp-footer-kicker">INFO PRODUK &amp; UPDATE</span>
+        </div>
+        <div class="axp-footer-channels">
+          <a class="axp-footer-channel" href="https://whatsapp.com/channel/0029Vb94zQcJUM2hE0pYz40U" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.443.517-.148.147-.302.307-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel WhatsApp</b><small>Informasi dan pengumuman resmi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="axp-footer-channel" href="https://t.me/information_arulz" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 2 15 22 11 13 2 9 22 2Z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel Telegram</b><small>Update layanan dan integrasi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="axp-footer-section" aria-label="Navigasi dan legal">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">NAVIGASI &amp; LEGAL</span>
+        </div>
+        <nav class="axp-footer-nav" aria-label="Navigasi footer">
+          <a href="/"><span class="axp-footer-nav-dot"></span>Beranda</a>
+          <a href="/proyek"><span class="axp-footer-nav-dot"></span>Project</a>
+          <a href="/qris"><span class="axp-footer-nav-dot"></span>QRIS</a>
+          <a href="/transactions"><span class="axp-footer-nav-dot"></span>Transaksi</a>
+          <a href="/penarikan"><span class="axp-footer-nav-dot"></span>Penarikan Saldo</a>
+          <a href="/docs"><span class="axp-footer-nav-dot"></span>Dokumentasi API</a>
+          <a href="/profile"><span class="axp-footer-nav-dot"></span>Profil Akun</a>
+          <a href="/status"><span class="axp-footer-nav-dot"></span>Status Server</a>
+          <a href="/privacy"><span class="axp-footer-nav-dot"></span>Kebijakan Privasi</a>
+          <a href="/terms"><span class="axp-footer-nav-dot"></span>Syarat Layanan</a>
+        </nav>
+      </section>
+    </div>
+
+    <div class="axp-footer-bottom">
+      <span><strong>© 2026 ArulzXD Pay.</strong> Hak cipta atas materi orisinal milik ArulzXD Pay dilindungi. Penyalinan, adaptasi, atau distribusi ulang memerlukan izin tertulis, kecuali diizinkan oleh hukum.</span>
+      <span>Infrastruktur Pembayaran Digital · QRIS, Merchant &amp; API</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+  let currentProfileUser = null;
+
+  function syncFeePayerCards() {
+    document.querySelectorAll('[data-fee-option]').forEach((card) => {
+      const radio = card.querySelector('input[type="radio"]');
+      card.classList.toggle('is-selected', Boolean(radio?.checked));
+    });
+  }
+
+  document.querySelectorAll('input[name="integrationFeePayer"]').forEach((radio) => {
+    radio.addEventListener('change', syncFeePayerCards);
+  });
+
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  async function loadProfile() {
+    try {
+      const res = await fetch('/api/dashboard/me', { credentials: 'same-origin' });
+      if (res.status === 401) {
+        window.location.href = '/login?returnTo=/profile';
+        return;
+      }
+      const json = await res.json();
+      if (!json.status) return;
+
+      const { user } = json;
+      currentProfileUser = user;
+
+      // Profil Utama
+      document.getElementById('profileName').textContent = user.name;
+      document.getElementById('profileEmail').textContent = user.email;
+      document.getElementById('profileJoined').textContent = 'Bergabung: ' + new Date(user.createdAt).toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'long', year: 'numeric'
+      });
+
+      const avatarBox = document.getElementById('profileAvatarBox');
+      if (user.avatar) {
+        avatarBox.innerHTML = `<img src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}" class="w-full h-full object-cover">`;
+      } else {
+        avatarBox.textContent = (user.name || 'AX').slice(0, 2).toUpperCase();
+      }
+
+      const profileBadge = document.getElementById('profilePlanBadge');
+      if (profileBadge) profileBadge.textContent = user.adminPlan ? 'ADMINISTRATOR' : 'AKUN AKTIF';
+
+      // Kredensial API, Webhook & Integrasi (Unified)
+      document.getElementById('profileApiKey').value = user.apiKey || '';
+      document.getElementById('integrationWebhookSecret').value = user.webhookSecret || '';
+      document.getElementById('integrationWebhookUrl').value = user.webhookUrl || '';
+      const feePayerValue = user.feePayer === 'customer' ? 'customer' : 'merchant';
+      const feePayerRadio = document.querySelector(`input[name="integrationFeePayer"][value="${feePayerValue}"]`);
+      if (feePayerRadio) feePayerRadio.checked = true;
+      syncFeePayerCards();
+      const gatewayPanel = document.getElementById('profile-admin-gateway'); if (gatewayPanel) gatewayPanel.hidden = true;
+      const idEl = document.getElementById('profileAccountIdentity'); if (idEl) idEl.textContent = user.userId || user.id || '-';
+      const purposeEl = document.getElementById('profileAccountPurpose'); if (purposeEl) purposeEl.textContent = user.purpose || 'Belum diisi';
+      const purposeInput = document.getElementById('profilePurposeInput'); if (purposeInput) purposeInput.value = user.purpose || '';
+      const reviewNotice = document.getElementById('accountReviewNotice');
+      const reviewTitle = document.getElementById('accountReviewTitle');
+      const reviewText = document.getElementById('accountReviewText');
+      if (reviewNotice) {
+        const state = user.moderationStatus || 'approved';
+        reviewNotice.classList.toggle('hidden', state === 'approved' && String(user.purpose || '').trim().length >= 10);
+        if (state === 'suspended') { reviewNotice.className = 'rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-rose-900 shadow-sm'; if(reviewTitle) reviewTitle.textContent='Akun ditangguhkan'; if(reviewText) reviewText.textContent=user.suspensionReason || 'Akun tidak disetujui administrator. Hubungi CS ArulzXD Pay.'; }
+        else if (state === 'pending' || !String(user.purpose || '').trim()) { if(reviewTitle) reviewTitle.textContent='Akun menunggu peninjauan'; if(reviewText) reviewText.textContent='Lengkapi tujuan penggunaan website atau toko digital. Akun belum aktif sampai disetujui administrator.'; }
+      }
+      if (profileBadge) profileBadge.textContent = user.adminPlan ? 'ADMINISTRATOR' : (user.moderationStatus === 'approved' ? 'AKUN AKTIF' : user.moderationStatus === 'suspended' ? 'AKUN DITANGGUHKAN' : 'MENUNGGU REVIEW');
+
+
+
+    } catch (err) {
+      console.error('Gagal memuat profil:', err);
+    }
+  }
+
+  async function editProfileName() {
+    if (!currentProfileUser) return;
+    const { value: newName } = await Swal.fire({
+      title: 'Ubah Nama Akun',
+      input: 'text',
+      inputValue: currentProfileUser.name,
+      showCancelButton: true,
+      confirmButtonText: 'Simpan',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#4b8fe2',
+      customClass: { popup: 'aurora-swal' }
+    });
+    if (!newName || newName.trim().length < 2) return;
+
+    const res = await fetch('/api/profile/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ name: newName.trim() })
+    });
+    const data = await res.json();
+    if (data.status) {
+      Swal.fire({ icon: 'success', title: 'Nama Diperbarui', timer: 1400, showConfirmButton: false, customClass: { popup: 'aurora-swal' } });
+      await loadProfile();
+    } else {
+      Swal.fire({ icon: 'error', title: 'Gagal', text: data.message || 'Tidak dapat memperbarui nama.', customClass: { popup: 'aurora-swal' } });
+    }
+  }
+
+  async function copyProfileApiKey() {
+    const val = document.getElementById('profileApiKey').value;
+    if (!val) return;
+    await navigator.clipboard.writeText(val);
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'X-API-KEY disalin!', showConfirmButton: false, timer: 1500 });
+  }
+
+  async function resetProfileApiKey() {
+    const confirmReset = await Swal.fire({
+      title: 'Reset API Key?',
+      text: 'API Key lama akan langsung nonaktif dan integrasi yang menggunakannya perlu diperbarui.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Ya, Reset Key',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#be2a49',
+      customClass: { popup: 'aurora-swal' }
+    });
+    if (!confirmReset.isConfirmed) return;
+
+    const res = await fetch('/api/dashboard/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ regenerateApiKey: true })
+    });
+    const data = await res.json();
+    if (data.status && data.apiKey) {
+      document.getElementById('profileApiKey').value = data.apiKey;
+      Swal.fire({ icon: 'success', title: 'API Key Diperbarui', timer: 1500, showConfirmButton: false, customClass: { popup: 'aurora-swal' } });
+    } else {
+      Swal.fire({ icon: 'error', title: 'Gagal', text: data.message || 'Gagal me-reset API Key.', customClass: { popup: 'aurora-swal' } });
+    }
+  }
+
+  async function copyIntegrationWebhookSecret() {
+    const val = document.getElementById('integrationWebhookSecret').value;
+    if (!val) return;
+    await navigator.clipboard.writeText(val);
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Webhook Secret disalin!', showConfirmButton: false, timer: 1500 });
+  }
+
+  async function saveIntegrationSettings() {
+    const btn = document.getElementById('saveIntegrationBtn');
+    const msgEl = document.getElementById('integrationSettingsMessage');
+    const webhookUrl = document.getElementById('integrationWebhookUrl').value.trim();
+    const feePayer = document.querySelector('input[name="integrationFeePayer"]:checked')?.value || 'merchant';
+
+    btn.disabled = true;
+    msgEl.textContent = 'Menyimpan pengaturan...';
+    msgEl.className = 'text-xs font-semibold text-slate-500';
+
+    try {
+      const res = await fetch('/api/profile/integration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ webhookUrl, feePayer })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.status) throw new Error(data.message || 'Gagal menyimpan pengaturan.');
+      msgEl.textContent = data.message || 'Pengaturan integrasi berhasil disimpan.';
+      msgEl.className = 'text-xs font-semibold text-teal-700';
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Pengaturan tersimpan!', showConfirmButton: false, timer: 1500 });
+    } catch (err) {
+      msgEl.textContent = err.message;
+      msgEl.className = 'text-xs font-semibold text-rose-600';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function uploadMerchantQrisImage() {
+    const fileInput = document.getElementById('merchantQrisImage');
+    const resultEl = document.getElementById('merchantQrisResult');
+    const msgEl = document.getElementById('merchantQrisMessage');
+    const btn = document.getElementById('uploadQrisBtn');
+
+    if (!fileInput.files || !fileInput.files[0]) {
+      msgEl.textContent = 'Pilih file gambar QRIS terlebih dahulu.';
+      msgEl.className = 'text-xs font-semibold text-rose-600';
+      return;
+    }
+
+    const fd = new FormData();
+    fd.append('image', fileInput.files[0]);
+
+    btn.disabled = true;
+    msgEl.textContent = 'Membaca dan memvalidasi QRIS...';
+    msgEl.className = 'text-xs font-semibold text-slate-500';
+
+    try {
+      const res = await fetch('/api/profile/qris-image', {
+        method: 'POST',
+        body: fd,
+        credentials: 'same-origin'
+      });
+      const data = await res.json();
+      if (!res.ok || !data.status) throw new Error(data.message || 'Gagal membaca gambar QRIS.');
+
+      resultEl.value = data.qrisString || '';
+      msgEl.textContent = `${data.message} (${data.merchantName || 'Merchant'})`;
+      msgEl.className = 'text-xs font-semibold text-teal-700';
+      loadProfile();
+    } catch (err) {
+      msgEl.textContent = err.message;
+      msgEl.className = 'text-xs font-semibold text-rose-600';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function logout() {
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    window.location.href = '/login';
+  }
+
+
+  // Upload profile photo through an SVG camera action. The same avatar field is
+  // consumed by the Top Users endpoint, so both surfaces stay synchronized.
+  document.getElementById('profileAvatarChange')?.addEventListener('click', () => document.getElementById('profileAvatarFile')?.click());
+  document.getElementById('profileAvatarFile')?.addEventListener('change', async event => {
+    const file = event.target.files?.[0]; if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { Swal.fire({icon:'warning',title:'Format tidak didukung',text:'Gunakan foto PNG, JPG, atau WebP.'}); event.target.value=''; return; }
+    if (file.size > 5 * 1024 * 1024) { Swal.fire({icon:'warning',title:'Foto terlalu besar',text:'Ukuran foto maksimum 5 MB.'}); event.target.value=''; return; }
+    const button=document.getElementById('profileAvatarChange'); button.disabled=true;
+    try { const form=new FormData(); form.append('image',file); const response=await fetch('/api/profile/avatar',{method:'POST',credentials:'same-origin',body:form}); const data=await response.json(); if(!response.ok||!data.status) throw new Error(data.message||'Foto gagal diunggah.'); await loadProfile(); Swal.fire({toast:true,position:'top-end',icon:'success',title:'Foto profil diperbarui',showConfirmButton:false,timer:1500}); } catch(error) { Swal.fire({icon:'error',title:'Gagal memperbarui foto',text:error.message}); } finally { button.disabled=false; event.target.value=''; }
+  });
+  document.getElementById('profileSavePurpose')?.addEventListener('click', async () => {
+    const purpose=document.getElementById('profilePurposeInput').value.trim(), message=document.getElementById('profilePurposeMessage'), button=document.getElementById('profileSavePurpose');
+    if(purpose.length<10){message.textContent='Jelaskan tujuan minimal 10 karakter.';message.className='mt-2 text-xs font-semibold text-rose-600';return;}
+    button.disabled=true;message.textContent='Menyimpan tujuan penggunaan…';
+    try{const response=await fetch('/api/profile/purpose',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({purpose})});const data=await response.json();if(!response.ok||!data.status)throw new Error(data.message||'Gagal menyimpan.');message.textContent=data.message;message.className='mt-2 text-xs font-semibold text-emerald-700';await loadProfile();}catch(error){message.textContent=error.message;message.className='mt-2 text-xs font-semibold text-rose-600';}finally{button.disabled=false;}
+  });
+
+  if (new URLSearchParams(location.search).get('setupPurpose') === '1') {
+    document.addEventListener('DOMContentLoaded', () => { document.getElementById('profilePurposeInput')?.focus({preventScroll:true}); document.getElementById('profilePurposeInput')?.scrollIntoView({behavior:'smooth',block:'center'}); });
+  }
+  async function refreshTotpStatus() {
+    const badge = document.getElementById('profileTotpStatus');
+    const description = document.getElementById('profileTotpDescription');
+    const connect = document.getElementById('profileTotpConnectBtn');
+    const disable = document.getElementById('profileTotpDisableBtn');
+    try {
+      const response = await fetch('/api/profile/totp/status', { credentials: 'same-origin', cache: 'no-store' });
+      if (response.status === 401) { location.href = '/login?returnTo=/profile'; return; }
+      const data = await response.json();
+      if (!response.ok || !data.status) throw new Error(data.message || 'Status authenticator tidak dapat dimuat.');
+      badge.textContent = data.enabled ? 'TERHUBUNG' : 'BELUM TERHUBUNG';
+      badge.className = data.enabled ? 'rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-extrabold text-emerald-700' : 'rounded-full border border-slate-200 bg-slate-100 px-3 py-1.5 text-[11px] font-extrabold text-slate-600';
+      description.textContent = data.enabled
+        ? `Authenticator aktif. Tersedia ${data.recoveryCodesRemaining} recovery code yang belum digunakan. Kode diperlukan saat login.`
+        : 'Hubungkan Google Authenticator untuk meminta kode 6 digit setiap kali masuk ke akun. Pengaturan dapat diputus kembali dari halaman ini.';
+      connect.classList.toggle('hidden', data.enabled);
+      disable.classList.toggle('hidden', !data.enabled);
+    } catch (error) {
+      badge.textContent = 'STATUS TIDAK TERSEDIA';
+      document.getElementById('profileTotpMessage').textContent = error.message;
+      document.getElementById('profileTotpMessage').className = 'mt-3 text-xs font-semibold text-rose-600';
+    }
+  }
+
+  function showTotpMessage(message, error = false) {
+    const element = document.getElementById('profileTotpMessage');
+    element.textContent = message || '';
+    element.className = `mt-3 text-xs font-semibold ${error ? 'text-rose-600' : 'text-emerald-700'}`;
+  }
+
+  async function postTotp(path, payload) {
+    const response = await fetch(path, {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload || {})
+    });
+    const data = await response.json();
+    if (!response.ok || !data.status) throw new Error(data.message || 'Permintaan keamanan gagal.');
+    return data;
+  }
+
+  document.getElementById('profileTotpConnectBtn')?.addEventListener('click', async () => {
+    const panel = document.getElementById('profileTotpSetupPanel');
+    const password = document.getElementById('profileTotpCurrentPassword');
+    let currentPassword = '';
+    if (currentProfileUser?.hasPassword !== false) {
+      const result = await Swal.fire({ title: 'Konfirmasi Password', input: 'password', inputPlaceholder: 'Password akun saat ini', inputAttributes: { autocomplete: 'current-password' }, showCancelButton: true, confirmButtonText: 'Lanjut', cancelButtonText: 'Batal', customClass: { popup: 'axp-swal-aurora' }, inputValidator: value => value ? undefined : 'Masukkan password akun Anda.' });
+      if (!result.isConfirmed) return;
+      currentPassword = result.value;
+    }
+    const button = document.getElementById('profileTotpConnectBtn'); button.disabled = true;
+    try {
+      const data = await postTotp('/api/profile/totp/setup', { currentPassword });
+      document.getElementById('profileTotpQr').src = data.qrDataUrl;
+      document.getElementById('profileTotpManualKey').textContent = data.manualKey;
+      document.getElementById('profileTotpVerifyCode').value = '';
+      document.getElementById('profileTotpExpires').textContent = 'Konfigurasi berakhir: ' + new Date(data.expiresAt).toLocaleString('id-ID');
+      panel.classList.remove('hidden');
+      showTotpMessage(data.message);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (error) { showTotpMessage(error.message, true); }
+    finally { button.disabled = false; }
+  });
+
+  document.getElementById('profileTotpCopyKey')?.addEventListener('click', async () => {
+    const key = document.getElementById('profileTotpManualKey').textContent.trim();
+    try { await navigator.clipboard.writeText(key); showTotpMessage('Kunci manual disalin. Simpan dengan aman dan jangan bagikan.'); }
+    catch { showTotpMessage('Browser tidak mengizinkan salin otomatis. Pilih lalu salin kunci manual.', true); }
+  });
+
+  document.getElementById('profileTotpVerifyBtn')?.addEventListener('click', async () => {
+    const code = document.getElementById('profileTotpVerifyCode').value.replace(/\D/g, '').slice(0, 6);
+    if (code.length !== 6) { showTotpMessage('Masukkan tepat 6 digit kode dari aplikasi.', true); return; }
+    const button = document.getElementById('profileTotpVerifyBtn'); button.disabled = true;
+    try {
+      const data = await postTotp('/api/profile/totp/verify', { totpCode: code });
+      const list = document.getElementById('profileTotpRecoveryCodes');
+      list.innerHTML = data.recoveryCodes.map(code => `<div class="rounded-lg border border-amber-200 bg-white p-2 text-center">${escapeHtml(code)}</div>`).join('');
+      document.getElementById('profileTotpRecoveryPanel').classList.remove('hidden');
+      document.getElementById('profileTotpSetupPanel').classList.add('hidden');
+      showTotpMessage(data.message);
+      await refreshTotpStatus();
+    } catch (error) { showTotpMessage(error.message, true); }
+    finally { button.disabled = false; }
+  });
+
+  document.getElementById('profileTotpCancelBtn')?.addEventListener('click', async () => {
+    const button = document.getElementById('profileTotpCancelBtn');
+    button.disabled = true;
+    try {
+      const data = await postTotp('/api/profile/totp/cancel', {});
+      document.getElementById('profileTotpSetupPanel').classList.add('hidden');
+      document.getElementById('profileTotpQr').removeAttribute('src');
+      document.getElementById('profileTotpManualKey').textContent = '—';
+      document.getElementById('profileTotpVerifyCode').value = '';
+      showTotpMessage(data.message);
+    } catch (error) { showTotpMessage(error.message, true); }
+    finally { button.disabled = false; }
+  });
+
+  document.getElementById('profileTotpCopyRecovery')?.addEventListener('click', async () => {
+    const text = Array.from(document.querySelectorAll('#profileTotpRecoveryCodes > div')).map(el => el.textContent.trim()).join('\n');
+    try { await navigator.clipboard.writeText(text); showTotpMessage('Recovery code berhasil disalin. Simpan di lokasi aman.'); }
+    catch { showTotpMessage('Salin recovery code secara manual.', true); }
+  });
+
+  document.getElementById('profileTotpRecoveryDone')?.addEventListener('click', () => {
+    document.getElementById('profileTotpRecoveryPanel').classList.add('hidden');
+    document.getElementById('profileTotpRecoveryCodes').replaceChildren();
+    showTotpMessage('Recovery code disembunyikan. Simpan salinan yang sudah Anda buat.');
+  });
+
+  document.getElementById('profileTotpDisableBtn')?.addEventListener('click', async () => {
+    const result = await Swal.fire({
+      title: 'Putuskan Google Authenticator?',
+      html: '<input id="totp-disable-password" class="swal2-input" type="password" placeholder="Password akun (kosongkan untuk login Google)"><input id="totp-disable-code" class="swal2-input" type="text" maxlength="32" placeholder="Kode 6 digit / recovery code">',
+      focusConfirm: false, showCancelButton: true, confirmButtonText: 'Putuskan Koneksi', cancelButtonText: 'Batal', confirmButtonColor: '#be123c', customClass: { popup: 'axp-swal-aurora' },
+      preConfirm: () => ({ currentPassword: document.getElementById('totp-disable-password').value, code: document.getElementById('totp-disable-code').value.trim() })
+    });
+    if (!result.isConfirmed) return;
+    const code = result.value.code;
+    const payload = { currentPassword: result.value.currentPassword };
+    if (/^\d{6}$/.test(code)) payload.totpCode = code; else payload.recoveryCode = code;
+    const button = document.getElementById('profileTotpDisableBtn'); button.disabled = true;
+    try {
+      const data = await postTotp('/api/profile/totp/disable', payload);
+      showTotpMessage(data.message);
+      await refreshTotpStatus();
+      await Swal.fire({ icon: 'success', title: 'Koneksi Diputus', text: 'Sekarang hapus entri ArulzXD Pay dari aplikasi Google Authenticator. Petunjuk tersedia di bagian ini.', confirmButtonText: 'Mengerti' });
+    } catch (error) { showTotpMessage(error.message, true); }
+    finally { button.disabled = false; }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => { loadProfile(); refreshTotpStatus(); });
+</script>
+
+<!-- NAVIGATION & LANGUAGE SELECTOR SCRIPT -->
+
+
+<!-- SEARCHABLE LANGUAGE FILTER -->
+
+<!-- LIVE CHAT CUSTOMER SERVICE (100% IDENTIK DASHBOARD) -->
+<script id="neo-aurora-chat" src="/assets/axp-chat.js?v=20261213-replyfix4" defer></script>
+
+  <script src="/assets/axp-merchant-nav.js?v=20261210-2" defer></script>
+<script id="axp-profile-password-actions">
+
+  async function changeProfilePassword() {
+    const btn=document.getElementById('profileChangePasswordBtn'), msg=document.getElementById('profilePasswordMessage');
+    const currentPassword=document.getElementById('profileCurrentPassword').value, newPassword=document.getElementById('profileNewPassword').value;
+    btn.disabled=true; msg.textContent='Menyimpan…';
+    try { const response=await fetch('/api/profile/update',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({currentPassword,newPassword})}); const data=await response.json(); if(!response.ok||!data.status) throw new Error(data.message||'Password gagal diperbarui.'); document.getElementById('profileCurrentPassword').value=''; document.getElementById('profileNewPassword').value=''; msg.textContent='Password berhasil diperbarui.'; msg.className='text-xs mt-2 text-emerald-700'; }
+    catch(error){msg.textContent=error.message;msg.className='text-xs mt-2 text-rose-600';} finally{btn.disabled=false;}
+  }
+  document.getElementById('profileChangePasswordBtn')?.addEventListener('click',changeProfilePassword);
+</script>
+
+<script id="axp-profile-aurora-select-script">
+(() => {
+  'use strict';
+  function enhance(select) {
+    if (!select || select.dataset.auroraEnhanced || select.multiple || select.closest('.swal2-container')) return;
+    select.dataset.auroraEnhanced = '1';
+    const shell=document.createElement('div'); shell.className='aurora-select-shell';
+    select.parentNode.insertBefore(shell,select); shell.append(select); select.classList.add('aurora-select-native');
+    const trigger=document.createElement('button'); trigger.type='button'; trigger.className='aurora-select-trigger'; trigger.setAttribute('aria-haspopup','listbox'); trigger.setAttribute('aria-expanded','false'); trigger.setAttribute('aria-label', select.getAttribute('aria-label') || select.labels?.[0]?.textContent?.trim() || 'Pilih opsi');
+    const label=document.createElement('span'); label.textContent=select.selectedOptions[0]?.textContent?.trim()||'Pilih opsi'; trigger.append(label);
+    const backdrop=document.createElement('div'); backdrop.className='aurora-select-backdrop'; backdrop.hidden=true;
+    const menu=document.createElement('div'); menu.className='aurora-select-menu'; menu.hidden=true; menu.setAttribute('role','listbox');
+    document.body.append(backdrop,menu); shell.append(trigger);
+    function close(){menu.hidden=true;backdrop.hidden=true;trigger.setAttribute('aria-expanded','false');}
+    function refresh(){
+      label.textContent=select.selectedOptions[0]?.textContent?.trim()||'Pilih opsi';
+      menu.replaceChildren();
+      [...select.options].forEach((option,index)=>{
+        const item=document.createElement('button');item.type='button';item.className='aurora-select-option';item.textContent=option.textContent;item.disabled=option.disabled||option.hidden;item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.selected));
+        item.addEventListener('click',()=>{select.selectedIndex=index;select.dispatchEvent(new Event('change',{bubbles:true}));refresh();close();trigger.focus();});
+        menu.append(item);
+      });
+      trigger.disabled=select.disabled;
+    }
+    function open(){
+      if(select.disabled)return;
+      refresh();const rect=trigger.getBoundingClientRect();menu.hidden=false;backdrop.hidden=false;
+      const width=Math.min(rect.width,window.innerWidth-24);const left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12));
+      menu.style.width=width+'px';menu.style.left=left+'px';
+      const height=Math.min(menu.scrollHeight,window.innerHeight*.6,420);
+      const below=window.innerHeight-rect.bottom;menu.style.top=(below>height+16?rect.bottom+7:Math.max(12,rect.top-height-7))+'px';
+      trigger.setAttribute('aria-expanded','true');
+    }
+    trigger.addEventListener('click',()=>menu.hidden?open():close());
+    trigger.addEventListener('keydown',e=>{if((e.key==='ArrowDown'||e.key==='ArrowUp')&&menu.hidden){e.preventDefault();open();menu.querySelector('.aurora-select-option:not(:disabled)')?.focus();}});
+    menu.addEventListener('keydown',e=>{const items=[...menu.querySelectorAll('.aurora-select-option:not(:disabled)')];const i=items.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();items[Math.min(items.length-1,i+1)]?.focus();}if(e.key==='ArrowUp'){e.preventDefault();items[Math.max(0,i-1)]?.focus();}if(e.key==='Home'){e.preventDefault();items[0]?.focus();}if(e.key==='End'){e.preventDefault();items.at(-1)?.focus();}if(e.key==='Escape'){e.preventDefault();close();trigger.focus();}});
+    backdrop.addEventListener('click',close);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();trigger.focus();}});
+    window.addEventListener('resize',()=>{if(!menu.hidden)open();});window.addEventListener('scroll',()=>{if(!menu.hidden)close();},true);
+    select.addEventListener('change',refresh);select.addEventListener('input',refresh);select.addEventListener('focus',()=>trigger.focus());new MutationObserver(refresh).observe(select,{childList:true,subtree:true,attributes:true});
+    refresh();
+  }
+  document.querySelectorAll('select').forEach(enhance);
+  new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.('select'))enhance(node);node.querySelectorAll?.('select').forEach(enhance);}))).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script src="/assets/axp-global-chat.js?v=20261213-replyfix4" defer></script>
+<script src="/assets/axp-navigation.js?v=20261215-cardnav2" defer></script>
+</body>
+</html>

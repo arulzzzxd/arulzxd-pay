@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <link rel="icon" href="/assets/favicon.ico?v=20261213" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261213">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261213">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261213">
+  <meta name="theme-color" content="#05070b">
+
+<script id="axp-instant-cache">
+(() => {
+  const nativeFetch = window.fetch.bind(window);
+  const prefix = 'axp:data:v3:';
+  const cacheable = (url, method) => method === 'GET' && /^\/api\/(dashboard\/me|transactions(?:\?|$)|merchant\/accounts|merchant\/connection-status)/.test(url);
+  const keyFor = url => prefix + url;
+  const removeAll = () => {
+    try {
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith('axp:data:v2:') || key.startsWith(prefix)) sessionStorage.removeItem(key);
+      }
+    } catch {}
+  };
+  const save = async (key, response) => {
+    if (!response || !response.ok) return;
+    try {
+      const body = await response.clone().text();
+      sessionStorage.setItem(key, JSON.stringify({ body, status: response.status, statusText: response.statusText, headers: [...response.headers], savedAt: Date.now() }));
+    } catch {}
+  };
+  const inFlight = new Map();
+  const refresh = (key, input, init) => {
+    if (inFlight.has(key)) return inFlight.get(key);
+    const task = nativeFetch(input, { ...init, cache: 'no-store' }).then(async response => {
+      if (response.ok) await save(key, response);
+      else if (response.status === 401 || response.status === 403) removeAll();
+      return response;
+    }).finally(() => inFlight.delete(key));
+    inFlight.set(key, task);
+    return task;
+  };
+  window.fetch = function(input, init = {}) {
+    let url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = String(init.method || (input && input.method) || 'GET').toUpperCase();
+    try { const parsed = new URL(url, location.href); url = parsed.pathname + parsed.search; } catch {}
+    if (!cacheable(url, method)) {
+      return nativeFetch(input, init).then(response => {
+        if (method !== 'GET' && response.ok && url.startsWith('/api/')) removeAll();
+        if ((response.status === 401 || response.status === 403) && url.startsWith('/api/')) removeAll();
+        return response;
+      });
+    }
+    const key = keyFor(url);
+    if (init.cache === 'no-store') {
+      return nativeFetch(input, init).then(async response => {
+        if (response.ok) await save(key, response);
+        else if (response.status === 401 || response.status === 403) removeAll();
+        return response;
+      });
+    }
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch {}
+    if (cached && typeof cached.body === 'string') {
+      // Return the last successful payload immediately, then refresh silently.
+      void refresh(key, input, init).catch(() => {});
+      return Promise.resolve(new Response(cached.body, {
+        status: cached.status || 200,
+        statusText: cached.statusText || 'OK',
+        headers: cached.headers || []
+      }));
+    }
+    try { sessionStorage.removeItem(key); } catch {}
+    return refresh(key, input, init);
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === 'axp:logout') removeAll();
+  });
+})();
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syarat dan Ketentuan — ArulzXD Pay</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style id="axp-aurora-theme">
+    :root {
+      color-scheme: light;
+      --axp-ink: #192f50;
+      --axp-body: #344b68;
+      --axp-muted: #687d98;
+      --axp-line: rgba(121, 151, 193, .25);
+      --axp-shadow: 0 15px 40px rgba(46, 73, 119, .10);
+      --axp-shell-ink: #162541;
+      --axp-shell-muted: #71809a;
+      --axp-shell-line: rgba(135, 157, 194, .24);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      max-width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0 0 1px 0 !important;
+      overflow-x: clip;
+      color: var(--axp-body) !important;
+      background: linear-gradient(132deg, #eaf6ff 0%, #f3efff 43%, #e8fbf7 76%, #f5f9ff 100%) !important;
+      background-attachment: fixed !important;
+      font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif !important;
+      -webkit-tap-highlight-color: transparent;
+      animation: axpPageIn .22s ease-out;
+    }
+
+    @keyframes axpPageIn {
+      from {
+        opacity: .88;
+        transform: translateY(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: -18%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(78, 183, 255, .28), transparent 36%),
+        radial-gradient(ellipse at 84% 14%, rgba(169, 126, 255, .25), transparent 34%),
+        radial-gradient(ellipse at 56% 84%, rgba(75, 218, 185, .24), transparent 38%),
+        conic-gradient(from 135deg at 48% 52%, rgba(94, 187, 255, .08), rgba(167, 131, 255, .1), rgba(77, 218, 188, .1), rgba(94, 187, 255, .08));
+      filter: blur(42px);
+      animation: axpAuroraFlow 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes axpAuroraFlow {
+      0% {
+        transform: translate3d(-1.5%, 1%, 0) rotate(-3deg) scale(.98);
+      }
+      100% {
+        transform: translate3d(1.5%, -1%, 0) rotate(5deg) scale(1.04);
+      }
+    }
+
+    /* HEADER UTAMA: IDENTIK DENGAN DASHBOARD */
+    .axp-topbar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 9000 !important;
+      width: 100% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+      min-height: 78px !important;
+      padding: 12px clamp(16px, 3vw, 32px) !important;
+      margin: 0 !important;
+      background: rgba(255, 255, 255, .82) !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(130, 155, 196, .22) !important;
+      box-shadow: 0 8px 26px rgba(44, 67, 111, .07) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+    }
+
+    .axp-top-brand {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 11px !important;
+      min-width: 0 !important;
+      text-decoration: none !important;
+      color: #1c3151 !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      letter-spacing: -.04em !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .axp-top-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #7165e9, #3bbdce);
+      color: #fff;
+      font-size: 21px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(91, 105, 214, .24);
+    }
+
+    .axp-top-wordmark b {
+      color: #248eaa !important;
+    }
+
+    .axp-menu-toggle {
+      position: relative !important;
+      inset: auto 0 auto auto !important;
+      transform: none !important;
+      z-index: 9002 !important;
+      flex: 0 0 46px !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      margin-left: auto !important;
+      padding: 0 !important;
+      border: 1px solid rgba(124, 150, 192, .3) !important;
+      border-radius: 15px !important;
+      background: #fff !important;
+      color: #263c5a !important;
+      box-shadow: 0 7px 20px rgba(40, 65, 109, .1) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      cursor: pointer !important;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+
+    .axp-menu-toggle:hover {
+      transform: translateY(-1px) !important;
+      box-shadow: 0 10px 24px rgba(40, 65, 109, .14) !important;
+    }
+
+    .axp-menu-toggle span {
+      display: block !important;
+      width: 19px !important;
+      height: 2px !important;
+      border-radius: 4px !important;
+      background: currentColor !important;
+    }
+
+    /* RIGHT-SIDE HALF-VIEWPORT DRAWER */
+    .axp-sidebar,
+    #axpRightDrawer {
+      position: fixed !important;
+      inset: 0 0 0 auto !important;
+      left: auto !important;
+      right: 0 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      width: 50vw !important;
+      max-width: 50% !important;
+      min-width: 0 !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      z-index: 1000001 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      margin: 0 !important;
+      padding: calc(18px + env(safe-area-inset-top)) clamp(13px, 2.2vw, 25px) calc(20px + env(safe-area-inset-bottom)) !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+      border: 0 !important;
+      border-left: 1px solid rgba(128, 151, 194, .28) !important;
+      border-radius: 0 !important;
+      background: linear-gradient(155deg, rgba(250, 253, 255, .985), rgba(241, 247, 255, .985) 52%, rgba(235, 252, 249, .985)) !important;
+      box-shadow: -22px 0 66px rgba(20, 38, 73, .2) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      transform: translate3d(105%, 0, 0) !important;
+      visibility: hidden !important;
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility .3s !important;
+    }
+
+    body.axp-sidebar-open .axp-sidebar,
+    body.axp-sidebar-open #axpRightDrawer {
+      transform: translate3d(0, 0, 0) !important;
+      visibility: visible !important;
+    }
+
+    .axp-sidebar-scrim,
+    #axpDrawerScrim {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1000000 !important;
+      display: block !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: rgba(17, 31, 56, .42) !important;
+      backdrop-filter: blur(3px) !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: opacity .24s, visibility .24s !important;
+      cursor: pointer !important;
+    }
+
+    body.axp-sidebar-open .axp-sidebar-scrim,
+    body.axp-sidebar-open #axpDrawerScrim {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    .axp-menu-lock {
+      overflow: hidden !important;
+    }
+
+    .axp-drawer-top {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 3px 0 18px !important;
+      border-bottom: 1px solid rgba(126, 151, 190, .22) !important;
+    }
+
+    .axp-drawer-title {
+      display: flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      min-width: 0;
+      color: #223957 !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+    }
+
+    .axp-drawer-title b {
+      display: block;
+      margin-top: 3px;
+      color: #288da4 !important;
+      font-size: 10px !important;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .axp-sidebar .axp-drawer-close {
+      position: relative !important;
+      inset: auto !important;
+      flex: 0 0 38px !important;
+      width: 38px !important;
+      height: 38px !important;
+      display: grid !important;
+      place-items: center !important;
+      padding: 0 !important;
+      border: 1px solid rgba(125, 149, 188, .25) !important;
+      border-radius: 12px !important;
+      background: #fff !important;
+      color: #344963 !important;
+      font-size: 24px !important;
+      line-height: 1 !important;
+      box-shadow: 0 4px 14px rgba(40, 65, 110, .07) !important;
+      cursor: pointer !important;
+    }
+
+    .axp-drawer-nav {
+      display: grid !important;
+      gap: 6px !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 18px 0 14px !important;
+    }
+
+    .axp-side-link {
+      display: flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 48px !important;
+      margin: 0 !important;
+      padding: 8px 9px !important;
+      border: 1px solid transparent !important;
+      border-radius: 13px !important;
+      color: #405571 !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      overflow-wrap: anywhere !important;
+      transition: background .2s, border-color .2s, transform .2s !important;
+    }
+
+    .axp-side-link:hover,
+    .axp-side-link.is-active {
+      background: linear-gradient(100deg, rgba(118, 139, 235, .12), rgba(70, 194, 194, .12)) !important;
+      border-color: rgba(119, 145, 205, .2) !important;
+      color: #4053a1 !important;
+    }
+
+    .axp-nav-icon {
+      flex: 0 0 30px !important;
+      width: 30px !important;
+      height: 30px !important;
+      display: grid !important;
+      place-items: center !important;
+      border-radius: 10px !important;
+      background: #edf2ff !important;
+      color: #6262c7 !important;
+      font-size: 17px !important;
+    }
+
+    .axp-nav-arrow {
+      margin-left: auto !important;
+      color: #91a0b5 !important;
+      font-size: 20px !important;
+    }
+
+    .axp-drawer-bottom {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin-top: auto !important;
+      padding-top: 16px !important;
+      color: #7c8ba2 !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+    }
+
+    .axp-online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #28bd96;
+      box-shadow: 0 0 0 4px rgba(40, 189, 150, .12);
+    }
+
+    .axp-translate-loading {
+      display: block;
+      color: var(--axp-shell-muted);
+      font-size: 12px;
+      padding: 10px 0;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    .axp-select-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 2000001 !important;
+      background: rgba(17, 31, 56, .42) !important;
+      backdrop-filter: blur(3px) !important;
+    }
+
+    .goog-tooltip,
+    .goog-tooltip:hover {
+      display: none !important;
+    }
+
+    /* KONTEN UTAMA SYARAT & KETENTUAN — NEO AURORA GRADIENT */
+    .axp-main {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 28px 16px 38px !important;
+    }
+
+    .axp-hero {
+      padding: 8px 0 22px;
+    }
+
+    .axp-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .axp-eyebrow {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: .16em;
+      font-weight: 800;
+      color: #647b9a;
+      text-transform: uppercase;
+    }
+
+    .axp-hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin: 8px 0;
+      color: var(--axp-ink) !important;
+    }
+
+    .axp-hero h1 span {
+      color: #3974df;
+    }
+
+    .axp-hero p {
+      margin: 0;
+      color: #64748b !important;
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 680px;
+    }
+
+    .axp-live-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid #e1eaf4;
+      font-size: 11px;
+      font-weight: 800;
+      color: #4a607d;
+      box-shadow: 0 6px 18px rgba(35, 63, 104, .06);
+    }
+
+    .axp-live-pill i {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #19b889;
+      margin-right: 7px;
+    }
+
+    .axp-panel {
+      background: linear-gradient(140deg, rgba(255, 255, 255, .94), rgba(239, 247, 255, .88)) !important;
+      border: 1px solid rgba(133, 159, 201, .30) !important;
+      border-radius: 22px !important;
+      box-shadow: var(--axp-shadow), 0 2px 8px rgba(255, 255, 255, .7) inset !important;
+      backdrop-filter: blur(17px);
+      -webkit-backdrop-filter: blur(17px);
+      padding: clamp(20px, 3.2vw, 32px);
+      color: #243a59 !important;
+      display: grid;
+      gap: 20px;
+    }
+
+    .axp-term-item {
+      padding: 18px 20px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(133, 159, 201, .22);
+      box-shadow: 0 6px 20px rgba(42, 70, 110, .04);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .axp-term-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(81, 145, 213, .38);
+      box-shadow: 0 10px 26px rgba(42, 70, 110, .08);
+    }
+
+    .axp-term-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 8px;
+    }
+
+    .axp-term-num {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #e7f0ff, #e3faf4);
+      border: 1px solid rgba(112, 145, 214, .25);
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .axp-term-item h2 {
+      margin: 0 !important;
+      font-size: 16px !important;
+      font-weight: 800 !important;
+      color: var(--axp-ink) !important;
+      letter-spacing: -.01em;
+    }
+
+    .axp-term-item p {
+      margin: 0 !important;
+      padding-left: 39px;
+      color: #405671 !important;
+      font-size: 13.5px !important;
+      line-height: 1.72 !important;
+    }
+
+    /* FOOTER: IDENTIK DENGAN DASHBOARD */
+    .gp-footer {
+      display: block !important;
+      width: min(1240px, calc(100% - 32px)) !important;
+      max-width: 1240px !important;
+      margin: 48px auto 96px !important;
+      padding: 0 !important;
+      border: 1px solid rgba(132, 157, 199, .25) !important;
+      border-radius: 23px !important;
+      background: rgba(255, 255, 255, .84) !important;
+      color: #455a75 !important;
+      box-shadow: 0 16px 42px rgba(46, 72, 116, .09) !important;
+      backdrop-filter: blur(18px) !important;
+      overflow: hidden !important;
+    }
+
+    .gp-footer-inner {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+    }
+
+    .gp-footer-top {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.7fr) minmax(130px, .65fr) minmax(150px, .8fr) !important;
+      align-items: start !important;
+      gap: 28px !important;
+      padding: 28px 30px 24px !important;
+    }
+
+    .gp-footer-about {
+      min-width: 0 !important;
+    }
+
+    .gp-footer-brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      color: #1e3557 !important;
+      font-size: 17px !important;
+      font-weight: 900 !important;
+    }
+
+    .gp-footer-mark {
+      display: inline-grid !important;
+      place-items: center !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 12px !important;
+      background: linear-gradient(135deg, #6c8bf0, #43c6c4) !important;
+      color: #fff !important;
+      font-weight: 900 !important;
+      box-shadow: 0 7px 18px rgba(95, 129, 221, .2) !important;
+    }
+
+    .gp-footer p {
+      max-width: 430px !important;
+      margin: 13px 0 14px !important;
+      color: #647791 !important;
+      font-size: 12px !important;
+      line-height: 1.75 !important;
+    }
+
+    .gp-socials {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .gp-socials a {
+      display: grid !important;
+      place-items: center !important;
+      width: 34px !important;
+      height: 34px !important;
+      border: 1px solid rgba(126, 151, 190, .22) !important;
+      border-radius: 11px !important;
+      background: linear-gradient(135deg, #f4f7ff, #eaf8f7) !important;
+      color: #506b9e !important;
+      text-decoration: none !important;
+      transition: transform .16s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
+    }
+
+    .gp-socials a:hover {
+      background: #ffffff !important;
+      color: #2563eb !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .gp-socials svg {
+      display: block !important;
+      width: 18px !important;
+      height: 18px !important;
+      fill: currentColor !important;
+      stroke: none !important;
+    }
+
+    .gp-footer-column {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+      min-width: 0 !important;
+    }
+
+    .gp-footer-column strong {
+      margin: 2px 0 5px !important;
+      color: #263e5e !important;
+      font-size: 10px !important;
+      font-weight: 800 !important;
+      letter-spacing: .12em !important;
+    }
+
+    .gp-footer-column a {
+      display: block !important;
+      color: #60748e !important;
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+      font-weight: 600 !important;
+      text-decoration: none !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    .gp-footer-column a:hover {
+      color: #367eaa !important;
+    }
+
+    .gp-footer-bottom {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px 24px !important;
+      flex-wrap: wrap !important;
+      padding: 15px 30px !important;
+      border-top: 1px solid rgba(132, 157, 199, .18) !important;
+      background: rgba(237, 245, 255, .64) !important;
+      color: #7789a0 !important;
+      font-size: 10px !important;
+      line-height: 1.6 !important;
+    }
+
+    .gp-footer-bottom span {
+      color: inherit !important;
+    }
+
+    /* LIVE CHAT WIDGET: IDENTIK DENGAN DASHBOARD */
+    #axpLiveChat {
+      position: fixed !important;
+      right: 20px !important;
+      bottom: 20px !important;
+      z-index: 9999 !important;
+      color: #243a59 !important;
+      font-family: inherit !important;
+    }
+
+    #axpChatToggle {
+      border: 1px solid rgba(255, 255, 255, .45) !important;
+      border-radius: 999px !important;
+      padding: 13px 18px !important;
+      background: linear-gradient(115deg, #3f9bd0, #776bd4) !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      font-size: 13px !important;
+      box-shadow: 0 12px 32px rgba(67, 103, 174, .28) !important;
+      cursor: pointer;
+    }
+
+    #axpChatPanel {
+      display: none;
+      position: absolute !important;
+      right: 0 !important;
+      bottom: 64px !important;
+      width: min(370px, calc(100vw - 32px)) !important;
+      height: min(560px, 70vh) !important;
+      border: 1px solid rgba(125, 151, 193, .28) !important;
+      border-radius: 22px !important;
+      background: linear-gradient(150deg, rgba(255, 255, 255, .98), rgba(237, 246, 255, .98)) !important;
+      color: #263d5c !important;
+      box-shadow: 0 24px 65px rgba(28, 49, 87, .22) !important;
+      overflow: hidden !important;
+      backdrop-filter: blur(20px) !important;
+    }
+
+    #axpChatPanel.open {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .axp-chat-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 14px 16px !important;
+      background: linear-gradient(110deg, #4b9ed1, #8274d9) !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      font-size: 14px !important;
+    }
+
+    .axp-chat-head button {
+      color: #fff !important;
+      background: rgba(255, 255, 255, .18) !important;
+      border: 1px solid rgba(255, 255, 255, .25) !important;
+      border-radius: 9px !important;
+      min-width: 30px;
+      min-height: 30px;
+      cursor: pointer;
+    }
+
+    .axp-chat-body {
+      display: flex !important;
+      flex: 1 !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      padding: 14px !important;
+      overflow: auto !important;
+      color: #344b68 !important;
+      background: linear-gradient(180deg, rgba(238, 245, 252, .72), rgba(232, 247, 243, .65)) !important;
+    }
+
+    .axp-chat-msg {
+      max-width: 84% !important;
+      padding: 10px 13px !important;
+      border: 1px solid rgba(126, 151, 190, .18) !important;
+      border-radius: 16px 16px 16px 4px !important;
+      background: #fff !important;
+      color: #314966 !important;
+      overflow-wrap: anywhere !important;
+      box-shadow: 0 3px 10px rgba(44, 70, 111, .06) !important;
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+    }
+
+    .axp-chat-msg.mine {
+      align-self: flex-end !important;
+      border-radius: 16px 16px 4px 16px !important;
+      background: linear-gradient(135deg, #00a884, #0d9488) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+
+    .axp-chat-msg small {
+      display: block !important;
+      margin-top: 4px !important;
+      color: #71839b !important;
+      font-size: 10px !important;
+      text-align: right !important;
+    }
+
+    .axp-chat-msg.mine small {
+      color: rgba(255, 255, 255, .86) !important;
+    }
+
+    .axp-chat-msg img {
+      display: block !important;
+      max-width: 100% !important;
+      max-height: 180px !important;
+      margin-bottom: 6px !important;
+      border-radius: 10px !important;
+    }
+
+    .axp-chat-quick {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      padding: 8px 12px !important;
+      background: rgba(255, 255, 255, .65) !important;
+      border-top: 1px solid rgba(126, 151, 190, .14) !important;
+    }
+
+    .axp-chat-quick button {
+      border: 1px solid rgba(97, 151, 202, .25) !important;
+      border-radius: 20px !important;
+      padding: 5px 10px !important;
+      background: #edf5ff !important;
+      color: #365b80 !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+    }
+
+    .axp-chat-compose {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 9px 11px !important;
+      border-top: 1px solid rgba(126, 151, 190, .2) !important;
+      background: #f0f4f9 !important;
+    }
+
+    .axp-wa-input-pill {
+      display: flex !important;
+      align-items: center !important;
+      flex: 1 !important;
+      min-width: 0 !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(126, 151, 190, .28) !important;
+      border-radius: 9999px !important;
+      padding: 3px 6px 3px 14px !important;
+      box-shadow: 0 2px 6px rgba(24, 45, 80, .05) !important;
+    }
+
+    .axp-wa-input-pill input[type="text"],
+    .axp-wa-input-pill #axpChatText {
+      min-width: 0 !important;
+      flex: 1 !important;
+      border: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 7px 6px 7px 0 !important;
+      font-size: 13px !important;
+      color: #1e3352 !important;
+    }
+
+    .axp-wa-attach-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 34px !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50% !important;
+      color: #54656f !important;
+      background: transparent !important;
+      cursor: pointer !important;
+      transition: background .15s ease, color .15s ease !important;
+    }
+
+    .axp-wa-attach-btn:hover {
+      background: #eef3f9 !important;
+      color: #00a884 !important;
+    }
+
+    .axp-wa-send-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 42px !important;
+      width: 42px !important;
+      height: 42px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 50% !important;
+      background: linear-gradient(135deg, #00a884, #087653) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(0, 168, 132, .32) !important;
+      cursor: pointer !important;
+      transition: transform .15s ease, filter .15s ease !important;
+    }
+
+    .axp-wa-send-btn:hover:not(:disabled) {
+      transform: scale(1.04) !important;
+      filter: brightness(1.05) !important;
+    }
+
+    .axp-wa-send-btn:disabled {
+      opacity: 0.6 !important;
+      cursor: not-allowed !important;
+    }
+
+    #axpChatPreview {
+      max-height: 84px !important;
+      padding: 6px 12px !important;
+      background: #f0f4f9 !important;
+    }
+
+    #axpChatPreview:empty {
+      display: none !important;
+    }
+
+    #axpChatPreview img {
+      height: 68px !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(126, 151, 190, .3) !important;
+    }
+
+    @media (max-width: 700px) {
+      .axp-topbar {
+        min-height: 66px !important;
+        padding: 9px 15px !important;
+      }
+
+      .axp-menu-toggle {
+        flex-basis: 43px !important;
+        width: 43px !important;
+        height: 43px !important;
+      }
+
+      .axp-sidebar,
+      #axpRightDrawer {
+        width: 50vw !important;
+        max-width: 50% !important;
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+      }
+
+      .axp-drawer-title {
+        font-size: 12px !important;
+      }
+
+      .axp-side-link {
+        min-height: 45px !important;
+        gap: 6px !important;
+        padding: 7px 5px !important;
+        font-size: 11px !important;
+      }
+
+      .axp-nav-icon {
+        flex-basis: 27px !important;
+        width: 27px !important;
+        height: 27px !important;
+        font-size: 15px !important;
+      }
+
+      .axp-term-item p {
+        padding-left: 0;
+      }
+
+      .gp-footer {
+        width: calc(100% - 24px) !important;
+        margin: 34px 12px 88px !important;
+        border-radius: 19px !important;
+      }
+
+      .gp-footer-top {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 20px 14px !important;
+        padding: 19px !important;
+      }
+
+      .gp-footer-about {
+        grid-column: 1 / -1 !important;
+      }
+
+      .gp-footer-column {
+        gap: 8px !important;
+      }
+
+      .gp-footer-column a {
+        font-size: 11px !important;
+      }
+
+      .gp-footer-bottom {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 13px 19px !important;
+      }
+
+      #axpLiveChat {
+        right: 14px !important;
+        bottom: 14px !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .axp-sidebar,
+      #axpRightDrawer {
+        width: 50vw !important;
+        max-width: 50% !important;
+      }
+
+      .axp-side-link {
+        font-size: 10px !important;
+      }
+
+      #axpChatToggle {
+        padding: 11px 14px !important;
+        font-size: 12px !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      body:before {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+      .axp-sidebar,
+      .axp-sidebar-scrim {
+        transition: none !important;
+      }
+    }
+  body{top:0!important}
+  .swal2-container{z-index:2147483000!important;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 14px!important}
+  .swal2-container.swal2-top-end,.swal2-container.swal2-top-right{align-items:flex-start!important;justify-content:flex-end!important}
+  .swal2-container.swal2-top-end .swal2-popup,.swal2-container.swal2-top-right .swal2-popup{margin-top:0!important}
+  .swal2-popup{z-index:2147483001!important}
+  .swal2-container .swal2-select,.swal2-container select{appearance:auto!important;position:static!important;opacity:1!important;pointer-events:auto!important}
+  .swal2-toast{max-width:min(420px,calc(100vw - 28px))!important;box-shadow:0 12px 32px rgba(18,35,65,.24)!important;border-radius:14px!important}
+  @media(max-width:700px){.swal2-container{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px!important}.swal2-toast{width:auto!important}}
+</style>
+<style id="axp-customer-service-refresh">
+  /* Navigasi utama: ikon SVG konsisten di seluruh halaman */
+  .axp-side-link .axp-nav-icon {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 11px !important;
+    background: #edf4ff !important;
+    color: #2457ef !important;
+    font-size: 0 !important;
+  }
+  .axp-side-link .axp-nav-icon svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  .axp-side-link:hover .axp-nav-icon,
+  .axp-side-link.is-active .axp-nav-icon {
+    background: #e4edff !important;
+    color: #1748e8 !important;
+  }
+
+  /* Tombol pembuka customer service memakai ikon biru yang diberikan */
+  #axpLiveChat #axpChatToggle {
+    display: grid !important;
+    place-items: center !important;
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px !important;
+    min-height: 70px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    line-height: 0 !important;
+    transition: transform .2s ease, filter .2s ease !important;
+  }
+  #axpLiveChat #axpChatToggle:hover {
+    transform: translateY(-3px) scale(1.04) !important;
+    filter: drop-shadow(0 9px 16px rgba(37, 83, 245, .24)) !important;
+  }
+  #axpLiveChat #axpChatToggle:focus-visible {
+    outline: 3px solid rgba(37, 83, 245, .3) !important;
+    outline-offset: 4px !important;
+  }
+  #axpLiveChat #axpChatToggle img {
+    display: block !important;
+    width: 70px !important;
+    height: 70px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    pointer-events: none !important;
+    filter: drop-shadow(0 7px 13px rgba(37, 83, 245, .17)) !important;
+  }
+
+  /* Header chat menampilkan avatar customer service dan status 24/7 */
+  #axpLiveChat .axp-chat-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 76px !important;
+    padding: 13px 16px !important;
+    background: linear-gradient(115deg, #2057f0, #3478ff) !important;
+    color: #fff !important;
+  }
+  #axpLiveChat .axp-chat-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    min-width: 0 !important;
+  }
+  #axpLiveChat .axp-chat-brand > img {
+    display: block !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 2px !important;
+    border: 2px solid rgba(255,255,255,.85) !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    color: #fff !important;
+    line-height: 1.2 !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy strong {
+    display: block !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.2px !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy small {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: rgba(255,255,255,.9) !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+  }
+  #axpLiveChat .axp-chat-brand-copy small i {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #60f0a4 !important;
+    box-shadow: 0 0 0 3px rgba(96,240,164,.17) !important;
+  }
+  #axpLiveChat .axp-chat-head > button {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  #axpLiveChat #axpChatPanel {
+    bottom: 86px !important;
+  }
+  @media (max-width: 520px) {
+    #axpLiveChat #axpChatToggle,
+    #axpLiveChat #axpChatToggle img {
+      width: 62px !important;
+      height: 62px !important;
+      min-width: 62px !important;
+      min-height: 62px !important;
+    }
+    #axpLiveChat #axpChatPanel {
+      right: 0 !important;
+      bottom: 76px !important;
+      width: min(370px, calc(100vw - 24px)) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #axpLiveChat #axpChatToggle { transition: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/axp-chat.css?v=20261213-launcherfix3">
+
+  <meta name="description" content="Ketentuan penggunaan layanan ArulzXD Pay, integrasi API, pembayaran QRIS, akun pengguna, dan tanggung jawab layanan." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="__SITE_ORIGIN__/terms" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="ArulzXD Pay" />
+  <meta property="og:title" content="Syarat dan Ketentuan — ArulzXD Pay" />
+  <meta property="og:description" content="Ketentuan penggunaan layanan ArulzXD Pay, integrasi API, pembayaran QRIS, akun pengguna, dan tanggung jawab layanan." />
+  <meta property="og:url" content="__SITE_ORIGIN__/terms" />
+  <meta property="og:image" content="__SITE_ORIGIN__/assets/og-arulzxd-pay.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="ArulzXD Pay — Pembayaran QRIS ArulzXD Pay" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Syarat dan Ketentuan — ArulzXD Pay" />
+  <meta name="twitter:description" content="Ketentuan penggunaan layanan ArulzXD Pay, integrasi API, pembayaran QRIS, akun pengguna, dan tanggung jawab layanan." />
+  <meta name="twitter:image" content="__SITE_ORIGIN__/assets/og-arulzxd-pay.png" />
+
+<link rel="stylesheet" href="/assets/axp-aurora-theme.css">
+<link rel="stylesheet" href="/assets/axp-global-chat.css?v=20261213-touchreply2">
+<link rel="stylesheet" href="/assets/axp-community.css?v=20261213-community1">
+
+<style id="axp-unified-footer-aurora">
+.axp-site-footer{
+  width:min(1160px,calc(100% - 32px));
+  margin:30px auto calc(104px + env(safe-area-inset-bottom,0px));
+  position:relative;
+  z-index:1;
+  color:#34486f;
+  font-family:inherit;
+}
+.axp-footer-shell{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:26px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(244,247,255,.91) 52%,rgba(235,251,248,.90));
+  box-shadow:0 20px 54px rgba(65,84,148,.13),0 3px 12px rgba(98,122,190,.07);
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+  isolation:isolate;
+}
+.axp-footer-shell:before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(108,157,255,.23),transparent 39%),
+    radial-gradient(ellipse at 92% 8%,rgba(180,129,255,.20),transparent 36%),
+    radial-gradient(ellipse at 56% 100%,rgba(57,213,190,.16),transparent 42%);
+}
+.axp-footer-top{
+  padding:24px 26px 22px;
+  border-bottom:1px solid rgba(137,158,211,.20);
+}
+.axp-footer-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#26385f;
+  font-size:clamp(19px,3vw,25px);
+  line-height:1.15;
+  font-weight:950;
+  letter-spacing:-.045em;
+}
+.axp-footer-mark{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:15px;
+  color:#fff;
+  font-size:19px;
+  font-weight:950;
+  background:linear-gradient(135deg,#5d91f2 0%,#8c70e8 52%,#20b6aa 100%);
+  box-shadow:0 8px 20px rgba(103,119,220,.25),inset 0 1px 0 rgba(255,255,255,.34);
+}
+.axp-footer-about p{
+  max-width:720px;
+  margin:13px 0 0;
+  color:#687a9b;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.75;
+}
+.axp-footer-socials{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+}
+.axp-footer-socials a{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(139,158,209,.26);
+  border-radius:13px;
+  color:#536b9b;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(234,241,255,.82));
+  box-shadow:0 5px 14px rgba(79,99,157,.08);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.axp-footer-socials a:hover{
+  transform:translateY(-3px);
+  border-color:rgba(116,127,224,.56);
+  color:#fff;
+  background:linear-gradient(120deg,#648ff0,#9077e8 58%,#20b4a8);
+  box-shadow:0 10px 22px rgba(101,119,219,.22);
+}
+.axp-footer-socials svg{width:18px;height:18px;display:block;fill:currentColor}
+.axp-footer-socials svg[stroke]{fill:none}
+.axp-footer-main{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  background:linear-gradient(120deg,rgba(241,246,255,.70),rgba(238,251,249,.68));
+}
+.axp-footer-section{
+  min-width:0;
+  padding:21px 26px 23px;
+}
+.axp-footer-section+ .axp-footer-section{
+  border-left:1px solid rgba(137,158,211,.22);
+}
+.axp-footer-section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.axp-footer-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  border:1px solid rgba(125,145,217,.20);
+  border-radius:999px;
+  color:#4e6090;
+  background:linear-gradient(110deg,rgba(113,155,246,.14),rgba(165,130,239,.13),rgba(77,207,188,.13));
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:.075em;
+}
+.axp-footer-kicker{
+  color:#8b98b1;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+.axp-footer-channels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.axp-footer-channel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+  padding:11px;
+  border:1px solid rgba(137,158,211,.23);
+  border-radius:15px;
+  color:#42577f;
+  text-decoration:none;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 6px 16px rgba(68,89,151,.06);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.axp-footer-channel:hover{
+  transform:translateY(-2px);
+  border-color:rgba(111,132,224,.48);
+  box-shadow:0 11px 22px rgba(68,89,151,.12);
+}
+.axp-footer-channel-main{display:flex;align-items:center;gap:9px;min-width:0}
+.axp-footer-channel-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 35px;
+  width:35px;
+  height:35px;
+  border-radius:12px;
+  color:#fff;
+  background:linear-gradient(135deg,#5c91ef,#8c70e5 60%,#21b6a8);
+  box-shadow:0 5px 12px rgba(95,117,215,.18);
+}
+.axp-footer-channel-icon svg{width:17px;height:17px;fill:currentColor}
+.axp-footer-channel-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.axp-footer-channel-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d527c;font-size:11px;font-weight:950}
+.axp-footer-channel-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8996ae;font-size:9px;font-weight:650}
+.axp-footer-external{flex:0 0 auto;width:14px;height:14px;color:#8493b0}
+.axp-footer-nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 14px;
+}
+.axp-footer-nav a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  color:#637595;
+  font-size:11px;
+  font-weight:850;
+  line-height:1.4;
+  text-decoration:none;
+  transition:color .18s ease,transform .18s ease;
+}
+.axp-footer-nav a:hover{color:#655fbd;transform:translateX(2px)}
+.axp-footer-nav-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6998f3,#9a7ce8,#39cbb5);
+  box-shadow:0 0 0 3px rgba(124,145,226,.10);
+}
+.axp-footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding:14px 26px;
+  color:rgba(255,255,255,.88);
+  background:linear-gradient(110deg,#344b86 0%,#625cae 54%,#168f91 100%);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.015em;
+}
+.axp-footer-bottom strong{color:#fff;font-weight:950}
+.axp-footer-bottom span:last-child{text-align:right;color:rgba(255,255,255,.78)}
+@media(max-width:680px){
+  .axp-site-footer{width:calc(100% - 22px);margin-top:24px;margin-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+  .axp-footer-shell{border-radius:21px}
+  .axp-footer-top{padding:20px 18px}
+  .axp-footer-main{grid-template-columns:1fr}
+  .axp-footer-section{padding:18px}
+  .axp-footer-section+.axp-footer-section{border-left:0;border-top:1px solid rgba(137,158,211,.22)}
+  .axp-footer-bottom{padding:14px 18px;align-items:flex-start;flex-direction:column}
+  .axp-footer-bottom span:last-child{text-align:left}
+}
+@media(max-width:390px){
+  .axp-footer-channels{grid-template-columns:1fr}
+  .axp-footer-nav{gap:10px}
+  .axp-footer-channel{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .axp-footer-socials a,.axp-footer-channel,.axp-footer-nav a{transition:none}
+}
+</style>
+
+<link rel="stylesheet" href="/assets/axp-swal-aurora.css?v=20261213">
+<script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script defer src="/assets/axp-swal-aurora.js?v=20261213"></script>
+<style>.axp-legal ul{list-style:disc;padding-left:1.15rem;margin:.35rem 0 .6rem}.axp-legal li{margin:.25rem 0}.axp-legal p{margin:.4rem 0}.axp-legal a{color:#2563eb;text-decoration:underline;overflow-wrap:anywhere}.axp-term-item.axp-legal li{font-size:.875rem;line-height:1.7;color:#405671}</style>
+
+  <link rel="stylesheet" href="/assets/axp-navigation.css?v=20261215-aurora-card1">
+</head>
+
+<body>
+
+  
+  <header class="axp-topbar" role="banner">
+    <a class="axp-top-brand" href="/" aria-label="ArulzXD Pay — Beranda">
+      <span class="axp-top-mark" aria-hidden="true">A</span>
+      <span class="axp-top-wordmark">ArulzXD <b>Pay</b></span>
+    </a>
+
+    <button class="axp-menu-toggle" id="axpMenuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="axpRightDrawer" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main class="axp-main">
+    <section class="axp-hero" aria-label="Syarat dan Ketentuan Layanan">
+      <div class="axp-hero-top">
+        <div>
+          <span class="axp-eyebrow">ARULZXD PAY · INFORMASI LAYANAN</span>
+          <h1>Syarat &amp; <span>Ketentuan</span></h1>
+          <p>Perjanjian mengikat antara ArulzXD Pay dan Merchant atas layanan pembayaran QRIS, saldo, Pencairan Dana, API, dan webhook.</p>
+        </div>
+        <span class="axp-live-pill"><i></i> Kebijakan aktif</span>
+      </div>
+    </section>
+
+    <article class="axp-panel">
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">1</span>
+          <h2>Definisi & Persetujuan Penggunaan</h2>
+        </div>
+        <ul><li><b>Platform:</b> situs, aplikasi, dan infrastruktur ArulzXD Pay.</li><li><b>Merchant:</b> perorangan atau badan usaha pemilik akun.</li><li><b>Pembayar:</b> pihak yang membayar tagihan Merchant.</li><li><b>Transaksi QRIS:</b> pembayaran melalui kode QRIS yang diterbitkan Platform.</li><li><b>Buku Besar Saldo:</b> catatan mutasi dan hak dana Merchant.</li><li><b>Pencairan Dana (Settlement):</b> penyediaan saldo dan pengirimannya ke tujuan Merchant.</li><li><b>API/Webhook:</b> antarmuka integrasi dan notifikasi otomatis ke sistem Merchant.</li></ul><p>Dengan mendaftar, mengakses, atau menggunakan layanan, Merchant menyatakan telah membaca dan terikat pada Syarat &amp; Ketentuan ini serta <a href="/privacy">Kebijakan Privasi</a>.</p>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">2</span>
+          <h2>Pendaftaran, Kelayakan & Keamanan Kredensial</h2>
+        </div>
+        <ul><li>Merchant harus cakap menurut hukum atau berwenang mewakili badan usaha.</li><li>Data pendaftaran, Proyek, dan tujuan penggunaan wajib benar dan terkini.</li><li>Kata sandi, kunci API, rahasia webhook, dan kode 2FA/TOTP wajib dirahasiakan.</li><li>Merchant bertanggung jawab atas seluruh aktivitas melalui kredensial miliknya, kecuali yang disebabkan oleh kelalaian atau kegagalan sistem Platform.</li><li>Dugaan kebocoran kredensial wajib segera dilaporkan dan kunci API diganti.</li></ul>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">3</span>
+          <h2>Layanan Pembayaran QRIS</h2>
+        </div>
+        <ul><li>Nominal tagihan Rp1.000 sampai Rp10.000.000. Masa berlaku invoice dapat diatur antara 1 dan 1.440 menit.</li><li>Kode unik Rp1 sampai Rp99 dapat ditambahkan pada total bayar untuk pencocokan. Kode unik tidak dikreditkan ke saldo Merchant.</li><li>Biaya layanan: 0,7% + Rp100 untuk nominal sampai Rp100.000, dan 0,8% + Rp50 di atas Rp100.000, dibulatkan ke atas.</li><li>Sesuai pengaturan, biaya ditanggung Merchant (dipotong dari saldo) atau Pembayar (ditambahkan ke tagihan).</li><li>Saldo bersih dicatat ke Buku Besar setelah pembayaran terverifikasi. Tangkapan layar bukan bukti pelunasan.</li></ul><p>Merchant bertanggung jawab atas kebenaran tagihan serta pemenuhan barang atau jasa kepada Pembayar.</p>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">4</span>
+          <h2>API, Webhook & Batas Penggunaan</h2>
+        </div>
+        <p>Merchant wajib memverifikasi tanda tangan webhook, memproses notifikasi secara idempoten, dan memeriksa status transaksi sebelum menyerahkan barang atau jasa. Batas permintaan API akun Merchant adalah 4 permintaan per menit, kecuali ditetapkan lain pada Platform. Pengujian wajib dilakukan secara wajar pada lingkungan pengujian integrasi atau dengan nominal kecil yang sah.</p>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">5</span>
+          <h2>Pencairan Dana (Settlement)</h2>
+        </div>
+        <ul><li>Jadwal penyediaan dana adalah 1 hari kerja setelah transaksi lunas; transaksi lunas pukul 23.30 WIB atau sesudahnya diproses dalam 2 hari kerja. Akhir pekan dan hari libur nasional tidak dihitung.</li><li>Penarikan minimal Rp10.000 dan maksimal sebesar saldo tersedia dikurangi biaya penarikan.</li><li>Biaya penarikan Rp2.500 ke rekening bank dan Rp1.500 ke e-wallet, dipotong dari saldo di luar nominal yang diterima.</li><li>Penarikan ditinjau administrator dan diproses mengikuti jadwal hari kerja. Waktu diterimanya dana dapat dipengaruhi bank atau penyedia e-wallet.</li><li>Merchant wajib memastikan nama, nomor, dan penyedia tujuan benar. Dana yang terkirim akibat kesalahan data Merchant belum tentu dapat ditarik kembali; Platform akan membantu penelusuran secara wajar.</li></ul>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">6</span>
+          <h2>Penggunaan yang Dilarang (AUP & APU-PPT)</h2>
+        </div>
+        <p>Merchant dilarang menggunakan layanan untuk:</p><ul><li>Perjudian daring, pencucian uang, pendanaan terorisme, atau pendanaan proliferasi senjata pemusnah massal.</li><li>Penipuan, skema investasi ilegal, transaksi fiktif, atau pemecahan transaksi untuk menghindari pemeriksaan.</li><li>Barang atau jasa terlarang menurut hukum Indonesia.</li><li>Pelanggaran hak kekayaan intelektual atau penyalahgunaan data pribadi.</li><li>Eksploitasi kerentanan, pengambilalihan akun, atau gangguan terhadap sistem.</li></ul><p>Merchant wajib memberikan informasi dan dokumen yang diminta untuk pemeriksaan anti pencucian uang dan pencegahan pendanaan terorisme.</p>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">7</span>
+          <h2>Penangguhan, Penahanan Dana & Sengketa</h2>
+        </div>
+        <p>Platform berwenang meminta verifikasi tambahan, menahan sementara Pencairan Dana, membatasi layanan, atau membekukan akun apabila terdapat indikasi pelanggaran hukum, sengketa Pembayar, risiko tinggi, atau perintah instansi berwenang.</p><p>Sepanjang diizinkan hukum, Merchant diberi tahu alasan tindakan dan diberi kesempatan menyampaikan bukti. Penahanan dibatasi pada nilai dan jangka waktu yang diperlukan. Dana yang tidak bermasalah dan tidak wajib ditahan akan dicairkan sesuai ketentuan.</p><p>Sengketa barang atau jasa diselesaikan Merchant bersama Pembayar. Koreksi saldo atas kesalahan pencatatan dilakukan dengan catatan yang dapat ditinjau.</p>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">8</span>
+          <h2>Ketersediaan Sistem & Batasan Tanggung Jawab</h2>
+        </div>
+        <p>Platform memantau ketersediaan layanan melalui halaman <a href="/status">Status Server</a>, namun tidak menjamin layanan selalu bebas gangguan.</p><p>Sepanjang diizinkan hukum, Platform tidak bertanggung jawab atas kerugian tidak langsung atau gangguan bank, penyedia pembayaran, jaringan, dan pihak ketiga di luar kendali wajar. Ketentuan ini tidak menghapus hak konsumen, kewajiban atas dana Merchant, maupun tanggung jawab atas kesengajaan atau kelalaian Platform.</p>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">9</span>
+          <h2>Hak Kekayaan Intelektual & Komunikasi</h2>
+        </div>
+        <p>ArulzXD Pay mempertahankan hak atas identitas merek, logo, elemen visual, desain antarmuka, susunan konten, dokumentasi, serta materi dan kode orisinal yang dibuat dan dimiliki secara sah oleh ArulzXD Pay. Pengguna hanya memperoleh hak akses dan penggunaan platform secara terbatas, non-eksklusif, dan tidak dapat dialihkan selama penggunaan layanan sesuai dengan Syarat dan Ketentuan. Penyalinan, adaptasi, penjualan, publikasi ulang, atau distribusi materi milik ArulzXD Pay tanpa persetujuan tertulis tidak diperkenankan, kecuali sejauh diizinkan oleh peraturan yang berlaku. Komponen sumber terbuka, pustaka, font, dan layanan pihak ketiga bukan merupakan klaim kepemilikan ArulzXD Pay serta tetap tunduk pada lisensi dan hak pemilik masing-masing.</p><p>Dukungan diberikan melalui obrolan pada Platform, <a href="https://wa.me/6285122629940" target="_blank" rel="noopener noreferrer">WhatsApp 0851-2262-9940</a>, atau <a href="https://t.me/arulzxd" target="_blank" rel="noopener noreferrer">Telegram @arulzxd</a>. Percakapan dapat disimpan untuk penyelesaian kendala dan audit layanan.</p>
+      </div>
+
+      <div class="axp-term-item axp-legal">
+        <div class="axp-term-head">
+          <span class="axp-term-num">10</span>
+          <h2>Perubahan Ketentuan & Hukum yang Berlaku</h2>
+        </div>
+        <p>Platform dapat memperbarui ketentuan dengan pemberitahuan melalui Platform. Perubahan biaya atau ketentuan material diumumkan sebelum berlaku dan tidak diterapkan surut. Merchant yang tidak setuju dapat berhenti menggunakan layanan dan mencairkan saldo yang sah.</p><p>Ketentuan ini tunduk pada hukum Republik Indonesia. Perselisihan diselesaikan melalui musyawarah paling lama 30 hari; apabila tidak tercapai, diselesaikan melalui mekanisme atau pengadilan yang berwenang di Indonesia.</p><p><b>Berlaku sejak 14 Desember 2026.</b></p>
+      </div>
+    </article>
+  </main>
+
+  
+  <button class="axp-sidebar-scrim" id="axpDrawerScrim" type="button" aria-label="Tutup menu navigasi" tabindex="-1"></button>
+
+  <aside class="axp-sidebar" id="axpRightDrawer" aria-label="Menu navigasi utama" aria-hidden="true">
+    <div class="axp-drawer-top">
+      <div class="axp-drawer-title">
+        <span class="axp-top-mark" aria-hidden="true">A</span>
+        <span>Menu <b>ArulzXD Pay</b></span>
+      </div>
+      <button class="axp-drawer-close" id="axpDrawerClose" type="button" aria-label="Tutup menu">×</button>
+    </div>
+
+    <nav class="axp-drawer-nav" aria-label="Navigasi utama">
+      <a class="axp-side-link" data-route="/" href="/">
+        <span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+        <span>Beranda</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/proyek" href="/proyek">
+        <span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5M7 13h3m4 0h3M7 16h3"/></svg></span>
+        <span>Project</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/penarikan" href="/penarikan"><span class="axp-nav-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7M5 15h14"/></svg></span><span>Penarikan Saldo</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/docs" href="/docs">
+        <span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 13l-2 2 2 2m4-4 2 2-2 2"/></svg></span>
+        <span>Dokumentasi API</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/status" href="/status"><span class="axp-nav-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><span>Status Server</span><span class="axp-nav-arrow">›</span></a>
+      <a class="axp-side-link" data-route="/profile" href="/profile">
+        <span class="axp-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <span>Profil/Akun</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+    </nav>
+
+    <div class="axp-drawer-bottom">
+      <span class="axp-online-dot"></span> ArulzXD Pay · Platform Pembayaran Digital
+    </div>
+  </aside>
+
+  
+  <footer class="axp-site-footer" aria-label="Footer ArulzXD Pay">
+  <div class="axp-footer-shell">
+    <div class="axp-footer-top">
+      <div class="axp-footer-about">
+        <div class="axp-footer-brand">
+          <span class="axp-footer-mark" aria-hidden="true">A</span>
+          <span>ArulzXD <span style="background:linear-gradient(110deg,#668ff0,#9275e7,#20b2a8);-webkit-background-clip:text;background-clip:text;color:transparent">Pay</span></span>
+        </div>
+        <p>ArulzXD Pay menyediakan infrastruktur pembayaran digital untuk penerbitan tagihan QRIS, pemantauan transaksi, rekonsiliasi, pencairan saldo, serta integrasi API merchant melalui satu layanan terpadu.</p>
+        <div class="axp-footer-socials" aria-label="Media sosial ArulzXD Pay">
+          <a href="https://www.tiktok.com/@arulzxd8" target="_blank" rel="noopener noreferrer" aria-label="TikTok ArulzXD" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/arulzz.xd" target="_blank" rel="noopener noreferrer" aria-label="Instagram ArulzXD" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://t.me/arulzxd" target="_blank" rel="noopener noreferrer" aria-label="Telegram ArulzXD" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@arulzxd" target="_blank" rel="noopener noreferrer" aria-label="YouTube ArulzXD" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://wa.me/6285122629940" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ArulzXD" title="WhatsApp Admin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="axp-footer-main">
+      <section class="axp-footer-section" aria-label="Saluran dan komunitas">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">SALURAN &amp; KOMUNITAS</span>
+          <span class="axp-footer-kicker">INFO PRODUK &amp; UPDATE</span>
+        </div>
+        <div class="axp-footer-channels">
+          <a class="axp-footer-channel" href="https://whatsapp.com/channel/0029Vb94zQcJUM2hE0pYz40U" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.443.517-.148.147-.302.307-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel WhatsApp</b><small>Informasi dan pengumuman resmi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="axp-footer-channel" href="https://t.me/information_arulz" target="_blank" rel="noopener noreferrer">
+            <span class="axp-footer-channel-main">
+              <span class="axp-footer-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 2 15 22 11 13 2 9 22 2Z"/></svg>
+              </span>
+              <span class="axp-footer-channel-copy"><b>Channel Telegram</b><small>Update layanan dan integrasi</small></span>
+            </span>
+            <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="axp-footer-section" aria-label="Navigasi dan legal">
+        <div class="axp-footer-section-heading">
+          <span class="axp-footer-pill">NAVIGASI &amp; LEGAL</span>
+        </div>
+        <nav class="axp-footer-nav" aria-label="Navigasi footer">
+          <a href="/"><span class="axp-footer-nav-dot"></span>Beranda</a>
+          <a href="/proyek"><span class="axp-footer-nav-dot"></span>Project</a>
+          <a href="/qris"><span class="axp-footer-nav-dot"></span>QRIS</a>
+          <a href="/transactions"><span class="axp-footer-nav-dot"></span>Transaksi</a>
+          <a href="/penarikan"><span class="axp-footer-nav-dot"></span>Penarikan Saldo</a>
+          <a href="/docs"><span class="axp-footer-nav-dot"></span>Dokumentasi API</a>
+          <a href="/profile"><span class="axp-footer-nav-dot"></span>Profil Akun</a>
+          <a href="/status"><span class="axp-footer-nav-dot"></span>Status Server</a>
+          <a href="/privacy"><span class="axp-footer-nav-dot"></span>Kebijakan Privasi</a>
+          <a href="/terms"><span class="axp-footer-nav-dot"></span>Syarat Layanan</a>
+        </nav>
+      </section>
+    </div>
+
+    <div class="axp-footer-bottom">
+      <span><strong>© 2026 ArulzXD Pay.</strong> Hak cipta atas materi orisinal milik ArulzXD Pay dilindungi. Penyalinan, adaptasi, atau distribusi ulang memerlukan izin tertulis, kecuali diizinkan oleh hukum.</span>
+      <span>Infrastruktur Pembayaran Digital · QRIS, Merchant &amp; API</span>
+    </div>
+  </div>
+</footer>
+
+  
+    
+  <script id="neo-aurora-chat" src="/assets/axp-chat.js?v=20261213-replyfix4" defer></script>
+  <script src="/assets/axp-merchant-nav.js?v=20261210-2" defer></script>
+<script src="/assets/axp-global-chat.js?v=20261213-replyfix4" defer></script>
+<script src="/assets/axp-navigation.js?v=20261215-cardnav2" defer></script>
+</body>
+
+</html>

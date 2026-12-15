@@ -1,0 +1,3883 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <link rel="icon" href="/assets/favicon.ico?v=20261213" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261213">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261213">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261213">
+  <meta name="theme-color" content="#f3f6ff">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Status Server &amp; Cloudflare | ArulzXD Pay</title>
+
+  <link rel="stylesheet" href="/assets/axp-aurora-theme.css">
+  <link rel="stylesheet" href="/assets/axp-chat.css?v=20261213-launcherfix3">
+  <link rel="stylesheet" href="/assets/axp-global-chat.css?v=20261213-touchreply2">
+  <link rel="stylesheet" href="/assets/axp-community.css?v=20261213-community1">
+  <link rel="stylesheet" href="/assets/axp-swal-aurora.css?v=20261213">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script defer src="/assets/axp-swal-aurora.js?v=20261213"></script>
+
+  <style id="axp-aurora-base">
+    :root {
+      color-scheme: light;
+      --axp-ink: #192f50;
+      --axp-body: #344b68;
+      --axp-muted: #687d98;
+      --axp-line: rgba(121, 151, 193, .25);
+      --axp-shadow: 0 15px 40px rgba(46, 73, 119, .09);
+      --axp-shell-ink: #162541;
+      --axp-shell-muted: #71809a;
+      --axp-shell-line: rgba(135, 157, 194, .24);
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      max-width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0 0 1px !important;
+      overflow-x: clip;
+      color: var(--axp-body) !important;
+      background: linear-gradient(132deg, #eaf6ff 0%, #f3efff 43%, #e8fbf7 76%, #f5f9ff 100%) !important;
+      background-attachment: fixed !important;
+      font-family: Inter, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+      -webkit-tap-highlight-color: transparent;
+      top: 0 !important;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: -18%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(78, 183, 255, .26), transparent 36%),
+        radial-gradient(ellipse at 84% 14%, rgba(169, 126, 255, .23), transparent 34%),
+        radial-gradient(ellipse at 56% 84%, rgba(75, 218, 185, .22), transparent 38%),
+        conic-gradient(from 135deg at 48% 52%, rgba(94, 187, 255, .08), rgba(167, 131, 255, .1), rgba(77, 218, 188, .1), rgba(94, 187, 255, .08));
+      filter: blur(42px);
+      animation: axpAuroraFlow 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes axpAuroraFlow {
+      0% { transform: translate3d(-1.5%, 1%, 0) rotate(-3deg) scale(.98); }
+      100% { transform: translate3d(1.5%, -1%, 0) rotate(5deg) scale(1.04); }
+    }
+
+    .skiptranslate,
+    body > .skiptranslate,
+    .goog-tooltip,
+    .goog-tooltip:hover {
+      display: none !important;
+    }
+
+    img, svg, canvas, video {
+      max-width: 100%;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(56, 132, 224, .35);
+      outline-offset: 2px;
+    }
+
+    /* Topbar & Right Drawer */
+    .axp-topbar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 9000 !important;
+      width: 100% !important;
+      min-height: 74px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+      padding: 12px clamp(16px, 3vw, 32px) !important;
+      margin: 0 !important;
+      background: rgba(255, 255, 255, .84) !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(130, 155, 196, .22) !important;
+      box-shadow: 0 8px 26px rgba(44, 67, 111, .07) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+    }
+
+    .axp-top-brand {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 11px !important;
+      min-width: 0 !important;
+      text-decoration: none !important;
+      color: #1c3151 !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      letter-spacing: -.04em !important;
+    }
+
+    .axp-top-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #7165e9, #3bbdce);
+      color: #fff;
+      font-size: 21px;
+      font-weight: 950;
+      box-shadow: 0 8px 20px rgba(91, 105, 214, .24);
+    }
+
+    .axp-top-wordmark b {
+      color: #248eaa !important;
+    }
+
+    .axp-menu-toggle {
+      position: relative !important;
+      inset: auto 0 auto auto !important;
+      transform: none !important;
+      z-index: 9002 !important;
+      flex: 0 0 46px !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      margin-left: auto !important;
+      border: 1px solid rgba(124, 150, 192, .3) !important;
+      border-radius: 15px !important;
+      background: #fff !important;
+      color: #263c5a !important;
+      box-shadow: 0 7px 20px rgba(40, 65, 109, .1) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      cursor: pointer !important;
+    }
+
+    .axp-menu-toggle span {
+      display: block !important;
+      width: 19px !important;
+      height: 2px !important;
+      border-radius: 4px !important;
+      background: currentColor !important;
+      transition: transform .2s, opacity .2s !important;
+    }
+
+    .axp-sidebar,
+    #axpRightDrawer {
+      position: fixed !important;
+      inset: 0 0 0 auto !important;
+      left: auto !important;
+      right: 0 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      width: min(380px, 82vw) !important;
+      max-width: 82vw !important;
+      min-width: 0 !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      z-index: 1000001 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      margin: 0 !important;
+      padding: calc(18px + env(safe-area-inset-top)) clamp(14px, 2.2vw, 24px) calc(20px + env(safe-area-inset-bottom)) !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+      border: 0 !important;
+      border-left: 1px solid rgba(128, 151, 194, .28) !important;
+      border-radius: 0 !important;
+      background: linear-gradient(155deg, rgba(250, 253, 255, .985), rgba(241, 247, 255, .985) 52%, rgba(235, 252, 249, .985)) !important;
+      box-shadow: -22px 0 66px rgba(20, 38, 73, .2) !important;
+      backdrop-filter: blur(24px) !important;
+      transform: translate3d(105%, 0, 0) !important;
+      visibility: hidden !important;
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility .3s !important;
+    }
+
+    body.axp-sidebar-open .axp-sidebar,
+    body.axp-sidebar-open #axpRightDrawer {
+      transform: translate3d(0, 0, 0) !important;
+      visibility: visible !important;
+    }
+
+    .axp-sidebar-scrim,
+    #axpDrawerScrim {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1000000 !important;
+      display: block !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: rgba(17, 31, 56, .42) !important;
+      backdrop-filter: blur(3px) !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: opacity .24s, visibility .24s !important;
+    }
+
+    body.axp-sidebar-open .axp-sidebar-scrim,
+    body.axp-sidebar-open #axpDrawerScrim {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    .axp-menu-lock {
+      overflow: hidden !important;
+    }
+
+    .axp-drawer-top {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 3px 0 18px !important;
+      border-bottom: 1px solid rgba(126, 151, 190, .22) !important;
+    }
+
+    .axp-drawer-title {
+      display: flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      min-width: 0;
+      color: #223957 !important;
+      font-size: 14px !important;
+      font-weight: 850 !important;
+    }
+
+    .axp-drawer-title b {
+      display: block;
+      margin-top: 3px;
+      color: #288da4 !important;
+      font-size: 10px !important;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .axp-sidebar .axp-drawer-close {
+      position: relative !important;
+      flex: 0 0 38px !important;
+      width: 38px !important;
+      height: 38px !important;
+      display: grid !important;
+      place-items: center !important;
+      padding: 0 !important;
+      border: 1px solid rgba(125, 149, 188, .25) !important;
+      border-radius: 12px !important;
+      background: #fff !important;
+      color: #344963 !important;
+      font-size: 24px !important;
+      line-height: 1 !important;
+      box-shadow: 0 4px 14px rgba(40, 65, 110, .07) !important;
+      cursor: pointer;
+    }
+
+    .axp-drawer-nav {
+      display: grid !important;
+      gap: 6px !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 18px 0 14px !important;
+    }
+
+    .axp-side-link {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 48px !important;
+      margin: 0 !important;
+      padding: 8px 10px !important;
+      border: 1px solid transparent !important;
+      border-radius: 13px !important;
+      color: #405571 !important;
+      font-size: 13.5px !important;
+      font-weight: 760 !important;
+      text-decoration: none !important;
+    }
+
+    .axp-side-link:hover,
+    .axp-side-link.is-active {
+      background: linear-gradient(100deg, rgba(118, 139, 235, .12), rgba(70, 194, 194, .12)) !important;
+      border-color: rgba(119, 145, 205, .2) !important;
+      color: #24479e !important;
+    }
+
+    .axp-side-link .axp-nav-icon {
+      display: grid !important;
+      place-items: center !important;
+      flex: 0 0 34px !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 11px !important;
+      background: #edf4ff !important;
+      color: #2457ef !important;
+      font-size: 0 !important;
+    }
+
+    .axp-side-link .axp-nav-icon svg {
+      display: block !important;
+      width: 19px !important;
+      height: 19px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 1.8 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+
+    .axp-nav-arrow {
+      margin-left: auto !important;
+      color: #91a0b5 !important;
+      font-size: 20px !important;
+    }
+
+    .axp-drawer-bottom {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin-top: auto !important;
+      padding-top: 16px !important;
+      color: #7c8ba2 !important;
+      font-size: 10.5px !important;
+      font-weight: 750 !important;
+    }
+
+    .axp-online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #28bd96;
+      box-shadow: 0 0 0 4px rgba(40, 189, 150, .12);
+    }
+
+    /* Page Layout & Panels */
+    .axp-page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 30px 18px 40px;
+      min-height: 65vh;
+    }
+
+    .axp-page-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .axp-page-kicker {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      color: #6b7f9e;
+      text-transform: uppercase;
+    }
+
+    .axp-page-title {
+      font-size: clamp(27px, 4.5vw, 38px);
+      font-weight: 950;
+      letter-spacing: -.035em;
+      color: #192f50 !important;
+      margin: 5px 0 6px;
+      line-height: 1.15;
+    }
+
+    .axp-page-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #5e728e;
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .axp-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, .93), rgba(242, 248, 255, .89));
+      border: 1px solid rgba(133, 159, 201, .28);
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin: 0;
+      box-shadow: var(--axp-shadow), inset 0 1px 0 rgba(255, 255, 255, .85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .axp-panel-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: -.015em;
+      color: #192f50 !important;
+      margin: 0;
+    }
+
+    .axp-muted {
+      font-size: 12.5px;
+      color: #647894;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .axp-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 15px;
+      background: linear-gradient(110deg, #5d8cf2, #8a73e6);
+      color: #fff !important;
+      font-size: 12.5px;
+      font-weight: 850;
+      box-shadow: 0 7px 18px rgba(96, 117, 214, .22);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+
+    .axp-action:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 10px 22px rgba(96, 117, 214, .28);
+    }
+
+    .axp-action:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    /* Status Pill */
+    .axp-server-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 32px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #dff8ee;
+      border: 1px solid rgba(8, 118, 83, .22);
+      color: #087653;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      white-space: nowrap;
+    }
+
+    .axp-server-pill.offline {
+      background: #ffe9f2;
+      border-color: rgba(181, 45, 60, .25);
+      color: #b52d3c;
+    }
+
+    .axp-server-pill.pending {
+      background: #fff6df;
+      border-color: rgba(180, 120, 12, .25);
+      color: #9a6304;
+    }
+
+    .axp-server-dot {
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 50%;
+      background: #00a86b;
+      box-shadow: 0 0 0 3.5px rgba(0, 168, 107, .16);
+      flex-shrink: 0;
+    }
+
+    .axp-server-pill.offline .axp-server-dot {
+      background: #e11d48;
+      box-shadow: 0 0 0 3.5px rgba(225, 29, 72, .16);
+    }
+
+    .axp-server-pill.pending .axp-server-dot {
+      background: #f59e0b;
+      box-shadow: 0 0 0 3.5px rgba(245, 158, 11, .18);
+    }
+
+    .axp-status-view[hidden] {
+      display: none !important;
+    }
+
+    /* Monitor Cards & Charts */
+    .axp-monitor-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(133, 159, 201, .28);
+      border-radius: 21px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .95), rgba(240, 247, 255, .91) 58%, rgba(235, 253, 249, .92));
+      box-shadow: 0 14px 36px rgba(50, 91, 150, .085), inset 0 1px 0 #fff;
+      padding: 20px 22px;
+    }
+
+    .axp-kpi-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(133, 159, 201, .28);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(241, 247, 255, .91));
+      box-shadow: 0 12px 30px rgba(46, 73, 119, .075), inset 0 1px 0 #fff;
+      padding: 18px 20px;
+      min-height: 132px;
+    }
+
+    .axp-kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .axp-kpi-icon {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .axp-kpi-value {
+      font-size: clamp(23px, 3vw, 29px);
+      font-weight: 950;
+      letter-spacing: -.03em;
+      color: #17365f;
+      line-height: 1.15;
+      margin-top: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .axp-kpi-sub {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #647894;
+      line-height: 1.4;
+    }
+
+    .axp-status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(238, 245, 255, .82);
+      border: 1px solid rgba(133, 159, 201, .24);
+      font-size: 12px;
+      font-weight: 700;
+      color: #415775;
+    }
+
+    .axp-chart-box {
+      position: relative;
+      width: 100%;
+      margin-top: 12px;
+      margin-bottom: 10px;
+      touch-action: pan-y;
+    }
+
+    .axp-monitor-chart {
+      width: 100%;
+      height: 152px;
+      display: block;
+      overflow: visible;
+      cursor: crosshair;
+    }
+
+    .axp-monitor-grid {
+      stroke: rgba(100, 125, 160, .22);
+      stroke-dasharray: 4 6;
+      stroke-width: 1;
+    }
+
+    .axp-monitor-axis-text {
+      fill: #798ca8;
+      font-size: 9.5px;
+      font-weight: 750;
+      font-family: inherit;
+    }
+
+    .axp-monitor-line {
+      fill: none;
+      stroke: #258bd7;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 3px 5px rgba(37, 139, 215, .18));
+    }
+
+    .axp-monitor-line.cf-orange {
+      stroke: #f48120;
+      filter: drop-shadow(0 3px 5px rgba(244, 129, 32, .22));
+    }
+
+    .axp-monitor-line.cf-teal {
+      stroke: #0d9488;
+      filter: drop-shadow(0 3px 5px rgba(13, 148, 136, .2));
+    }
+
+    .axp-monitor-line-alt {
+      fill: none;
+      stroke: #8b5cf6;
+      stroke-width: 1.7;
+      stroke-dasharray: 4 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .78;
+    }
+
+    .axp-monitor-dot {
+      fill: #258bd7;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      filter: drop-shadow(0 2px 6px rgba(37, 139, 215, .45));
+    }
+
+    .axp-monitor-dot.cf-orange {
+      fill: #f48120;
+      filter: drop-shadow(0 2px 6px rgba(244, 129, 32, .45));
+    }
+
+    .axp-monitor-dot.cf-teal {
+      fill: #0d9488;
+      filter: drop-shadow(0 2px 6px rgba(13, 148, 136, .45));
+    }
+
+    .axp-monitor-crosshair {
+      stroke: rgba(37, 139, 215, .55);
+      stroke-width: 1.2;
+      stroke-dasharray: 3 3;
+      pointer-events: none;
+    }
+
+    .axp-chart-tooltip {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      z-index: 10;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(19, 34, 62, .93);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 750;
+      line-height: 1.35;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(15, 30, 55, .22);
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity .14s ease, transform .14s ease;
+    }
+
+    .axp-chart-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .axp-monitor-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .axp-mini-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(235, 243, 255, .88);
+      border: 1px solid rgba(133, 159, 201, .24);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #365073;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .axp-monitor-badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 139, 215, .10);
+      border: 1px solid rgba(37, 139, 215, .22);
+      color: #1766ad;
+      font-size: 10.5px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .axp-monitor-value {
+      font-size: 30px;
+      font-weight: 950;
+      letter-spacing: -1.2px;
+      color: #17365f;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .axp-monitor-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      color: #1b5ea3;
+      text-transform: uppercase;
+    }
+
+    .axp-monitor-label.cf-accent {
+      color: #c75b0a;
+    }
+
+    .axp-monitor-meta {
+      font-size: 11px;
+      color: #657994;
+      font-weight: 700;
+    }
+
+    /* Key-Value Tiles & Rows */
+    .axp-kv-tile {
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .76);
+      border: 1px solid rgba(133, 159, 201, .22);
+    }
+
+    .axp-kv-tile b {
+      display: block;
+      margin-top: 4px;
+      color: #1e3557;
+      font-size: 13.5px;
+      font-weight: 850;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .axp-kv-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .axp-kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(133, 159, 201, .18);
+      font-size: 12.5px;
+    }
+
+    .axp-kv-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .axp-kv-row span {
+      color: #617591;
+      font-weight: 650;
+    }
+
+    .axp-kv-row b {
+      color: #1b3152;
+      font-weight: 850;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Breakdown Progress Lists & Clean Tables */
+    .axp-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .axp-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .axp-bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 750;
+      color: #253c5d;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .axp-bar-nums {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .axp-bar-nums b {
+      color: #192f50;
+      font-weight: 900;
+    }
+
+    .axp-bar-pct {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #647894;
+      background: rgba(235, 242, 252, .9);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .axp-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(219, 229, 245, .75);
+      overflow: hidden;
+    }
+
+    .axp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+
+    .axp-code-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .02em;
+      background: #eef4ff;
+      color: #254b8a;
+      border: 1px solid rgba(110, 142, 204, .22);
+    }
+
+    .axp-code-pill.ok {
+      background: #e1f8ee;
+      color: #087653;
+      border-color: rgba(8, 118, 83, .2);
+    }
+
+    .axp-code-pill.warn {
+      background: #fff4dc;
+      color: #9c6205;
+      border-color: rgba(180, 120, 12, .22);
+    }
+
+    .axp-code-pill.err {
+      background: #ffe9f0;
+      color: #b52d3c;
+      border-color: rgba(181, 45, 60, .22);
+    }
+
+    .axp-clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .axp-clean-table th {
+      padding: 9px 10px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: #6b7f9e;
+      border-bottom: 1px solid rgba(133, 159, 201, .28);
+    }
+
+    .axp-clean-table td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(133, 159, 201, .16);
+      color: #283f60;
+      vertical-align: middle;
+    }
+
+    .axp-clean-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .axp-clean-table tbody tr:hover td {
+      background: rgba(238, 246, 255, .45);
+    }
+
+    /* Custom Select Shell for Range Selector */
+    .axp-cf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .axp-cf-controls .neo-select-shell {
+      position: relative;
+      width: 132px;
+      flex: 0 0 132px;
+    }
+
+    .neo-select-native {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .neo-select-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid rgba(126, 153, 193, .38);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .94);
+      color: #1f3658;
+      font-size: 12.5px;
+      font-weight: 850;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(42, 70, 110, .06);
+      cursor: pointer;
+    }
+
+    .neo-select-trigger-arrow {
+      color: #5d78a6;
+      font-size: 12px;
+    }
+
+    .neo-select-shell.is-open .neo-select-trigger {
+      border-color: #7c9bf2;
+      box-shadow: 0 0 0 3px rgba(117, 143, 241, .16);
+    }
+
+    .neo-select-portal-menu {
+      position: fixed;
+      z-index: 2000002 !important;
+      inset: auto 0 0;
+      width: 100vw;
+      max-height: min(64dvh, 420px);
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+      border: 1px solid rgba(126, 151, 190, .28) !important;
+      border-radius: 22px 22px 0 0 !important;
+      background: linear-gradient(145deg, #fbfdff, #f1f7ff 55%, #edfffb) !important;
+      box-shadow: 0 -18px 50px rgba(25, 48, 88, .18) !important;
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .neo-select-portal-menu[hidden],
+    .axp-select-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .axp-select-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 2000001 !important;
+      background: rgba(17, 31, 56, .42) !important;
+      backdrop-filter: blur(3px) !important;
+    }
+
+    .axp-select-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 10px;
+      color: #687d98;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: .12em;
+    }
+
+    .axp-select-sheet-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(126, 151, 190, .25);
+      border-radius: 10px;
+      background: #fff;
+      color: #465d80;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .neo-select-option {
+      min-height: 44px;
+      padding: 11px 14px;
+      border: 1px solid rgba(126, 151, 190, .2);
+      border-radius: 12px;
+      background: #fff;
+      color: #263d5c;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .neo-select-option[aria-selected="true"] {
+      border-color: rgba(81, 145, 213, .42);
+      background: #e9f3ff;
+      color: #1c3f6e;
+    }
+
+    /* Unified Footer */
+    .axp-site-footer {
+      width: min(1180px, calc(100% - 32px));
+      margin: 26px auto calc(104px + env(safe-area-inset-bottom, 0px));
+      position: relative;
+      z-index: 1;
+      color: #34486f;
+      font-family: inherit;
+    }
+
+    .axp-footer-shell {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .92);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(244, 247, 255, .91) 52%, rgba(235, 251, 248, .90));
+      box-shadow: 0 20px 54px rgba(65, 84, 148, .13), 0 3px 12px rgba(98, 122, 190, .07);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      isolation: isolate;
+    }
+
+    .axp-footer-shell:before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(108, 157, 255, .23), transparent 39%),
+        radial-gradient(ellipse at 92% 8%, rgba(180, 129, 255, .20), transparent 36%),
+        radial-gradient(ellipse at 56% 100%, rgba(57, 213, 190, .16), transparent 42%);
+    }
+
+    .axp-footer-top {
+      padding: 24px 26px 22px;
+      border-bottom: 1px solid rgba(137, 158, 211, .20);
+    }
+
+    .axp-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #26385f;
+      font-size: clamp(19px, 3vw, 25px);
+      line-height: 1.15;
+      font-weight: 950;
+      letter-spacing: -.045em;
+    }
+
+    .axp-footer-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 15px;
+      color: #fff;
+      font-size: 19px;
+      font-weight: 950;
+      background: linear-gradient(135deg, #5d91f2 0%, #8c70e8 52%, #20b6aa 100%);
+      box-shadow: 0 8px 20px rgba(103, 119, 220, .25), inset 0 1px 0 rgba(255, 255, 255, .34);
+    }
+
+    .axp-footer-about p {
+      max-width: 720px;
+      margin: 13px 0 0;
+      color: #687a9b;
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.75;
+    }
+
+    .axp-footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .axp-footer-socials a {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(139, 158, 209, .26);
+      border-radius: 13px;
+      color: #536b9b;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(234, 241, 255, .82));
+      box-shadow: 0 5px 14px rgba(79, 99, 157, .08);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+
+    .axp-footer-socials a:hover {
+      transform: translateY(-3px);
+      border-color: rgba(116, 127, 224, .56);
+      color: #fff;
+      background: linear-gradient(120deg, #648ff0, #9077e8 58%, #20b4a8);
+      box-shadow: 0 10px 22px rgba(101, 119, 219, .22);
+    }
+
+    .axp-footer-socials svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      fill: currentColor;
+    }
+
+    .axp-footer-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      background: linear-gradient(120deg, rgba(241, 246, 255, .70), rgba(238, 251, 249, .68));
+    }
+
+    .axp-footer-section {
+      min-width: 0;
+      padding: 21px 26px 23px;
+    }
+
+    .axp-footer-section + .axp-footer-section {
+      border-left: 1px solid rgba(137, 158, 211, .22);
+    }
+
+    .axp-footer-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .axp-footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid rgba(125, 145, 217, .20);
+      border-radius: 999px;
+      color: #4e6090;
+      background: linear-gradient(110deg, rgba(113, 155, 246, .14), rgba(165, 130, 239, .13), rgba(77, 207, 188, .13));
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: .075em;
+    }
+
+    .axp-footer-kicker {
+      color: #8b98b1;
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .08em;
+    }
+
+    .axp-footer-channels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .axp-footer-channel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid rgba(137, 158, 211, .23);
+      border-radius: 15px;
+      color: #42577f;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .78);
+      box-shadow: 0 6px 16px rgba(68, 89, 151, .06);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .axp-footer-channel:hover {
+      transform: translateY(-2px);
+      border-color: rgba(111, 132, 224, .48);
+      box-shadow: 0 11px 22px rgba(68, 89, 151, .12);
+    }
+
+    .axp-footer-channel-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .axp-footer-channel-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 35px;
+      width: 35px;
+      height: 35px;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, #5c91ef, #8c70e5 60%, #21b6a8);
+      box-shadow: 0 5px 12px rgba(95, 117, 215, .18);
+    }
+
+    .axp-footer-channel-icon svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .axp-footer-channel-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .axp-footer-channel-copy b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #3d527c;
+      font-size: 11px;
+      font-weight: 950;
+    }
+
+    .axp-footer-channel-copy small {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #8996ae;
+      font-size: 9px;
+      font-weight: 650;
+    }
+
+    .axp-footer-external {
+      flex: 0 0 auto;
+      width: 14px;
+      height: 14px;
+      color: #8493b0;
+    }
+
+    .axp-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+
+    .axp-footer-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: #637595;
+      font-size: 11px;
+      font-weight: 850;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: color .18s ease, transform .18s ease;
+    }
+
+    .axp-footer-nav a:hover {
+      color: #655fbd;
+      transform: translateX(2px);
+    }
+
+    .axp-footer-nav-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6998f3, #9a7ce8, #39cbb5);
+      box-shadow: 0 0 0 3px rgba(124, 145, 226, .10);
+    }
+
+    .axp-footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 14px 26px;
+      color: rgba(255, 255, 255, .88);
+      background: linear-gradient(110deg, #344b86 0%, #625cae 54%, #168f91 100%);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .015em;
+    }
+
+    .axp-footer-bottom strong {
+      color: #fff;
+      font-weight: 950;
+    }
+
+    .axp-footer-bottom span:last-child {
+      text-align: right;
+      color: rgba(255, 255, 255, .78);
+    }
+    /* Customer Support launcher uses the shared axp-chat.css component. */
+
+    /* SweetAlert Safety */
+    .swal2-container {
+      z-index: 2147483000 !important;
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px 14px !important;
+    }
+
+    .swal2-container .swal2-select,
+    .swal2-container select {
+      appearance: auto !important;
+      position: static !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    .swal2-container .neo-select-shell {
+      display: contents !important;
+    }
+
+    .swal2-container .neo-select-trigger,
+    .swal2-container .neo-select-portal-menu {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      .axp-topbar {
+        min-height: 66px !important;
+        padding: 9px 15px !important;
+      }
+
+      .axp-page {
+        padding: 22px 14px 32px;
+      }
+
+      .axp-panel,
+      .axp-monitor-card {
+        padding: 18px;
+        border-radius: 19px;
+      }
+
+      .axp-kpi-card {
+        padding: 15px 16px;
+        min-height: 118px;
+      }
+
+      .axp-site-footer {
+        width: calc(100% - 22px);
+        margin-top: 22px;
+        margin-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .axp-footer-shell {
+        border-radius: 21px;
+      }
+
+      .axp-footer-top {
+        padding: 20px 18px;
+      }
+
+      .axp-footer-main {
+        grid-template-columns: 1fr;
+      }
+
+      .axp-footer-section {
+        padding: 18px;
+      }
+
+      .axp-footer-section + .axp-footer-section {
+        border-left: 0;
+        border-top: 1px solid rgba(137, 158, 211, .22);
+      }
+
+      .axp-footer-bottom {
+        padding: 14px 18px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .axp-footer-bottom span:last-child {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .axp-footer-channels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body:before {
+        animation: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="/assets/axp-navigation.css?v=20261215-aurora-card1">
+</head>
+
+<body class="antialiased">
+
+  <header class="axp-topbar" role="banner">
+    <a class="axp-top-brand" href="/" aria-label="ArulzXD Pay — Beranda">
+      <span class="axp-top-mark">A</span>
+      <span class="axp-top-wordmark">ArulzXD <b>Pay</b></span>
+    </a>
+
+    <button class="axp-menu-toggle" id="axpMenuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="axpRightDrawer" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main class="axp-page">
+
+    <div class="axp-page-hero">
+      <div>
+        <div class="axp-page-kicker">INFRASTRUKTUR · LIVE MONITORING</div>
+        <h1 class="axp-page-title">Status Jaringan &amp; Server</h1>
+        <p class="axp-page-desc">Tinjau analitik jaringan Cloudflare, kapasitas sistem operasi server, serta alur pemrosesan pembayaran dalam satu konsol operasional.</p>
+      </div>
+    </div>
+
+    <!-- Tab Navigasi: Cloudflare Utama -->
+    <nav class="axp-status-tabs" role="tablist" aria-label="Pilih sumber pemantauan status">
+      <button
+        id="cloudflareStatusTab"
+        class="axp-status-tab is-active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="cloudflareMonitor"
+        data-status-view="cloudflare"
+      >
+        <span class="axp-status-tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </span>
+        <span class="axp-status-tab-copy">
+          <span class="axp-status-tab-title-row">
+            <strong>Cloudflare</strong>
+            <span class="axp-tab-badge">Utama</span>
+          </span>
+          <small>Edge network, cache, dan keamanan</small>
+        </span>
+      </button>
+
+      <button
+        id="osStatusTab"
+        class="axp-status-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="osMonitor"
+        data-status-view="os"
+      >
+        <span class="axp-status-tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="8" rx="2"/>
+            <rect x="2" y="13" width="20" height="8" rx="2"/>
+            <line x1="6" y1="7" x2="6.01" y2="7"/>
+            <line x1="6" y1="17" x2="6.01" y2="17"/>
+          </svg>
+        </span>
+        <span class="axp-status-tab-copy">
+          <span class="axp-status-tab-title-row">
+            <strong>Status OS</strong>
+          </span>
+          <small>Resource VPS, CPU, memori, dan runtime</small>
+        </span>
+      </button>
+    
+      <!-- axp-wf: tab Workflow -->
+      <button id="axp-wf-tab" class="axp-status-tab axp-wf-tab" type="button" role="tab" aria-selected="false" aria-controls="axp-wf-panel" data-status-view="workflow" tabindex="-1">
+        <span class="axp-status-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 12c5 0 3-7 8-7M8 12c5 0 3 7 8 7"/></svg></span>
+        <span class="axp-status-tab-copy"><span class="axp-status-tab-title-row"><strong>Workflow</strong></span><small>Visualisasi tahapan transaksi dan settlement</small></span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         1. CLOUDFLARE EDGE ANALYTICS (UTAMA)
+         ===================================================================== -->
+    <section class="axp-status-view space-y-5" id="cloudflareMonitor" role="tabpanel" aria-labelledby="cloudflareStatusTab">
+
+      <!-- Header, Kontrol & Ringkasan KPI -->
+      <div class="axp-panel">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="axp-page-kicker">EDGE NETWORK · ANALYTICS</div>
+            <h2 class="axp-panel-title mt-1">Cloudflare Analytics</h2>
+            <p class="axp-muted mt-1">Trafik HTTP edge, efisiensi cache, mitigasi keamanan, negara pengunjung, SSL/TLS, dan pusat data Cloudflare.</p>
+          </div>
+
+          <div class="axp-cf-controls">
+            <span id="cfStatusPill" class="axp-server-pill pending">
+              <span class="axp-server-dot"></span>
+              <span id="cfStatusText">MEMERIKSA…</span>
+            </span>
+
+            <select id="cfRange" aria-label="Rentang waktu Cloudflare">
+              <option value="24h">24 jam</option>
+              <option value="7d">7 hari</option>
+              <option value="30d">30 hari</option>
+            </select>
+
+            <button class="axp-action" id="refreshCloudflare" type="button">↻ Perbarui data</button>
+          </div>
+        </div>
+
+        <div class="axp-status-banner" role="status">
+          <span id="cfMessage">Menghubungkan ke Cloudflare GraphQL Analytics…</span>
+          <span id="cfUpdated" class="axp-monitor-meta">Pembaruan Cloudflare —</span>
+        </div>
+
+        <!-- 4 Kartu KPI Utama (Tinggi Seragam) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
+          <article class="axp-kpi-card">
+            <div class="axp-kpi-head">
+              <span class="axp-monitor-label cf-accent">TOTAL REQUESTS</span>
+              <span class="axp-kpi-icon bg-orange-50 text-orange-600" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </span>
+            </div>
+            <strong id="cfRequests" class="axp-kpi-value">—</strong>
+            <div id="cfUncachedSub" class="axp-kpi-sub">Uncached: —</div>
+          </article>
+
+          <article class="axp-kpi-card">
+            <div class="axp-kpi-head">
+              <span class="axp-monitor-label" style="color:#0f766e;">BANDWIDTH EDGE</span>
+              <span class="axp-kpi-icon bg-teal-50 text-teal-700" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 3v18M5 10l7-7 7 7M5 14l7 7 7-7"/>
+                </svg>
+              </span>
+            </div>
+            <strong id="cfBandwidth" class="axp-kpi-value">—</strong>
+            <div id="cfBandwidthAvgSub" class="axp-kpi-sub">Rata-rata/interval: —</div>
+          </article>
+
+          <article class="axp-kpi-card">
+            <div class="axp-kpi-head">
+              <span class="axp-monitor-label">CACHE REQUESTS</span>
+              <span class="axp-kpi-icon bg-blue-50 text-blue-600" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </span>
+            </div>
+            <strong id="cfCachedRequests" class="axp-kpi-value">—</strong>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mt-1.5">
+                <span id="cfCachePercent">Cache ratio —</span>
+              </div>
+              <div class="axp-bar-track mt-1">
+                <div id="cfCacheRatioBar" class="axp-bar-fill" style="width:0%;background:linear-gradient(90deg,#2563eb,#00a86b);"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="axp-kpi-card">
+            <div class="axp-kpi-head">
+              <span class="axp-monitor-label" style="color:#6d28d9;">SECURITY ACTIONS</span>
+              <span class="axp-kpi-icon bg-purple-50 text-purple-700" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </span>
+            </div>
+            <strong id="cfThreats" class="axp-kpi-value">—</strong>
+            <div class="axp-kpi-sub">Mitigasi WAF &amp; tantangan edge</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2 Grafik Interaktif Cloudflare (Gridline, Sumbu Y/X & Tooltip) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="axp-monitor-label cf-accent">REQUEST TRAFFIC</span>
+              <p class="axp-muted mt-0.5">Jumlah request HTTP edge berdasarkan interval waktu.</p>
+            </div>
+            <span class="axp-monitor-badge-soft" style="background:rgba(244,129,32,.1);border-color:rgba(244,129,32,.25);color:#c75b0a;">EDGE HTTP</span>
+          </div>
+
+          <div class="axp-chart-box" data-cf-chart="traffic">
+            <div id="cfTrafficTooltip" class="axp-chart-tooltip"></div>
+            <svg id="cfTrafficChart" class="axp-monitor-chart" viewBox="0 0 420 144" preserveAspectRatio="none" role="img" aria-label="Grafik request Cloudflare">
+              <defs>
+                <linearGradient id="cfTrafficGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F48120" stop-opacity="0.28"></stop>
+                  <stop offset="100%" stop-color="#F48120" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+
+              <text id="cfTrafficAxisTop" x="0" y="17" class="axp-monitor-axis-text">4</text>
+              <text id="cfTrafficAxis75" x="0" y="42.5" class="axp-monitor-axis-text">3</text>
+              <text id="cfTrafficAxis50" x="0" y="68" class="axp-monitor-axis-text">2</text>
+              <text id="cfTrafficAxis25" x="0" y="93.5" class="axp-monitor-axis-text">1</text>
+              <text x="4" y="119" class="axp-monitor-axis-text">0</text>
+
+              <line x1="42" y1="14" x2="414" y2="14" class="axp-monitor-grid"></line>
+              <line x1="42" y1="39.5" x2="414" y2="39.5" class="axp-monitor-grid"></line>
+              <line x1="42" y1="65" x2="414" y2="65" class="axp-monitor-grid"></line>
+              <line x1="42" y1="90.5" x2="414" y2="90.5" class="axp-monitor-grid"></line>
+              <line x1="42" y1="116" x2="414" y2="116" class="axp-monitor-grid"></line>
+
+              <path id="cfTrafficArea" fill="url(#cfTrafficGrad)" d=""></path>
+              <path id="cfTrafficLine" class="axp-monitor-line cf-orange" d=""></path>
+              <line id="cfTrafficCrosshair" x1="0" y1="14" x2="0" y2="116" class="axp-monitor-crosshair" style="stroke:rgba(244,129,32,.6)" visibility="hidden"></line>
+              <circle id="cfTrafficDot" cx="0" cy="0" r="4" class="axp-monitor-dot cf-orange" visibility="hidden"></circle>
+
+              <text id="cfTrafficTimeStart" x="42" y="135" class="axp-monitor-axis-text" text-anchor="start">—</text>
+              <text id="cfTrafficTimeMid" x="228" y="135" class="axp-monitor-axis-text" text-anchor="middle">—</text>
+              <text id="cfTrafficTimeEnd" x="414" y="135" class="axp-monitor-axis-text" text-anchor="end">—</text>
+            </svg>
+          </div>
+
+          <div class="axp-monitor-stats-row">
+            <span class="axp-mini-stat">Puncak: <b id="cfPeak">—</b></span>
+            <span class="axp-mini-stat">Rata-rata: <b id="cfAverage">—</b></span>
+            <span class="axp-mini-stat">Interval: <b id="cfTrafficIntervals">—</b></span>
+          </div>
+        </article>
+
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="axp-monitor-label" style="color:#0f766e;">BANDWIDTH TRAFFIC</span>
+              <p class="axp-muted mt-0.5">Volume byte respons edge yang dikirim ke klien.</p>
+            </div>
+            <span class="axp-monitor-badge-soft" style="background:rgba(13,148,136,.1);border-color:rgba(13,148,136,.24);color:#0f766e;">EDGE BYTES</span>
+          </div>
+
+          <div class="axp-chart-box" data-cf-chart="bandwidth">
+            <div id="cfBandwidthTooltip" class="axp-chart-tooltip"></div>
+            <svg id="cfBandwidthChart" class="axp-monitor-chart" viewBox="0 0 420 144" preserveAspectRatio="none" role="img" aria-label="Grafik bandwidth Cloudflare">
+              <defs>
+                <linearGradient id="cfBandwidthGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0d9488" stop-opacity="0.26"></stop>
+                  <stop offset="100%" stop-color="#0d9488" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+
+              <text id="cfBandwidthAxisTop" x="0" y="17" class="axp-monitor-axis-text">4 B</text>
+              <text id="cfBandwidthAxis75" x="0" y="42.5" class="axp-monitor-axis-text">3 B</text>
+              <text id="cfBandwidthAxis50" x="0" y="68" class="axp-monitor-axis-text">2 B</text>
+              <text id="cfBandwidthAxis25" x="0" y="93.5" class="axp-monitor-axis-text">1 B</text>
+              <text x="4" y="119" class="axp-monitor-axis-text">0 B</text>
+
+              <line x1="46" y1="14" x2="414" y2="14" class="axp-monitor-grid"></line>
+              <line x1="46" y1="39.5" x2="414" y2="39.5" class="axp-monitor-grid"></line>
+              <line x1="46" y1="65" x2="414" y2="65" class="axp-monitor-grid"></line>
+              <line x1="46" y1="90.5" x2="414" y2="90.5" class="axp-monitor-grid"></line>
+              <line x1="46" y1="116" x2="414" y2="116" class="axp-monitor-grid"></line>
+
+              <path id="cfBandwidthArea" fill="url(#cfBandwidthGrad)" d=""></path>
+              <path id="cfBandwidthLine" class="axp-monitor-line cf-teal" d=""></path>
+              <line id="cfBandwidthCrosshair" x1="0" y1="14" x2="0" y2="116" class="axp-monitor-crosshair" style="stroke:rgba(13,148,136,.6)" visibility="hidden"></line>
+              <circle id="cfBandwidthDot" cx="0" cy="0" r="4" class="axp-monitor-dot cf-teal" visibility="hidden"></circle>
+
+              <text id="cfBandwidthTimeStart" x="46" y="135" class="axp-monitor-axis-text" text-anchor="start">—</text>
+              <text id="cfBandwidthTimeMid" x="230" y="135" class="axp-monitor-axis-text" text-anchor="middle">—</text>
+              <text id="cfBandwidthTimeEnd" x="414" y="135" class="axp-monitor-axis-text" text-anchor="end">—</text>
+            </svg>
+          </div>
+
+          <div class="axp-monitor-stats-row">
+            <span class="axp-mini-stat">Total: <b id="cfBandwidthTotal">—</b></span>
+            <span class="axp-mini-stat">Puncak: <b id="cfBandwidthPeak">—</b></span>
+            <span class="axp-mini-stat">Interval: <b id="cfIntervalCount">—</b></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Ringkasan Dataset Cloudflare -->
+      <article class="axp-panel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="axp-panel-title">Ringkasan Dataset Edge</h3>
+            <p class="axp-muted mt-0.5">Rekapitulasi total permintaan, cache, dan transfer data dari Cloudflare GraphQL.</p>
+          </div>
+          <span class="axp-monitor-badge-soft">GraphQL Adaptive Groups</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="axp-clean-table min-w-[540px]">
+            <thead>
+              <tr>
+                <th>Metrik</th>
+                <th>Nilai</th>
+                <th>Porsi</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-slate-800">Total Requests</td>
+                <td id="cfTableRequests" class="font-black text-slate-900 tabular-nums">—</td>
+                <td><span class="axp-code-pill">100%</span></td>
+                <td class="text-slate-500">Request HTTP yang terukur pada dataset Cloudflare</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">Cached Requests</td>
+                <td id="cfTableCached" class="font-black text-emerald-700 tabular-nums">—</td>
+                <td><span id="cfTableCachedShare" class="axp-code-pill ok">—</span></td>
+                <td class="text-slate-500">Request dengan status cache HIT, STALE, REVALIDATED, atau UPDATING</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">Uncached Requests</td>
+                <td id="cfTableUncached" class="font-black text-slate-800 tabular-nums">—</td>
+                <td><span id="cfTableUncachedShare" class="axp-code-pill">—</span></td>
+                <td class="text-slate-500">Request yang diteruskan ke origin server (MISS / DYNAMIC / BYPASS)</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">Bandwidth Edge</td>
+                <td id="cfTableBandwidth" class="font-black text-slate-900 tabular-nums">—</td>
+                <td><span class="axp-code-pill">EDGE</span></td>
+                <td class="text-slate-500">Jumlah byte respons edge yang terkirim ke pengguna</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">Data Points</td>
+                <td id="cfDataPoints" class="font-black text-slate-900 tabular-nums">—</td>
+                <td><span class="axp-code-pill">HOURLY</span></td>
+                <td class="text-slate-500">Kelompok interval waktu yang diterima dari API Cloudflare</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Distribusi Cache & HTTP Status -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="axp-monitor-label">CACHE DISTRIBUTION</span>
+              <p class="axp-muted mt-0.5">Perbandingan status cache respons edge.</p>
+            </div>
+          </div>
+          <div id="cfCacheBars" class="mt-4 space-y-3"><p class="axp-muted">Menunggu data…</p></div>
+        </article>
+
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="axp-monitor-label">HTTP RESPONSE STATUS</span>
+              <p class="axp-muted mt-0.5">Distribusi kode status respons HTTP.</p>
+            </div>
+          </div>
+          <div id="cfStatusBars" class="mt-4 space-y-3"><p class="axp-muted">Menunggu data…</p></div>
+        </article>
+      </div>
+
+      <!-- Detail Geografis, Keamanan, Datacenter & Protokol -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="axp-monitor-card">
+          <span class="axp-monitor-label">TOP COUNTRIES</span>
+          <p class="axp-muted mt-0.5">Asal negara permintaan terbanyak.</p>
+          <div id="cfCountryTable" class="mt-3 overflow-x-auto"></div>
+        </article>
+
+        <article class="axp-monitor-card">
+          <span class="axp-monitor-label">SECURITY ACTIONS</span>
+          <p class="axp-muted mt-0.5">Tindakan proteksi WAF dan firewall edge.</p>
+          <div id="cfSecurityTable" class="mt-3 overflow-x-auto"></div>
+        </article>
+
+        <article class="axp-monitor-card">
+          <span class="axp-monitor-label">CLOUDFLARE COLO / DATACENTER</span>
+          <p class="axp-muted mt-0.5">Lokasi titik edge Cloudflare yang melayani request.</p>
+          <div id="cfColoTable" class="mt-3 overflow-x-auto"></div>
+        </article>
+
+        <article class="axp-monitor-card">
+          <span class="axp-monitor-label">SSL / TLS PROTOCOL</span>
+          <p class="axp-muted mt-0.5">Versi enkripsi TLS yang digunakan koneksi klien.</p>
+          <div id="cfSslTable" class="mt-3 overflow-x-auto"></div>
+        </article>
+
+        <article class="axp-monitor-card">
+          <span class="axp-monitor-label">CONTENT TYPES</span>
+          <p class="axp-muted mt-0.5">Jenis konten MIME respons terbanyak.</p>
+          <div id="cfContentTable" class="mt-3 overflow-x-auto"></div>
+        </article>
+
+        <article class="axp-monitor-card">
+          <span class="axp-monitor-label">TOP HOSTNAMES</span>
+          <p class="axp-muted mt-0.5">Subdomain dan hostname aktif yang diakses.</p>
+          <div id="cfHostTable" class="mt-3 overflow-x-auto"></div>
+        </article>
+
+        <article class="axp-monitor-card lg:col-span-2">
+          <span class="axp-monitor-label">TOP REQUEST PATHS</span>
+          <p class="axp-muted mt-0.5">Endpoint dan path URL dengan volume permintaan tertinggi.</p>
+          <div id="cfPathTable" class="mt-3 overflow-x-auto"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. STATUS OS & RUNTIME SERVER
+         ===================================================================== -->
+    <section id="osMonitor" class="axp-status-view space-y-5" role="tabpanel" aria-labelledby="osStatusTab" hidden>
+
+      <!-- Toolbar Status OS -->
+      <div class="axp-panel">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="axp-page-kicker">SYSTEM · REAL-TIME TELEMETRY</div>
+            <h2 class="axp-panel-title mt-1">Status Sistem Operasi &amp; Runtime</h2>
+            <p class="axp-muted mt-1">Pemantauan langsung proses Node.js, beban CPU, kapasitas RAM, dan aktivitas HTTP pada server.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="sampleCount" class="rounded-full px-3 py-1.5 bg-indigo-50 border border-indigo-200/70 text-indigo-700 text-[11px] font-extrabold tabular-nums">0 / 60 sampel</span>
+            <button class="axp-action" id="refreshStatus" type="button">↻ Perbarui data</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Uptime Sistem & Informasi Runtime (Sejajar & Rapi) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <article class="axp-panel lg:col-span-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="axp-panel-title">Uptime Sistem</h2>
+              <span id="statusPill" class="axp-server-pill pending">
+                <span class="axp-server-dot"></span>
+                <span id="statusText">MEMERIKSA…</span>
+              </span>
+            </div>
+
+            <p class="axp-muted mt-1.5">Waktu aktif sistem operasi dan proses aplikasi sejak terakhir dimulai.</p>
+
+            <div class="mt-5 p-4 rounded-2xl bg-white/75 border border-slate-200/70">
+              <p class="axp-page-kicker">Uptime OS</p>
+              <strong id="uptimeValue" class="block text-2xl sm:text-3xl font-black text-slate-800 mt-1 tabular-nums">—</strong>
+              <p id="runtimeMeta" class="axp-muted mt-1.5 font-semibold">Runtime aplikasi —</p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-200/70">
+            <p class="axp-page-kicker">Pembaruan terakhir</p>
+            <b id="updatedValue" class="block mt-1 text-slate-800 text-sm">—</b>
+            <p id="latencyMeta" class="axp-muted mt-1">Latensi —</p>
+          </div>
+        </article>
+
+        <aside class="axp-panel lg:col-span-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="axp-panel-title">Informasi Runtime &amp; Perangkat</h2>
+                <p class="axp-muted mt-0.5">Spesifikasi lingkungan eksekusi server ArulzXD Pay.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+              <div class="axp-kv-tile">
+                <p class="axp-page-kicker">Hostname</p>
+                <b id="hostValue">—</b>
+              </div>
+
+              <div class="axp-kv-tile">
+                <p class="axp-page-kicker">Sistem Operasi</p>
+                <b id="osMeta">—</b>
+              </div>
+
+              <div class="axp-kv-tile">
+                <p class="axp-page-kicker">Node.js</p>
+                <b id="nodeMeta">—</b>
+              </div>
+
+              <div class="axp-kv-tile">
+                <p class="axp-page-kicker">Arsitektur</p>
+                <b id="archMeta">—</b>
+              </div>
+
+              <div class="axp-kv-tile">
+                <p class="axp-page-kicker">Load Average (1 / 5 / 15m)</p>
+                <b id="loadMeta" class="tabular-nums">—</b>
+              </div>
+
+              <div class="axp-kv-tile">
+                <p class="axp-page-kicker">Network Interfaces</p>
+                <b id="networkMeta">—</b>
+              </div>
+
+              <div class="axp-kv-tile sm:col-span-2 lg:col-span-3">
+                <p class="axp-page-kicker">CPU Model</p>
+                <b id="cpuModel">—</b>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </section>
+
+      <!-- 2. Grafik Performa Real-time (4 Kartu) -->
+      <section id="axpServerMonitor" class="grid grid-cols-1 md:grid-cols-2 gap-5" aria-live="polite">
+
+        <!-- Grafik 1: CPU LOAD -->
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-3">
+            <span class="axp-monitor-label">CPU LOAD</span>
+            <span id="cpuStatusBadge" class="axp-server-pill pending">
+              <span class="axp-server-dot"></span>
+              <span id="cpuStatusText">MEMERIKSA…</span>
+            </span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-2 mt-2">
+            <div id="cpuValue" class="axp-monitor-value">—</div>
+            <span class="text-[10.5px] font-bold text-slate-500">Biru: CPU % · Ungu: Load 1m</span>
+          </div>
+
+          <div class="axp-chart-box" data-chart="cpu">
+            <div id="cpuTooltip" class="axp-chart-tooltip"></div>
+            <svg id="cpuChart" class="axp-monitor-chart" viewBox="0 0 420 140" preserveAspectRatio="none" role="img" aria-label="Grafik CPU Load">
+              <defs>
+                <linearGradient id="cpuAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#258bd7" stop-opacity="0.26"></stop>
+                  <stop offset="100%" stop-color="#258bd7" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+
+              <text x="0" y="17" class="axp-monitor-axis-text">100%</text>
+              <text x="4" y="42.5" class="axp-monitor-axis-text">75%</text>
+              <text x="4" y="68" class="axp-monitor-axis-text">50%</text>
+              <text x="4" y="93.5" class="axp-monitor-axis-text">25%</text>
+              <text x="10" y="119" class="axp-monitor-axis-text">0%</text>
+
+              <line x1="34" y1="14" x2="414" y2="14" class="axp-monitor-grid"></line>
+              <line x1="34" y1="39.5" x2="414" y2="39.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="65" x2="414" y2="65" class="axp-monitor-grid"></line>
+              <line x1="34" y1="90.5" x2="414" y2="90.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="116" x2="414" y2="116" class="axp-monitor-grid"></line>
+
+              <path id="cpuAreaPath" fill="url(#cpuAreaGrad)" d=""></path>
+              <path id="cpuAltPath" class="axp-monitor-line-alt" d=""></path>
+              <path id="cpuLinePath" class="axp-monitor-line" d=""></path>
+              <line id="cpuCrosshair" x1="0" y1="14" x2="0" y2="116" class="axp-monitor-crosshair" visibility="hidden"></line>
+              <circle id="cpuDot" cx="0" cy="0" r="4" class="axp-monitor-dot" visibility="hidden"></circle>
+
+              <text id="cpuTimeStart" x="34" y="134" class="axp-monitor-axis-text" text-anchor="start">—</text>
+              <text id="cpuTimeMid" x="224" y="134" class="axp-monitor-axis-text" text-anchor="middle">—</text>
+              <text id="cpuTimeEnd" x="414" y="134" class="axp-monitor-axis-text" text-anchor="end">—</text>
+            </svg>
+          </div>
+
+          <div class="axp-monitor-stats-row">
+            <span class="axp-mini-stat">Min: <b id="cpuMin">—</b></span>
+            <span class="axp-mini-stat">Avg: <b id="cpuAvg">—</b></span>
+            <span class="axp-mini-stat">Peak: <b id="cpuMax">—</b></span>
+          </div>
+
+          <div id="cpuMeta" class="axp-monitor-meta">Memuat…</div>
+        </article>
+
+        <!-- Grafik 2: Memory (RAM) Usage -->
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-3">
+            <span class="axp-monitor-label">MEMORY (RAM) USAGE</span>
+            <span id="ramFreeBadge" class="axp-monitor-badge-soft">Free: —</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-2 mt-2">
+            <div id="ramValue" class="axp-monitor-value">—</div>
+            <span class="text-[10.5px] font-bold text-slate-500">Kapasitas RAM Sistem</span>
+          </div>
+
+          <div class="axp-chart-box" data-chart="ram">
+            <div id="ramTooltip" class="axp-chart-tooltip"></div>
+            <svg id="ramChart" class="axp-monitor-chart" viewBox="0 0 420 140" preserveAspectRatio="none" role="img" aria-label="Grafik Memory (RAM) Usage">
+              <defs>
+                <linearGradient id="ramAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#258bd7" stop-opacity="0.26"></stop>
+                  <stop offset="100%" stop-color="#258bd7" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+
+              <text x="0" y="17" class="axp-monitor-axis-text">100%</text>
+              <text x="4" y="42.5" class="axp-monitor-axis-text">75%</text>
+              <text x="4" y="68" class="axp-monitor-axis-text">50%</text>
+              <text x="4" y="93.5" class="axp-monitor-axis-text">25%</text>
+              <text x="10" y="119" class="axp-monitor-axis-text">0%</text>
+
+              <line x1="34" y1="14" x2="414" y2="14" class="axp-monitor-grid"></line>
+              <line x1="34" y1="39.5" x2="414" y2="39.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="65" x2="414" y2="65" class="axp-monitor-grid"></line>
+              <line x1="34" y1="90.5" x2="414" y2="90.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="116" x2="414" y2="116" class="axp-monitor-grid"></line>
+
+              <path id="ramAreaPath" fill="url(#ramAreaGrad)" d=""></path>
+              <path id="ramLinePath" class="axp-monitor-line" d=""></path>
+              <line id="ramCrosshair" x1="0" y1="14" x2="0" y2="116" class="axp-monitor-crosshair" visibility="hidden"></line>
+              <circle id="ramDot" cx="0" cy="0" r="4" class="axp-monitor-dot" visibility="hidden"></circle>
+
+              <text id="ramTimeStart" x="34" y="134" class="axp-monitor-axis-text" text-anchor="start">—</text>
+              <text id="ramTimeMid" x="224" y="134" class="axp-monitor-axis-text" text-anchor="middle">—</text>
+              <text id="ramTimeEnd" x="414" y="134" class="axp-monitor-axis-text" text-anchor="end">—</text>
+            </svg>
+          </div>
+
+          <div class="axp-monitor-stats-row">
+            <span class="axp-mini-stat">Min: <b id="ramMin">—</b></span>
+            <span class="axp-mini-stat">Avg: <b id="ramAvg">—</b></span>
+            <span class="axp-mini-stat">Peak: <b id="ramMax">—</b></span>
+          </div>
+
+          <div id="ramMeta" class="axp-monitor-meta">Memuat…</div>
+        </article>
+
+        <!-- Grafik 3: Network Requests / SEC -->
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-3">
+            <span class="axp-monitor-label">NETWORK REQUESTS / SEC</span>
+            <span id="rpsTotalBadge" class="axp-monitor-badge-soft">60s: 0 req</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-2 mt-2">
+            <div id="rpsValue" class="axp-monitor-value">—</div>
+            <span class="text-[10.5px] font-bold text-slate-500">Trafik HTTP Masuk (req/detik)</span>
+          </div>
+
+          <div class="axp-chart-box" data-chart="rps">
+            <div id="rpsTooltip" class="axp-chart-tooltip"></div>
+            <svg id="rpsChart" class="axp-monitor-chart" viewBox="0 0 420 140" preserveAspectRatio="none" role="img" aria-label="Grafik Network Requests per Detik">
+              <defs>
+                <linearGradient id="rpsAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#258bd7" stop-opacity="0.26"></stop>
+                  <stop offset="100%" stop-color="#258bd7" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+
+              <text id="rpsAxisTop" x="4" y="17" class="axp-monitor-axis-text">4</text>
+              <text id="rpsAxis75" x="4" y="42.5" class="axp-monitor-axis-text">3</text>
+              <text id="rpsAxis50" x="4" y="68" class="axp-monitor-axis-text">2</text>
+              <text id="rpsAxis25" x="4" y="93.5" class="axp-monitor-axis-text">1</text>
+              <text x="10" y="119" class="axp-monitor-axis-text">0</text>
+
+              <line x1="34" y1="14" x2="414" y2="14" class="axp-monitor-grid"></line>
+              <line x1="34" y1="39.5" x2="414" y2="39.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="65" x2="414" y2="65" class="axp-monitor-grid"></line>
+              <line x1="34" y1="90.5" x2="414" y2="90.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="116" x2="414" y2="116" class="axp-monitor-grid"></line>
+
+              <path id="rpsAreaPath" fill="url(#rpsAreaGrad)" d=""></path>
+              <path id="rpsLinePath" class="axp-monitor-line" d=""></path>
+              <line id="rpsCrosshair" x1="0" y1="14" x2="0" y2="116" class="axp-monitor-crosshair" visibility="hidden"></line>
+              <circle id="rpsDot" cx="0" cy="0" r="4" class="axp-monitor-dot" visibility="hidden"></circle>
+
+              <text id="rpsTimeStart" x="34" y="134" class="axp-monitor-axis-text" text-anchor="start">—</text>
+              <text id="rpsTimeMid" x="224" y="134" class="axp-monitor-axis-text" text-anchor="middle">—</text>
+              <text id="rpsTimeEnd" x="414" y="134" class="axp-monitor-axis-text" text-anchor="end">—</text>
+            </svg>
+          </div>
+
+          <div class="axp-monitor-stats-row">
+            <span class="axp-mini-stat">Min: <b id="rpsMin">—</b></span>
+            <span class="axp-mini-stat">Avg: <b id="rpsAvg">—</b></span>
+            <span class="axp-mini-stat">Peak: <b id="rpsMax">—</b></span>
+          </div>
+
+          <div id="rpsMeta" class="axp-monitor-meta">Memuat…</div>
+        </article>
+
+        <!-- Grafik 4: Response Latency (ms) -->
+        <article class="axp-monitor-card">
+          <div class="flex items-center justify-between gap-3">
+            <span class="axp-monitor-label">RESPONSE LATENCY (MS)</span>
+            <span id="latStatusBadge" class="axp-monitor-badge-soft">FAST</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-2 mt-2">
+            <div id="latChartValue" class="axp-monitor-value">—</div>
+            <span class="text-[10.5px] font-bold text-slate-500">Waktu Respons Endpoint API</span>
+          </div>
+
+          <div class="axp-chart-box" data-chart="lat">
+            <div id="latTooltip" class="axp-chart-tooltip"></div>
+            <svg id="latChart" class="axp-monitor-chart" viewBox="0 0 420 140" preserveAspectRatio="none" role="img" aria-label="Grafik Response Latency">
+              <defs>
+                <linearGradient id="latAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#258bd7" stop-opacity="0.26"></stop>
+                  <stop offset="100%" stop-color="#258bd7" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+
+              <text id="latAxisTop" x="0" y="17" class="axp-monitor-axis-text">100ms</text>
+              <text id="latAxis75" x="2" y="42.5" class="axp-monitor-axis-text">75ms</text>
+              <text id="latAxis50" x="2" y="68" class="axp-monitor-axis-text">50ms</text>
+              <text id="latAxis25" x="2" y="93.5" class="axp-monitor-axis-text">25ms</text>
+              <text x="6" y="119" class="axp-monitor-axis-text">0ms</text>
+
+              <line x1="34" y1="14" x2="414" y2="14" class="axp-monitor-grid"></line>
+              <line x1="34" y1="39.5" x2="414" y2="39.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="65" x2="414" y2="65" class="axp-monitor-grid"></line>
+              <line x1="34" y1="90.5" x2="414" y2="90.5" class="axp-monitor-grid"></line>
+              <line x1="34" y1="116" x2="414" y2="116" class="axp-monitor-grid"></line>
+
+              <path id="latAreaPath" fill="url(#latAreaGrad)" d=""></path>
+              <path id="latLinePath" class="axp-monitor-line" d=""></path>
+              <line id="latCrosshair" x1="0" y1="14" x2="0" y2="116" class="axp-monitor-crosshair" visibility="hidden"></line>
+              <circle id="latDot" cx="0" cy="0" r="4" class="axp-monitor-dot" visibility="hidden"></circle>
+
+              <text id="latTimeStart" x="34" y="134" class="axp-monitor-axis-text" text-anchor="start">—</text>
+              <text id="latTimeMid" x="224" y="134" class="axp-monitor-axis-text" text-anchor="middle">—</text>
+              <text id="latTimeEnd" x="414" y="134" class="axp-monitor-axis-text" text-anchor="end">—</text>
+            </svg>
+          </div>
+
+          <div class="axp-monitor-stats-row">
+            <span class="axp-mini-stat">Min: <b id="latMin">—</b></span>
+            <span class="axp-mini-stat">Avg: <b id="latAvg">—</b></span>
+            <span class="axp-mini-stat">Peak: <b id="latMax">—</b></span>
+          </div>
+
+          <div id="latChartMeta" class="axp-monitor-meta">Interval polling 1 detik · /api/server/status</div>
+        </article>
+
+      </section>
+
+      <!-- 3. Detail Memori, Aktivitas Request & Proses Aplikasi -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+
+        <article class="axp-panel flex flex-col justify-between">
+          <div>
+            <h3 class="axp-panel-title">Memori Sistem</h3>
+            <p class="axp-muted mt-0.5">Alokasi RAM fisik pada host server.</p>
+            <div class="axp-bar-track mt-3">
+              <div id="ramBarFill" class="axp-bar-fill" style="width:0%;background:linear-gradient(90deg,#2563eb,#00a86b);"></div>
+            </div>
+            <div class="axp-kv-list">
+              <div class="axp-kv-row">
+                <span>Terpakai</span>
+                <b id="memoryUsed">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Tersedia</span>
+                <b id="memoryFree">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Total Kapasitas</span>
+                <b id="memoryTotal">—</b>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="axp-panel flex flex-col justify-between">
+          <div>
+            <h3 class="axp-panel-title">Aktivitas Request</h3>
+            <p class="axp-muted mt-0.5">Beban trafik langsung ke proses Node.js.</p>
+            <div class="axp-kv-list">
+              <div class="axp-kv-row">
+                <span>Dalam 60 detik</span>
+                <b id="requestsMinute">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Request / detik</span>
+                <b id="requestsSecond">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Latensi status</span>
+                <b id="latencyValue">—</b>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="axp-panel flex flex-col justify-between">
+          <div>
+            <h3 class="axp-panel-title">Proses Aplikasi</h3>
+            <p class="axp-muted mt-0.5">Detail heap dan runtime worker utama.</p>
+            <div class="axp-kv-list">
+              <div class="axp-kv-row">
+                <span>PID</span>
+                <b id="pidValue">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Uptime proses</span>
+                <b id="processUptime">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>CPU core / parallelism</span>
+                <b id="coreValue">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Memori proses (RSS)</span>
+                <b id="processRss">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Heap terpakai / total</span>
+                <b id="processHeap">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>Memori eksternal</span>
+                <b id="processExternal">—</b>
+              </div>
+              <div class="axp-kv-row">
+                <span>V8 Engine</span>
+                <b id="v8Version">—</b>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </section>
+
+  
+    <!-- axp-wf: panel Workflow Sistem -->
+    <section id="axp-wf-panel" role="tabpanel" aria-labelledby="axp-wf-tab" hidden>
+      <div class="axp-wf-bar">
+        <button type="button" id="axp-wf-sim">Jalankan simulasi</button>
+        <button type="button" id="axp-wf-play">Jeda</button>
+        <span role="group" aria-label="Kecepatan">
+          <button type="button" data-axp-wf-speed="0.5" aria-pressed="true">0.5x</button><button type="button" data-axp-wf-speed="1">1x</button><button type="button" data-axp-wf-speed="2">2x</button>
+        </span>
+        <button type="button" id="axp-wf-follow" aria-pressed="true">Ikuti otomatis</button>
+        <button type="button" id="axp-wf-reset">Atur ulang tampilan</button>
+      </div>
+      <div class="axp-wf-log" id="axp-wf-log" aria-live="polite">Pilih salah satu tahap untuk melihat penjelasan proses.</div>
+      <div class="axp-wf-scroll" id="axp-wf-scroll"><div class="axp-wf-size" id="axp-wf-size"><div class="axp-wf-canvas" id="axp-wf-canvas"><svg id="axp-wf-svg" aria-hidden="true"></svg></div></div></div>
+      <div class="axp-wf-info" id="axp-wf-info" hidden></div>
+      <div class="axp-wf-term">
+        <div class="axp-wf-term-head"><span>Log simulasi alur</span><button type="button" id="axp-wf-clear">Bersihkan</button></div>
+        <div id="axp-wf-out" role="log"></div>
+      </div>
+    </section>
+
+</main>
+
+  <button aria-label="Tutup menu navigasi" class="axp-sidebar-scrim" id="axpDrawerScrim" tabindex="-1" type="button"></button>
+
+  <aside aria-hidden="true" aria-label="Menu navigasi utama" class="axp-sidebar" id="axpRightDrawer">
+    <div class="axp-drawer-top">
+      <div class="axp-drawer-title">
+        <span aria-hidden="true" class="axp-top-mark">A</span>
+        <span>Menu <b>ArulzXD Pay</b></span>
+      </div>
+      <button aria-label="Tutup menu" class="axp-drawer-close" id="axpDrawerClose" type="button">×</button>
+    </div>
+
+    <nav aria-label="Navigasi utama" class="axp-drawer-nav">
+      <a class="axp-side-link" data-route="/" href="/">
+        <span class="axp-nav-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+          </svg>
+        </span>
+        <span>Beranda</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/proyek" href="/proyek">
+        <span class="axp-nav-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect height="16" rx="2" width="18" x="3" y="4"></rect>
+            <path d="M3 9h18M8 4v5m8-5v5M7 13h3m4 0h3M7 16h3"></path>
+          </svg>
+        </span>
+        <span>Project</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/penarikan" href="/penarikan">
+        <span class="axp-nav-icon">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M12 3v18M5 10l7-7 7 7M5 15h14" />
+          </svg>
+        </span>
+        <span>Penarikan Saldo</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/docs" href="/docs">
+        <span class="axp-nav-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6M10 13l-2 2 2 2m4-4 2 2-2 2"></path>
+          </svg>
+        </span>
+        <span>Dokumentasi API</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/status" href="/status">
+        <span class="axp-nav-icon">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M3 12h4l2-6 4 12 2-6h6"></path>
+          </svg>
+        </span>
+        <span>Status Server</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+      <a class="axp-side-link" data-route="/profile" href="/profile">
+        <span class="axp-nav-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+          </svg>
+        </span>
+        <span>Profil/Akun</span>
+        <span class="axp-nav-arrow">›</span>
+      </a>
+    </nav>
+
+    <div class="axp-drawer-bottom">
+      <span class="axp-online-dot"></span> ArulzXD Pay · Platform Pembayaran Digital
+    </div>
+  </aside>
+
+  <footer class="axp-site-footer" aria-label="Footer ArulzXD Pay">
+    <div class="axp-footer-shell">
+      <div class="axp-footer-top">
+        <div class="axp-footer-about">
+          <div class="axp-footer-brand">
+            <span class="axp-footer-mark" aria-hidden="true">A</span>
+            <span>ArulzXD <span style="background:linear-gradient(110deg,#668ff0,#9275e7,#20b2a8);-webkit-background-clip:text;background-clip:text;color:transparent">Pay</span></span>
+          </div>
+          <p>ArulzXD Pay menyediakan infrastruktur pembayaran digital untuk penerbitan tagihan QRIS, pemantauan transaksi, rekonsiliasi, pencairan saldo, serta integrasi API merchant melalui satu layanan terpadu.</p>
+          <div class="axp-footer-socials" aria-label="Media sosial ArulzXD Pay">
+            <a href="https://www.tiktok.com/@arulzxd8" target="_blank" rel="noopener noreferrer" aria-label="TikTok ArulzXD" title="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/arulzz.xd" target="_blank" rel="noopener noreferrer" aria-label="Instagram ArulzXD" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://t.me/arulzxd" target="_blank" rel="noopener noreferrer" aria-label="Telegram ArulzXD" title="Telegram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@arulzxd" target="_blank" rel="noopener noreferrer" aria-label="YouTube ArulzXD" title="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://wa.me/6285122629940" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ArulzXD" title="WhatsApp Admin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="axp-footer-main">
+        <section class="axp-footer-section" aria-label="Saluran dan komunitas">
+          <div class="axp-footer-section-heading">
+            <span class="axp-footer-pill">SALURAN &amp; KOMUNITAS</span>
+            <span class="axp-footer-kicker">INFO PRODUK &amp; UPDATE</span>
+          </div>
+          <div class="axp-footer-channels">
+            <a class="axp-footer-channel" href="https://whatsapp.com/channel/0029Vb94zQcJUM2hE0pYz40U" target="_blank" rel="noopener noreferrer">
+              <span class="axp-footer-channel-main">
+                <span class="axp-footer-channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.361a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.91 9.91 0 0 0 12.031 2zm5.811 14.234c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.887-4.253-5.035-4.45-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.165 1.031-2.46.27-.295.59-.369.787-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.385-.443.517-.148.147-.302.307-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.271.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123-.172 1.406-.172 1.406z"/></svg>
+                </span>
+                <span class="axp-footer-channel-copy"><b>Channel WhatsApp</b><small>Informasi dan pengumuman resmi</small></span>
+              </span>
+              <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a class="axp-footer-channel" href="https://t.me/information_arulz" target="_blank" rel="noopener noreferrer">
+              <span class="axp-footer-channel-main">
+                <span class="axp-footer-channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M22 2 15 22 11 13 2 9 22 2Z"/></svg>
+                </span>
+                <span class="axp-footer-channel-copy"><b>Channel Telegram</b><small>Update layanan dan integrasi</small></span>
+              </span>
+              <svg class="axp-footer-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="axp-footer-section" aria-label="Navigasi dan legal">
+          <div class="axp-footer-section-heading">
+            <span class="axp-footer-pill">NAVIGASI &amp; LEGAL</span>
+          </div>
+          <nav class="axp-footer-nav" aria-label="Navigasi footer">
+            <a href="/"><span class="axp-footer-nav-dot"></span>Beranda</a>
+            <a href="/proyek"><span class="axp-footer-nav-dot"></span>Project</a>
+            <a href="/qris"><span class="axp-footer-nav-dot"></span>QRIS</a>
+            <a href="/transactions"><span class="axp-footer-nav-dot"></span>Transaksi</a>
+            <a href="/penarikan"><span class="axp-footer-nav-dot"></span>Penarikan Saldo</a>
+            <a href="/docs"><span class="axp-footer-nav-dot"></span>Dokumentasi API</a>
+            <a href="/profile"><span class="axp-footer-nav-dot"></span>Profil Akun</a>
+            <a href="/status"><span class="axp-footer-nav-dot"></span>Status Server</a>
+            <a href="/privacy"><span class="axp-footer-nav-dot"></span>Kebijakan Privasi</a>
+            <a href="/terms"><span class="axp-footer-nav-dot"></span>Syarat Layanan</a>
+          </nav>
+        </section>
+      </div>
+
+      <div class="axp-footer-bottom">
+        <span><strong>© 2026 ArulzXD Pay.</strong> Hak cipta atas materi orisinal milik ArulzXD Pay dilindungi. Penyalinan, adaptasi, atau distribusi ulang memerlukan izin tertulis, kecuali diizinkan oleh hukum.</span>
+        <span>Infrastruktur Pembayaran Digital · QRIS, Merchant &amp; API</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       SCRIPT 1: LIVE OS & RUNTIME MONITOR
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = id => document.getElementById(id);
+      const samples = [];
+      const MAX_SAMPLES = 60;
+      const chartPointsCache = { cpu: [], ram: [], rps: [], lat: [] };
+      let busy = false;
+
+      const bytes = n => {
+        n = Number(n) || 0;
+        const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        const i = n ? Math.min(4, Math.floor(Math.log(n) / Math.log(1024))) : 0;
+        return `${(n / 1024 ** i).toFixed(i >= 2 ? 2 : 0)} ${units[i]}`;
+      };
+
+      const duration = s => {
+        let n = Math.max(0, Math.floor(Number(s) || 0));
+        const d = Math.floor(n / 86400);
+        n %= 86400;
+        const h = Math.floor(n / 3600);
+        n %= 3600;
+        const m = Math.floor(n / 60);
+        return `${d ? d + 'h ' : ''}${h}j ${m}m`;
+      };
+
+      function calcStats(arr) {
+        if (!arr.length) return { min: 0, avg: 0, max: 0 };
+        let min = arr[0];
+        let max = arr[0];
+        let sum = 0;
+        for (const v of arr) {
+          if (v < min) min = v;
+          if (v > max) max = v;
+          sum += v;
+        }
+        return { min, avg: sum / arr.length, max };
+      }
+
+      function buildSmoothPath(pts) {
+        if (!pts.length) return '';
+        if (pts.length === 1) {
+          return `M 34 ${pts[0].y.toFixed(2)} L 414 ${pts[0].y.toFixed(2)}`;
+        }
+        let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i === 0 ? i : i - 1];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+          d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+        }
+        return d;
+      }
+
+      function renderChartSeries({ key, lineId, areaId, altLineId, dotId, startId, midId, endId, values, altValues, scaleMax }) {
+        const lineEl = $(lineId);
+        const areaEl = $(areaId);
+        const dotEl = $(dotId);
+        if (!lineEl || !areaEl || values.length < 1) return;
+
+        const leftX = 34;
+        const rightX = 414;
+        const plotW = rightX - leftX;
+        const baseY = 116;
+        const topY = 14;
+        const usableH = baseY - topY;
+
+        const pts = values.map((val, idx) => {
+          const ratio = Math.min(1, Math.max(0, (Number(val) || 0) / Math.max(0.001, scaleMax)));
+          const x = values.length === 1 ? rightX : leftX + (idx / (values.length - 1)) * plotW;
+          const y = baseY - ratio * usableH;
+          return { x, y, index: idx };
+        });
+
+        chartPointsCache[key] = pts;
+
+        const lineD = buildSmoothPath(pts);
+        const areaD = pts.length === 1
+          ? `${lineD} L ${rightX} ${baseY} L ${leftX} ${baseY} Z`
+          : `${lineD} L ${pts[pts.length - 1].x.toFixed(2)} ${baseY} L ${pts[0].x.toFixed(2)} ${baseY} Z`;
+
+        lineEl.setAttribute('d', lineD);
+        areaEl.setAttribute('d', areaD);
+
+        if (altLineId && Array.isArray(altValues) && altValues.length) {
+          const altEl = $(altLineId);
+          if (altEl) {
+            const altPts = altValues.map((val, idx) => {
+              const ratio = Math.min(1, Math.max(0, (Number(val) || 0) / Math.max(0.001, scaleMax)));
+              const x = altValues.length === 1 ? rightX : leftX + (idx / (altValues.length - 1)) * plotW;
+              const y = baseY - ratio * usableH;
+              return { x, y };
+            });
+            altEl.setAttribute('d', buildSmoothPath(altPts));
+          }
+        }
+
+        if (dotEl) {
+          const lastPt = pts[pts.length - 1];
+          dotEl.setAttribute('cx', lastPt.x.toFixed(2));
+          dotEl.setAttribute('cy', lastPt.y.toFixed(2));
+          dotEl.setAttribute('visibility', 'visible');
+        }
+
+        if (startId && midId && endId && samples.length) {
+          const firstTime = samples[0].time;
+          const midTime = samples[Math.floor((samples.length - 1) / 2)].time;
+          const lastTime = samples[samples.length - 1].time;
+          $(startId).textContent = firstTime;
+          $(midId).textContent = samples.length >= 3 ? midTime : '';
+          $(endId).textContent = lastTime;
+        }
+      }
+
+      function drawAllCharts() {
+        if (samples.length < 1) return;
+
+        renderChartSeries({
+          key: 'cpu',
+          lineId: 'cpuLinePath',
+          areaId: 'cpuAreaPath',
+          altLineId: 'cpuAltPath',
+          dotId: 'cpuDot',
+          startId: 'cpuTimeStart',
+          midId: 'cpuTimeMid',
+          endId: 'cpuTimeEnd',
+          values: samples.map(v => v.cpu),
+          altValues: samples.map(v => v.load1Percent),
+          scaleMax: 100
+        });
+
+        renderChartSeries({
+          key: 'ram',
+          lineId: 'ramLinePath',
+          areaId: 'ramAreaPath',
+          dotId: 'ramDot',
+          startId: 'ramTimeStart',
+          midId: 'ramTimeMid',
+          endId: 'ramTimeEnd',
+          values: samples.map(v => v.ram),
+          scaleMax: 100
+        });
+
+        const maxRpsRaw = Math.max(4, ...samples.map(v => v.rps));
+        const rpsScale = Math.ceil(maxRpsRaw / 4) * 4;
+        $('rpsAxisTop').textContent = String(rpsScale);
+        $('rpsAxis75').textContent = String(Math.round(rpsScale * 0.75));
+        $('rpsAxis50').textContent = String(Math.round(rpsScale * 0.5));
+        $('rpsAxis25').textContent = String(Math.round(rpsScale * 0.25));
+
+        renderChartSeries({
+          key: 'rps',
+          lineId: 'rpsLinePath',
+          areaId: 'rpsAreaPath',
+          dotId: 'rpsDot',
+          startId: 'rpsTimeStart',
+          midId: 'rpsTimeMid',
+          endId: 'rpsTimeEnd',
+          values: samples.map(v => v.rps),
+          scaleMax: rpsScale
+        });
+
+        const maxLatRaw = Math.max(40, ...samples.map(v => v.latency));
+        const latScale = Math.ceil(maxLatRaw / 20) * 20;
+        $('latAxisTop').textContent = latScale + 'ms';
+        $('latAxis75').textContent = Math.round(latScale * 0.75) + 'ms';
+        $('latAxis50').textContent = Math.round(latScale * 0.5) + 'ms';
+        $('latAxis25').textContent = Math.round(latScale * 0.25) + 'ms';
+
+        renderChartSeries({
+          key: 'lat',
+          lineId: 'latLinePath',
+          areaId: 'latAreaPath',
+          dotId: 'latDot',
+          startId: 'latTimeStart',
+          midId: 'latTimeMid',
+          endId: 'latTimeEnd',
+          values: samples.map(v => v.latency),
+          scaleMax: latScale
+        });
+      }
+
+      function setupChartInteractivity() {
+        document.querySelectorAll('.axp-chart-box[data-chart]').forEach(box => {
+          const type = box.dataset.chart;
+          const svg = box.querySelector('svg');
+          const tooltip = $(type + 'Tooltip');
+          const crosshair = $(type + 'Crosshair');
+          const dot = $(type + 'Dot');
+          if (!svg || !tooltip || !crosshair) return;
+
+          const handleMove = (clientX) => {
+            const pts = chartPointsCache[type] || [];
+            if (!pts.length || !samples.length) return;
+
+            const rect = svg.getBoundingClientRect();
+            if (!rect.width) return;
+
+            const relX = ((clientX - rect.left) / rect.width) * 420;
+            let nearest = pts[0];
+            let minDist = Math.abs(relX - nearest.x);
+
+            for (const pt of pts) {
+              const dist = Math.abs(relX - pt.x);
+              if (dist < minDist) {
+                minDist = dist;
+                nearest = pt;
+              }
+            }
+
+            const sample = samples[nearest.index];
+            if (!sample) return;
+
+            crosshair.setAttribute('x1', nearest.x.toFixed(2));
+            crosshair.setAttribute('x2', nearest.x.toFixed(2));
+            crosshair.setAttribute('visibility', 'visible');
+
+            if (dot) {
+              dot.setAttribute('cx', nearest.x.toFixed(2));
+              dot.setAttribute('cy', nearest.y.toFixed(2));
+              dot.setAttribute('visibility', 'visible');
+            }
+
+            if (type === 'cpu') {
+              tooltip.textContent = `${sample.time} · CPU ${sample.cpu.toFixed(1)}% (Load ${sample.load1.toFixed(2)})`;
+            } else if (type === 'ram') {
+              tooltip.textContent = `${sample.time} · RAM ${sample.ram.toFixed(1)}% (${sample.ramUsedText})`;
+            } else if (type === 'rps') {
+              tooltip.textContent = `${sample.time} · ${sample.rps} req/s (${sample.reqMin} req/60s)`;
+            } else if (type === 'lat') {
+              tooltip.textContent = `${sample.time} · Latensi ${sample.latency} ms`;
+            }
+
+            tooltip.classList.add('is-visible');
+          };
+
+          const handleLeave = () => {
+            crosshair.setAttribute('visibility', 'hidden');
+            tooltip.classList.remove('is-visible');
+            const pts = chartPointsCache[type] || [];
+            if (dot && pts.length) {
+              const last = pts[pts.length - 1];
+              dot.setAttribute('cx', last.x.toFixed(2));
+              dot.setAttribute('cy', last.y.toFixed(2));
+            }
+          };
+
+          svg.addEventListener('mousemove', e => handleMove(e.clientX));
+          svg.addEventListener('touchmove', e => {
+            if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+          }, { passive: true });
+          svg.addEventListener('mouseleave', handleLeave);
+          svg.addEventListener('touchend', handleLeave);
+        });
+      }
+
+      async function load(isManual = false) {
+        if (busy) return;
+        busy = true;
+        const btn = $('refreshStatus');
+        const btnLabel = btn?.textContent || '↻ Perbarui data';
+        const start = performance.now();
+        if (isManual && btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Memperbarui…'; }
+
+        try {
+          const r = await fetch('/api/server/status', {
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: { Accept: 'application/json' }
+          });
+
+          let j = {};
+          try { j = await r.json(); } catch {}
+
+          if (!r.ok || j.status !== true || !j.server) {
+            throw Error(j.message || `Status server gagal (${r.status})`);
+          }
+
+          const s = j.server;
+          const cores = Math.max(1, Number(s.cpu?.cores) || 1);
+          const cpu = Number(s.cpu?.usagePercent) || 0;
+          const ram = Number(s.memory?.usagePercent) || 0;
+          const rps = Number(s.requestsPerSecond) || 0;
+          const reqMin = Number(s.requestsLastMinute) || 0;
+          const latency = Math.max(1, Math.round(performance.now() - start));
+
+          const nowDate = new Date(s.timestamp || Date.now());
+          const timeDots = new Intl.DateTimeFormat('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            timeZone: 'Asia/Jakarta'
+          }).format(nowDate).replace(/:/g, '.');
+
+          const loadArr = (s.cpu?.loadAvg || []).map(n => Number(n));
+          const load1 = loadArr[0] || 0;
+          const load1Percent = Math.min(100, Math.max(0, (load1 / cores) * 100));
+          const loadFormatted = loadArr.length
+            ? loadArr.map(n => (Number.isInteger(n) ? String(n) : n.toFixed(2))).join(' / ')
+            : '0 / 0 / 0';
+
+          const ramUsedText = bytes(s.memory?.usedBytes);
+          const ramFreeText = bytes(s.memory?.freeBytes);
+          const ramTotalText = bytes(s.memory?.totalBytes);
+
+          $('statusPill').className = 'axp-server-pill';
+          $('statusText').textContent = 'ONLINE SERVER';
+          $('cpuStatusBadge').className = 'axp-server-pill';
+          $('cpuStatusText').textContent = 'ONLINE SERVER';
+
+          $('cpuValue').textContent = cpu.toFixed(1) + '%';
+          $('cpuMeta').textContent = `${cores} cores · load avg ${loadFormatted}`;
+
+          $('ramValue').textContent = ram.toFixed(1) + '%';
+          $('ramFreeBadge').textContent = 'Free: ' + ramFreeText;
+          $('ramMeta').textContent = ramUsedText + ' / ' + ramTotalText;
+          if ($('ramBarFill')) $('ramBarFill').style.width = `${Math.min(100, Math.max(2, ram))}%`;
+
+          $('rpsValue').textContent = Number.isInteger(rps) ? String(rps) : rps.toFixed(1);
+          $('rpsTotalBadge').textContent = '60s: ' + reqMin.toLocaleString('id-ID') + ' req';
+          $('rpsMeta').textContent = `${reqMin.toLocaleString('id-ID')} requests dalam 60 detik terakhir · update ${timeDots}`;
+
+          $('latChartValue').textContent = latency + ' ms';
+          $('latStatusBadge').textContent = latency <= 120 ? 'FAST' : latency <= 400 ? 'NORMAL' : 'HIGH';
+
+          $('uptimeValue').textContent = s.uptimeFormatted || duration(s.uptimeSeconds);
+          $('runtimeMeta').textContent = 'Runtime: ' + (s.processUptimeFormatted || duration(s.processUptimeSeconds));
+          $('hostValue').textContent = s.hostname || 'Node Server';
+          $('osMeta').textContent = `${s.osType || s.platform || '—'} ${s.release || ''}`;
+          $('nodeMeta').textContent = s.nodeVersion || '—';
+          $('archMeta').textContent = s.arch || '—';
+          $('cpuModel').textContent = s.cpu?.model || '—';
+          $('loadMeta').textContent = loadFormatted;
+          $('networkMeta').textContent = String(s.networkCount ?? '—') + ' interface aktif';
+          $('updatedValue').textContent = new Intl.DateTimeFormat('id-ID', {
+            dateStyle: 'medium',
+            timeStyle: 'medium',
+            timeZone: 'Asia/Jakarta'
+          }).format(nowDate) + ' WIB';
+          $('latencyMeta').textContent = 'Pemeriksaan selesai dalam ' + latency + ' ms';
+
+          $('latencyValue').textContent = latency + ' ms';
+          $('memoryUsed').textContent = ramUsedText;
+          $('memoryFree').textContent = ramFreeText;
+          $('memoryTotal').textContent = ramTotalText;
+          $('requestsMinute').textContent = reqMin.toLocaleString('id-ID');
+          $('requestsSecond').textContent = rps.toFixed(2);
+          $('pidValue').textContent = s.pid ?? '—';
+          $('processUptime').textContent = s.processUptimeFormatted || duration(s.processUptimeSeconds);
+          $('coreValue').textContent = `${cores} / ${Number(s.cpu?.availableParallelism) || cores}`;
+          $('processRss').textContent = bytes(s.processMemory?.rssBytes);
+          $('processHeap').textContent = `${bytes(s.processMemory?.heapUsedBytes)} / ${bytes(s.processMemory?.heapTotalBytes)}`;
+          $('processExternal').textContent = bytes(s.processMemory?.externalBytes);
+          $('v8Version').textContent = s.runtime?.v8Version || '—';
+
+          samples.push({
+            cpu,
+            load1,
+            load1Percent,
+            ram,
+            ramUsedText,
+            rps,
+            reqMin,
+            latency,
+            time: timeDots
+          });
+
+          if (samples.length > MAX_SAMPLES) samples.shift();
+          $('sampleCount').textContent = `${samples.length} / ${MAX_SAMPLES} sampel`;
+
+          const cpuSt = calcStats(samples.map(v => v.cpu));
+          $('cpuMin').textContent = cpuSt.min.toFixed(1) + '%';
+          $('cpuAvg').textContent = cpuSt.avg.toFixed(1) + '%';
+          $('cpuMax').textContent = cpuSt.max.toFixed(1) + '%';
+
+          const ramSt = calcStats(samples.map(v => v.ram));
+          $('ramMin').textContent = ramSt.min.toFixed(1) + '%';
+          $('ramAvg').textContent = ramSt.avg.toFixed(1) + '%';
+          $('ramMax').textContent = ramSt.max.toFixed(1) + '%';
+
+          const rpsSt = calcStats(samples.map(v => v.rps));
+          $('rpsMin').textContent = rpsSt.min.toFixed(0);
+          $('rpsAvg').textContent = rpsSt.avg.toFixed(1);
+          $('rpsMax').textContent = rpsSt.max.toFixed(0);
+
+          const latSt = calcStats(samples.map(v => v.latency));
+          $('latMin').textContent = Math.round(latSt.min) + ' ms';
+          $('latAvg').textContent = Math.round(latSt.avg) + ' ms';
+          $('latMax').textContent = Math.round(latSt.max) + ' ms';
+
+          drawAllCharts();
+        } catch (e) {
+          $('statusPill').className = 'axp-server-pill offline';
+          $('statusText').textContent = 'OFFLINE SERVER';
+          $('cpuStatusBadge').className = 'axp-server-pill offline';
+          $('cpuStatusText').textContent = 'OFFLINE SERVER';
+          $('latencyMeta').textContent = e.message || 'Tidak dapat mengambil status server.';
+        } finally {
+          busy = false;
+          if (isManual && btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = btnLabel; }
+        }
+      }
+
+      setupChartInteractivity();
+      $('refreshStatus').addEventListener('click', () => load(true));
+      window.addEventListener('resize', drawAllCharts);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !document.getElementById('osMonitor')?.hidden) load(false);
+      });
+
+      window.addEventListener('axp:status-view-change', (event) => {
+        if (event.detail?.view === 'os') load(false);
+      });
+
+      if (!document.getElementById('osMonitor')?.hidden) load(false);
+      setInterval(() => {
+        if (!document.hidden && !document.getElementById('osMonitor')?.hidden) load(false);
+      }, 5000);
+    })();
+  </script>
+
+  <!-- =======================================================================
+       SCRIPT 2: DRAWER NAVIGATION
+       ======================================================================= -->
+  
+
+  <!-- =======================================================================
+       SCRIPT 3: CUSTOM SELECT ENHANCER
+       ======================================================================= -->
+  <script>
+    (() => {
+      const activeInstances = new Set();
+
+      function closeAll(exceptInstance = null) {
+        activeInstances.forEach((inst) => {
+          if (inst !== exceptInstance) inst.close();
+        });
+      }
+
+      function enhance(select) {
+        if (!select || select.dataset.neoEnhanced === '1' || select.multiple || select.size > 1 || select.classList.contains('goog-te-combo') || select.closest('.swal2-container')) return;
+        select.dataset.neoEnhanced = '1';
+
+        const shell = document.createElement('div');
+        shell.className = 'neo-select-shell';
+        select.parentNode.insertBefore(shell, select);
+        shell.appendChild(select);
+        select.classList.add('neo-select-native');
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'neo-select-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const label = document.createElement('span');
+        label.className = 'neo-select-trigger-label';
+        const arrow = document.createElement('span');
+        arrow.className = 'neo-select-trigger-arrow';
+        arrow.textContent = '▾';
+        arrow.setAttribute('aria-hidden', 'true');
+        trigger.append(label, arrow);
+
+        const menu = document.createElement('div');
+        menu.className = 'neo-select-portal-menu';
+        menu.hidden = true;
+        menu.setAttribute('role', 'listbox');
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'axp-select-backdrop';
+        backdrop.hidden = true;
+        backdrop.addEventListener('click', () => close());
+        document.body.appendChild(backdrop);
+
+        const sheetHead = document.createElement('div');
+        sheetHead.className = 'axp-select-sheet-head';
+
+        const sheetTitle = document.createElement('span');
+        sheetTitle.className = 'axp-select-sheet-title';
+        sheetTitle.textContent = 'PILIH ' + (select.getAttribute('aria-label') || select.name || 'OPSI').toUpperCase();
+
+        const sheetClose = document.createElement('button');
+        sheetClose.type = 'button';
+        sheetClose.className = 'axp-select-sheet-close';
+        sheetClose.setAttribute('aria-label', 'Tutup pilihan');
+        sheetClose.textContent = '×';
+        sheetClose.addEventListener('click', () => close());
+
+        sheetHead.append(sheetTitle, sheetClose);
+        document.body.appendChild(menu);
+        shell.appendChild(trigger);
+
+        let isOpen = false;
+
+        function open() {
+          if (select.disabled || isOpen) return;
+          closeAll(instance);
+          isOpen = true;
+          shell.classList.add('is-open');
+          menu.hidden = false;
+          backdrop.hidden = false;
+          trigger.setAttribute('aria-expanded', 'true');
+          const selectedBtn = menu.querySelector('.neo-select-option[aria-selected="true"]');
+          if (selectedBtn) selectedBtn.scrollIntoView({ block: 'nearest' });
+        }
+
+        function close() {
+          if (!isOpen) return;
+          isOpen = false;
+          shell.classList.remove('is-open');
+          menu.hidden = true;
+          backdrop.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        function buildOptionButton(opt, flatIndex) {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'neo-select-option';
+          item.textContent = opt.textContent.trim();
+          item.disabled = opt.disabled || opt.parentElement?.disabled;
+          item.setAttribute('role', 'option');
+          item.setAttribute('aria-selected', String(opt.selected));
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (item.disabled) return;
+            select.selectedIndex = flatIndex;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            refresh();
+            close();
+            trigger.focus();
+          });
+          return item;
+        }
+
+        function refresh() {
+          const selectedOpt = select.selectedOptions[0];
+          label.textContent = selectedOpt?.textContent?.trim() || select.getAttribute('placeholder') || 'Pilih opsi';
+          menu.replaceChildren(sheetHead);
+
+          let flatIndex = 0;
+          Array.from(select.children).forEach((child) => {
+            if (child.tagName === 'OPTION') {
+              const optionIndex = flatIndex++;
+              if (!child.hidden) menu.appendChild(buildOptionButton(child, optionIndex));
+            }
+          });
+
+          trigger.disabled = select.disabled;
+          if (select.disabled) close();
+        }
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isOpen) close();
+          else open();
+        });
+
+        select.addEventListener('change', refresh);
+        new MutationObserver(refresh).observe(select, { childList: true, subtree: true, attributes: true });
+
+        const instance = { shell, menu, close };
+        activeInstances.add(instance);
+        refresh();
+      }
+
+      document.addEventListener('click', (e) => {
+        activeInstances.forEach((inst) => {
+          if (!inst.shell.contains(e.target) && !inst.menu.contains(e.target)) {
+            inst.close();
+          }
+        });
+      });
+
+      document.querySelectorAll('select').forEach(enhance);
+    })();
+  </script>
+
+  <script id="axp-status-tabs-script">
+    (() => {
+      'use strict';
+      const tabs = [...document.querySelectorAll('[data-status-view]')];
+      const panels = {
+        cloudflare: document.getElementById('cloudflareMonitor'),
+        os: document.getElementById('osMonitor'),
+        workflow: document.getElementById('axp-wf-panel')
+      };
+
+      function activateStatusView(view) {
+        const selectedView = Object.prototype.hasOwnProperty.call(panels, view) ? view : 'cloudflare';
+        tabs.forEach(tab => {
+          const active = tab.dataset.statusView === selectedView;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        Object.entries(panels).forEach(([name, panel]) => {
+          if (panel) panel.hidden = name !== selectedView;
+        });
+        window.dispatchEvent(new CustomEvent('axp:status-view-change', { detail: { view: selectedView } }));
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateStatusView(tab.dataset.statusView));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          tabs[next].focus();
+          activateStatusView(tabs[next].dataset.statusView);
+        });
+      });
+
+      const initialView = location.hash === '#os' ? 'os' : location.hash === '#workflow' ? 'workflow' : 'cloudflare';
+      activateStatusView(initialView);
+    })();
+  </script>
+
+  <!-- =======================================================================
+       SCRIPT 5: CLOUDFLARE GRAPHQL ANALYTICS
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const byId = (id) => document.getElementById(id);
+      const number = (value) => Number(value || 0).toLocaleString('id-ID');
+      const compactNumber = (value) => {
+        const n = Number(value || 0);
+        if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)} jt`;
+        if (n >= 1_000) return `${(n / 1_000).toFixed(1)} rb`;
+        return String(Math.round(n));
+      };
+      const bytes = (value) => {
+        let n = Number(value || 0);
+        if (!n) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        let i = 0;
+        while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+        return `${n.toFixed(i ? 2 : 0)} ${units[i]}`;
+      };
+      const shortBytes = (value) => {
+        let n = Number(value || 0);
+        if (!n) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        let i = 0;
+        while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+        return `${n.toFixed(n >= 10 || !i ? 0 : 1)} ${units[i]}`;
+      };
+
+      const cfPointsCache = { traffic: [], bandwidth: [] };
+      let cfTimeseriesData = [];
+
+      function formatAxisTime(isoString, range) {
+        if (!isoString) return '—';
+        const date = new Date(isoString);
+        if (Number.isNaN(date.getTime())) return '—';
+        if (range === '24h') {
+          return new Intl.DateTimeFormat('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone: 'Asia/Jakarta'
+          }).format(date).replace(/:/g, '.');
+        }
+        return new Intl.DateTimeFormat('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          timeZone: 'Asia/Jakarta'
+        }).format(date);
+      }
+
+      function formatTooltipTime(isoString) {
+        if (!isoString) return '';
+        const date = new Date(isoString);
+        if (Number.isNaN(date.getTime())) return '';
+        return new Intl.DateTimeFormat('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZone: 'Asia/Jakarta'
+        }).format(date) + ' WIB';
+      }
+
+      function buildSmoothPath(pts, leftX, rightX) {
+        if (!pts.length) return '';
+        if (pts.length === 1) {
+          return `M ${leftX} ${pts[0].y.toFixed(2)} L ${rightX} ${pts[0].y.toFixed(2)}`;
+        }
+        let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i === 0 ? i : i - 1];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+          d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+        }
+        return d;
+      }
+
+      function drawCloudflareSeries({ key, lineId, areaId, dotId, startId, midId, endId, leftX, values, scaleMax, range }) {
+        const rightX = 414;
+        const topY = 14;
+        const bottomY = 116;
+        const plotW = rightX - leftX;
+        const plotH = bottomY - topY;
+
+        const lineEl = byId(lineId);
+        const areaEl = byId(areaId);
+        const dotEl = byId(dotId);
+        if (!lineEl || !areaEl) return;
+
+        if (!values.length) {
+          lineEl.setAttribute('d', '');
+          areaEl.setAttribute('d', '');
+          if (dotEl) dotEl.setAttribute('visibility', 'hidden');
+          cfPointsCache[key] = [];
+          return;
+        }
+
+        const pts = values.map((val, idx) => {
+          const ratio = Math.min(1, Math.max(0, (Number(val) || 0) / Math.max(1, scaleMax)));
+          const x = values.length === 1 ? rightX : leftX + (idx / (values.length - 1)) * plotW;
+          const y = bottomY - ratio * plotH;
+          return { x, y, index: idx };
+        });
+
+        cfPointsCache[key] = pts;
+        const lineD = buildSmoothPath(pts, leftX, rightX);
+        const areaD = pts.length === 1
+          ? `${lineD} L ${rightX} ${bottomY} L ${leftX} ${bottomY} Z`
+          : `${lineD} L ${pts[pts.length - 1].x.toFixed(2)} ${bottomY} L ${pts[0].x.toFixed(2)} ${bottomY} Z`;
+
+        lineEl.setAttribute('d', lineD);
+        areaEl.setAttribute('d', areaD);
+
+        if (dotEl) {
+          const last = pts[pts.length - 1];
+          dotEl.setAttribute('cx', last.x.toFixed(2));
+          dotEl.setAttribute('cy', last.y.toFixed(2));
+          dotEl.setAttribute('visibility', 'visible');
+        }
+
+        if (cfTimeseriesData.length) {
+          byId(startId).textContent = formatAxisTime(cfTimeseriesData[0].timestamp, range);
+          byId(midId).textContent = cfTimeseriesData.length >= 3
+            ? formatAxisTime(cfTimeseriesData[Math.floor((cfTimeseriesData.length - 1) / 2)].timestamp, range)
+            : '';
+          byId(endId).textContent = formatAxisTime(cfTimeseriesData[cfTimeseriesData.length - 1].timestamp, range);
+        }
+      }
+
+      function setupCloudflareChartInteractivity() {
+        document.querySelectorAll('.axp-chart-box[data-cf-chart]').forEach((box) => {
+          const key = box.dataset.cfChart;
+          const svg = box.querySelector('svg');
+          const tooltip = byId(key === 'traffic' ? 'cfTrafficTooltip' : 'cfBandwidthTooltip');
+          const crosshair = byId(key === 'traffic' ? 'cfTrafficCrosshair' : 'cfBandwidthCrosshair');
+          const dot = byId(key === 'traffic' ? 'cfTrafficDot' : 'cfBandwidthDot');
+          if (!svg || !tooltip || !crosshair) return;
+
+          const handleMove = (clientX) => {
+            const pts = cfPointsCache[key] || [];
+            if (!pts.length || !cfTimeseriesData.length) return;
+            const rect = svg.getBoundingClientRect();
+            if (!rect.width) return;
+
+            const relX = ((clientX - rect.left) / rect.width) * 420;
+            let nearest = pts[0];
+            let minDist = Math.abs(relX - nearest.x);
+
+            for (const pt of pts) {
+              const dist = Math.abs(relX - pt.x);
+              if (dist < minDist) {
+                minDist = dist;
+                nearest = pt;
+              }
+            }
+
+            const item = cfTimeseriesData[nearest.index];
+            if (!item) return;
+
+            crosshair.setAttribute('x1', nearest.x.toFixed(2));
+            crosshair.setAttribute('x2', nearest.x.toFixed(2));
+            crosshair.setAttribute('visibility', 'visible');
+
+            if (dot) {
+              dot.setAttribute('cx', nearest.x.toFixed(2));
+              dot.setAttribute('cy', nearest.y.toFixed(2));
+              dot.setAttribute('visibility', 'visible');
+            }
+
+            const timeLabel = formatTooltipTime(item.timestamp);
+            if (key === 'traffic') {
+              tooltip.textContent = `${timeLabel} · ${number(item.requests)} requests`;
+            } else {
+              tooltip.textContent = `${timeLabel} · ${bytes(item.bandwidth)}`;
+            }
+            tooltip.classList.add('is-visible');
+          };
+
+          const handleLeave = () => {
+            crosshair.setAttribute('visibility', 'hidden');
+            tooltip.classList.remove('is-visible');
+            const pts = cfPointsCache[key] || [];
+            if (dot && pts.length) {
+              const last = pts[pts.length - 1];
+              dot.setAttribute('cx', last.x.toFixed(2));
+              dot.setAttribute('cy', last.y.toFixed(2));
+            }
+          };
+
+          svg.addEventListener('mousemove', (e) => handleMove(e.clientX));
+          svg.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+          }, { passive: true });
+          svg.addEventListener('mouseleave', handleLeave);
+          svg.addEventListener('touchend', handleLeave);
+        });
+      }
+
+      function formatCategoryBadge(type, rawLabel) {
+        const text = String(rawLabel || 'Unknown');
+        if (type === 'status') {
+          const code = Number(text);
+          const tone = code >= 500 ? 'err' : code >= 400 ? 'warn' : code >= 200 && code < 300 ? 'ok' : '';
+          return `<span class="axp-code-pill ${tone}">${text}</span>`;
+        }
+        if (type === 'cache') {
+          const upper = text.toUpperCase();
+          const tone = /^(HIT|STALE|REVALIDATED|UPDATING)$/.test(upper) ? 'ok' : upper === 'MISS' ? 'warn' : '';
+          return `<span class="axp-code-pill ${tone}">${upper}</span>`;
+        }
+        if (type === 'security') {
+          const upper = text.toUpperCase();
+          const tone = /^(BLOCK|DROP)$/.test(upper) ? 'err' : /CHALLENGE/.test(upper) ? 'warn' : '';
+          return `<span class="axp-code-pill ${tone}">${upper}</span>`;
+        }
+        if (type === 'ssl' || type === 'colo') {
+          return `<span class="axp-code-pill">${text}</span>`;
+        }
+        return `<span class="font-bold text-slate-800">${text}</span>`;
+      }
+
+      function renderBars(targetId, items, type = 'default', accentColor = '#F48120') {
+        const target = byId(targetId);
+        target.replaceChildren();
+        const list = (items || []).slice(0, 10);
+        if (!list.length) {
+          target.innerHTML = '<p class="axp-muted">Tidak ada data untuk periode ini.</p>';
+          return;
+        }
+        const total = list.reduce((sum, item) => sum + (Number(item.requests) || 0), 0) || 1;
+        const max = Math.max(1, ...list.map((item) => Number(item.requests) || 0));
+
+        list.forEach((item) => {
+          const count = Number(item.requests) || 0;
+          const share = ((count / total) * 100).toFixed(1);
+          const widthPct = Math.max(2, (count / max) * 100);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'axp-bar-item';
+          wrap.innerHTML = `
+            <div class="axp-bar-top">
+              <span class="axp-bar-label">${formatCategoryBadge(type, item.label)}</span>
+              <span class="axp-bar-nums">
+                <b>${number(count)}</b>
+                <span class="axp-bar-pct">${share}%</span>
+              </span>
+            </div>
+            <div class="axp-bar-track">
+              <div class="axp-bar-fill" style="width:${widthPct}%;background:${accentColor};"></div>
+            </div>
+          `;
+          target.append(wrap);
+        });
+      }
+
+      function renderTable(targetId, items, firstLabel = 'Kategori', type = 'default', barColor = '#3b82f6') {
+        const target = byId(targetId);
+        target.replaceChildren();
+        const list = (items || []).slice(0, 10);
+        const total = list.reduce((sum, item) => sum + (Number(item.requests) || 0), 0) || 1;
+        const max = Math.max(1, ...list.map((item) => Number(item.requests) || 0));
+
+        const table = document.createElement('table');
+        table.className = 'axp-clean-table';
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>${firstLabel}</th>
+              <th style="width:120px;">Proporsi</th>
+              <th style="text-align:right;">Requests</th>
+              <th style="text-align:right;width:64px;">Porsi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector('tbody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="4" class="text-slate-500 py-4">Tidak ada data untuk periode ini.</td></tr>';
+          target.append(table);
+          return;
+        }
+
+        list.forEach((item) => {
+          const count = Number(item.requests) || 0;
+          const share = ((count / total) * 100).toFixed(1);
+          const barWidth = Math.max(3, (count / max) * 100);
+          const labelHtml = type === 'mono'
+            ? `<code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 text-xs font-bold break-all">${String(item.label)}</code>`
+            : formatCategoryBadge(type, item.label);
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="break-all">${labelHtml}</td>
+            <td>
+              <div class="axp-bar-track">
+                <div class="axp-bar-fill" style="width:${barWidth}%;background:${barColor};"></div>
+              </div>
+            </td>
+            <td style="text-align:right;" class="font-black text-slate-900 tabular-nums">${number(count)}</td>
+            <td style="text-align:right;"><span class="axp-bar-pct">${share}%</span></td>
+          `;
+          tbody.append(tr);
+        });
+
+        target.append(table);
+      }
+
+      let cloudflareBusy = false;
+
+      async function loadCloudflare() {
+        if (cloudflareBusy || byId('cloudflareMonitor').hidden) return;
+        cloudflareBusy = true;
+        const button = byId('refreshCloudflare');
+        const buttonLabel = button?.textContent || '↻ Perbarui data';
+        if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); button.textContent = 'Memperbarui…'; }
+
+        try {
+          const range = byId('cfRange').value || '24h';
+          const response = await fetch(`/api/cloudflare/status?range=${encodeURIComponent(range)}`, {
+            cache: 'no-store',
+            credentials: 'same-origin',
+            headers: { Accept: 'application/json' }
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data.status !== true) {
+            throw new Error(data.message || `Cloudflare tidak tersedia (${response.status})`);
+          }
+
+          const totals = data.totals || {};
+          const points = Array.isArray(data.timeseries) ? data.timeseries : [];
+          const breakdown = data.breakdown || {};
+          cfTimeseriesData = points;
+
+          const totalReq = Number(totals.requests) || 0;
+          const cachedReq = Number(totals.cachedRequests) || 0;
+          const uncachedReq = Number(totals.uncachedRequests) || 0;
+          const cachePct = Number(totals.cachedPercent || 0);
+          const uncachedPct = totalReq ? Math.max(0, 100 - cachePct) : 0;
+
+          byId('cfStatusPill').className = 'axp-server-pill';
+          byId('cfStatusText').textContent = 'TERHUBUNG';
+          byId('cfMessage').textContent = `Zone ${data.zone || 'Cloudflare'} · ${data.provider || 'GraphQL Analytics'} · Periode ${range}`;
+
+          byId('cfRequests').textContent = number(totalReq);
+          byId('cfUncachedSub').textContent = `Uncached: ${number(uncachedReq)} request`;
+
+          byId('cfBandwidth').textContent = bytes(totals.bandwidth);
+          const avgBytes = points.length ? (Number(totals.bandwidth) || 0) / points.length : 0;
+          byId('cfBandwidthAvgSub').textContent = `Rata-rata/interval: ${bytes(avgBytes)}`;
+
+          byId('cfCachedRequests').textContent = number(cachedReq);
+          byId('cfCachePercent').textContent = `Cache hit ratio ${cachePct.toFixed(1)}%`;
+          byId('cfCacheRatioBar').style.width = `${Math.min(100, Math.max(0, cachePct))}%`;
+
+          byId('cfThreats').textContent = number(totals.securityActions);
+
+          byId('cfTableRequests').textContent = number(totalReq);
+          byId('cfTableCached').textContent = number(cachedReq);
+          byId('cfTableCachedShare').textContent = `${cachePct.toFixed(1)}%`;
+          byId('cfTableUncached').textContent = number(uncachedReq);
+          byId('cfTableUncachedShare').textContent = `${uncachedPct.toFixed(1)}%`;
+          byId('cfTableBandwidth').textContent = bytes(totals.bandwidth);
+          byId('cfDataPoints').textContent = number(totals.dataPoints);
+
+          // Traffic Chart
+          const trafficVals = points.map((item) => Number(item.requests) || 0);
+          const trafficMaxRaw = Math.max(4, ...trafficVals);
+          const trafficScale = Math.ceil(trafficMaxRaw / 4) * 4;
+          byId('cfTrafficAxisTop').textContent = compactNumber(trafficScale);
+          byId('cfTrafficAxis75').textContent = compactNumber(trafficScale * 0.75);
+          byId('cfTrafficAxis50').textContent = compactNumber(trafficScale * 0.5);
+          byId('cfTrafficAxis25').textContent = compactNumber(trafficScale * 0.25);
+
+          drawCloudflareSeries({
+            key: 'traffic',
+            lineId: 'cfTrafficLine',
+            areaId: 'cfTrafficArea',
+            dotId: 'cfTrafficDot',
+            startId: 'cfTrafficTimeStart',
+            midId: 'cfTrafficTimeMid',
+            endId: 'cfTrafficTimeEnd',
+            leftX: 42,
+            values: trafficVals,
+            scaleMax: trafficScale,
+            range
+          });
+
+          byId('cfPeak').textContent = number(Math.max(0, ...trafficVals));
+          byId('cfAverage').textContent = number(trafficVals.length ? Math.round(trafficVals.reduce((a, b) => a + b, 0) / trafficVals.length) : 0);
+          byId('cfTrafficIntervals').textContent = `${number(points.length)} titik`;
+
+          // Bandwidth Chart
+          const bwVals = points.map((item) => Number(item.bandwidth) || 0);
+          const bwMaxRaw = Math.max(4, ...bwVals);
+          byId('cfBandwidthAxisTop').textContent = shortBytes(bwMaxRaw);
+          byId('cfBandwidthAxis75').textContent = shortBytes(bwMaxRaw * 0.75);
+          byId('cfBandwidthAxis50').textContent = shortBytes(bwMaxRaw * 0.5);
+          byId('cfBandwidthAxis25').textContent = shortBytes(bwMaxRaw * 0.25);
+
+          drawCloudflareSeries({
+            key: 'bandwidth',
+            lineId: 'cfBandwidthLine',
+            areaId: 'cfBandwidthArea',
+            dotId: 'cfBandwidthDot',
+            startId: 'cfBandwidthTimeStart',
+            midId: 'cfBandwidthTimeMid',
+            endId: 'cfBandwidthTimeEnd',
+            leftX: 46,
+            values: bwVals,
+            scaleMax: bwMaxRaw,
+            range
+          });
+
+          byId('cfBandwidthTotal').textContent = bytes(totals.bandwidth);
+          byId('cfBandwidthPeak').textContent = bytes(Math.max(0, ...bwVals));
+          byId('cfIntervalCount').textContent = `${number(points.length)} titik`;
+
+          renderBars('cfCacheBars', breakdown.cache, 'cache', 'linear-gradient(90deg, #f48120, #fb923c)');
+          renderBars('cfStatusBars', breakdown.statuses, 'status', 'linear-gradient(90deg, #2563eb, #0d9488)');
+
+          renderTable('cfCountryTable', breakdown.countries, 'Negara', 'default', '#3b82f6');
+          renderTable('cfSecurityTable', breakdown.security, 'Security Action', 'security', '#8b5cf6');
+          renderTable('cfColoTable', breakdown.colos, 'Datacenter (Colo)', 'colo', '#0d9488');
+          renderTable('cfSslTable', breakdown.ssl, 'Protokol TLS', 'ssl', '#0284c7');
+          renderTable('cfContentTable', breakdown.contentTypes, 'Content Type', 'default', '#6366f1');
+          renderTable('cfHostTable', breakdown.hosts, 'Hostname', 'mono', '#2563eb');
+          renderTable('cfPathTable', breakdown.paths, 'Request Path', 'mono', '#f48120');
+
+          byId('cfUpdated').textContent = `Diperbarui ${new Intl.DateTimeFormat('id-ID', {
+            dateStyle: 'medium',
+            timeStyle: 'medium',
+            timeZone: 'Asia/Jakarta'
+          }).format(new Date())} WIB`;
+        } catch (error) {
+          byId('cfStatusPill').className = 'axp-server-pill offline';
+          byId('cfStatusText').textContent = 'TIDAK TERSEDIA';
+          byId('cfMessage').textContent = error.message || 'Gagal memuat data Cloudflare.';
+          byId('cfUpdated').textContent = 'Data Cloudflare belum tersedia.';
+        } finally {
+          cloudflareBusy = false;
+          if (button) { button.disabled = false; button.removeAttribute('aria-busy'); button.textContent = buttonLabel; }
+        }
+      }
+
+      setupCloudflareChartInteractivity();
+      byId('cfRange').addEventListener('change', loadCloudflare);
+      byId('refreshCloudflare').addEventListener('click', loadCloudflare);
+      window.addEventListener('axp:status-view-change', (event) => {
+        if (event.detail?.view === 'cloudflare') loadCloudflare();
+      });
+
+      if (!byId('cloudflareMonitor').hidden) {
+        loadCloudflare();
+      }
+
+      window.setInterval(() => {
+        if (!document.hidden && !byId('cloudflareMonitor').hidden) loadCloudflare();
+      }, 300000);
+    })();
+  </script>
+
+  <script src="/assets/axp-chat.js?v=20261213-replyfix4" defer></script>
+  <script src="/assets/axp-merchant-nav.js?v=20261210-2" defer></script>
+  <script src="/assets/axp-global-chat.js?v=20261213-replyfix4" defer></script>
+  <script src="/assets/axp-navigation.js?v=20261215-cardnav2" defer></script>
+
+
+  <style id="axp-wf-style">
+    .axp-wf-scroll{overflow-x:auto;border-radius:18px;background:#0d1117}
+    .axp-wf-size{position:relative;overflow:hidden;margin:auto}
+    .axp-wf-canvas{--axp-wf-dur:2s;position:absolute;width:1240px;height:750px;transform-origin:0 0;background:radial-gradient(#2a3344 1px,transparent 1.5px) 0 0/20px 20px}
+    #axp-wf-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+    .axp-wf-edge{fill:none;stroke:#8d99ae;stroke-width:2;stroke-dasharray:14 4;animation:axp-wf-flow var(--axp-wf-dur) linear infinite}
+    .axp-wf-edge.axp-wf-dash{stroke:#6b7a99;stroke-dasharray:5 7}
+    .axp-wf-edge.axp-wf-no{stroke:#f59e0b}
+    @keyframes axp-wf-flow{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+    .axp-wf-paused .axp-wf-edge{animation-play-state:paused}
+    #axp-wf-dot{fill:#a7f3d0;filter:drop-shadow(0 0 7px #34d399)}
+    .axp-wf-node{position:absolute;display:flex;align-items:center;gap:9px;width:180px;height:72px;padding:8px 12px;border:1px solid #46536c;border-radius:14px;background:#181f2d;color:#eef2ff;text-align:left;cursor:pointer;transition:box-shadow .3s,border-color .3s}
+    .axp-wf-node b{display:block;font-size:12px;line-height:1.25}
+    .axp-wf-node small{display:block;font-size:9px;color:#93a1bb;overflow-wrap:anywhere}
+    .axp-wf-node i{flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#10b98122;color:#6ee7b7}
+    .axp-wf-node svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .axp-wf-trigger{border-radius:28px 12px 12px 28px}
+    .axp-wf-trigger:before{content:"";position:absolute;left:-20px;top:25px;width:12px;height:20px;background:#fb7185;clip-path:polygon(60% 0,0 60%,45% 60%,30% 100%,100% 38%,55% 38%)}
+    .axp-wf-sub{border-radius:40px;border-style:dashed;height:56px}
+    .axp-wf-node u{position:absolute;width:10px;height:10px;border-radius:50%;background:#aeb9cf;left:-6px;top:calc(50% - 5px)}
+    .axp-wf-node u+u{left:auto;right:-6px}
+    .axp-wf-node em{position:absolute;right:9px;font-size:9px;font-style:normal;font-weight:800;color:#34d399;top:8px}
+    .axp-wf-node em+em{top:auto;bottom:8px;color:#fbbf24}
+    .axp-wf-node.axp-wf-lit,.axp-wf-node:focus-visible{border-color:#34d399;box-shadow:0 0 0 3px #34d39933,0 0 26px #34d39988}
+    .axp-wf-lit u{background:#34d399}
+  </style>
+  <script id="axp-wf-script">
+  (() => {
+    const $ = id => document.getElementById('axp-wf-' + id);
+    const tab=$('tab'), panel=$('panel'), canvas=$('canvas'), svg=$('svg'), log=$('log'), info=$('info');
+    if (!tab || !panel || !canvas || !svg) return;
+    const I = {
+      shop:'M4 10v10h16V10M3 10l2-6h14l2 6z', api:'M8 7l-5 5 5 5M16 7l5 5-5 5', lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+      core:'M7 7h10v10H7zM10 2v5M14 2v5M10 17v5M14 17v5M2 12h5M17 12h5', db:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
+      send:'M4 4l17 8-17 8 3-8z', qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h3v3h-6', user:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c1-8 15-8 16 0',
+      page:'M5 3h14v18H5zM8 8h8M8 12h8', find:'M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0M16 16l5 5', fork:'M12 21V4M5 5h13l3 3-3 3H5zM19 13H6l-3 3 3 3h13z',
+      bell:'M6 17V10a6 6 0 0 1 12 0v7zM10 21h4', server:'M3 4h18v7H3zM3 13h18v7H3z', cash:'M3 6h18v12H3zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0', clock:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l4 2'
+    };
+    // id, x, y, ikon, judul, subjudul, fungsi, latensi (ms, perkiraan), file/endpoint
+    const N = [
+      ['merchant',30,60,'shop','1. Merchant','Request transaksi','Mengirim request transaksi.','80–200','POST /api/v1/qris/create'],
+      ['api',280,60,'api','2. API ArulZxD Pay','Validasi payload','Menerima request dan memvalidasi format payload.','20–60','api/index.js'],
+      ['sec',530,60,'lock','3. Keamanan','API Key, HMAC, IP, Rate Limit','Memverifikasi identitas dan batas request.','5–20','api/index.js'],
+      ['sys',780,60,'core','4. Sistem','Core Orchestrator','Memproses logika transaksi utama.','20–80','api/index.js'],
+      ['prov',1030,60,'send','5. Provider','Aggregator / gateway','Meneruskan permintaan ke gateway pembayaran.','200–900','lib/gopay.js'],
+      ['qris',30,320,'qr','6. QRIS','Terbit otomatis','Menerbitkan kode QRIS pembayaran.','100–400','/api/v1/qris/invoice/:invoiceId'],
+      ['res',280,320,'send','7. Respon','QRIS & URL bayar','Mengembalikan data QRIS dan URL ke checkout.','30–100','api/index.js'],
+      ['cust',530,320,'user','8. Pelanggan','Scan QRIS','Membayar lewat e-wallet atau mobile banking.','Tergantung pelanggan','E-wallet / m-banking'],
+      ['page',780,320,'page','9. Halaman Bayar','pay.html & qris.html','Menampilkan status dan detail pembayaran.','100–300','public/pay.html, public/qris.html'],
+      ['mut',1030,320,'find','10. Cek Mutasi','Polling & nominal unik','Mencocokkan mutasi masuk dengan nominal unik.','500–3000','/api/cron/check-payments'],
+      ['db',785,176,'db','Database','SQLite & Ledger Storage','Menyimpan transaksi, status lunas, dan saldo ledger.','2–15','lib/sqlite.js, lib/merchant-ledger.js'],
+      ['if',30,550,'fork','11. Mutasi Valid?','Router','Cabang ilustratif: pembayaran cocok atau belum terkonfirmasi.','1–5','lib/merchant-ledger.js'],
+      ['hook',280,550,'bell','12. Webhook','Callback + signature','Mengirim notifikasi real-time bertanda tangan.','100–800','URL webhook merchant'],
+      ['srv',530,550,'server','13. Server Merchant','HTTP 200 OK','Menerima callback dan menyelesaikan pesanan.','50–500','Server milik merchant'],
+      ['wd',780,550,'cash','14. Penarikan','Pencairan saldo','Pencairan lewat validasi Keamanan dan audit Database.','Sesuai proses review','public/penarikan.html, /api/withdrawals'],
+      ['wait',280,660,'clock','Cek Ulang / Kedaluwarsa','Tunggu sampai batas invoice','Menunggu pembayaran hingga invoice berakhir.','Sampai kedaluwarsa','/api/v1/qris/status/:invoiceId']
+    ];
+    const el = {};
+    N.forEach(n => {
+      const b = document.createElement('button'); b.type='button';
+      b.className = 'axp-wf-node' + (n[0]==='merchant'?' axp-wf-trigger':'') + (n[0]==='db'?' axp-wf-sub':'');
+      b.style.left=n[1]+'px'; b.style.top=n[2]+'px';
+      b.innerHTML = `<i><svg viewBox="0 0 24 24"><path d="${I[n[3]]}"/></svg></i><span><b>${n[4]}</b><small>${n[5]}</small></span><u></u><u></u>` + (n[0]==='if'?'<em>true</em><em>false</em>':'');
+      b.onclick = () => { info.hidden=false; info.innerHTML=`<b>${n[4]}</b><br>${n[6]}<br>Keterangan: <b style="color:#34d399">Tahap visualisasi</b><br>Estimasi latensi: ${n[7]}${/\d$/.test(n[7])?' ms':''}<br>Terkait: ${n[8]}`; info.scrollIntoView({block:'nearest',behavior:'smooth'}); };
+      canvas.appendChild(b); el[n[0]]=b;
+    });
+    // Titik port dibaca dari posisi DOM (tidak terpengaruh skala)
+    const P = (id,side) => { const e=el[id], x=e.offsetLeft, y=e.offsetTop, w=e.offsetWidth, h=e.offsetHeight;
+      return {l:[x,y+h/2], r:[x+w,y+h/2], t:[x+w/2,y], b:[x+w/2,y+h], yes:[x+w,y+14], no:[x+w,y+h-14]}[side]; };
+    const curve = (a,b) => { const m=(a[0]+b[0])/2; return `M${a} C${m},${a[1]} ${m},${b[1]} ${b}`; };
+    const down = (a,b) => { const m=(a[1]+b[1])/2; return `M${a} C${a[0]},${m} ${b[0]},${m} ${b}`; };
+    const wrap = (a,b,y) => `M${a} H${a[0]+16} V${y} H${b[0]-16} V${b[1]} H${b[0]}`;
+    const E = {};
+    const link = (k,fn,cls='') => { const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('class','axp-wf-edge '+cls); svg.appendChild(p); E[k]={p,fn}; };
+    [['merchant','api'],['api','sec'],['sec','sys'],['sys','prov'],['qris','res'],['res','cust'],['cust','page'],['page','mut'],['hook','srv'],['srv','wd']]
+      .forEach(([a,b]) => link(b, () => curve(P(a,'r'),P(b,'l'))));
+    link('qris', () => wrap(P('prov','r'),P('qris','l'),270));
+    link('if', () => wrap(P('mut','r'),P('if','l'),470));
+    link('hook', () => curve(P('if','yes'),P('hook','l')));
+    link('wait', () => curve(P('if','no'),P('wait','l')), 'axp-wf-no');
+    link('sysdb', () => down(P('sys','b'),P('db','t')), 'axp-wf-dash');
+    link('mutdb', () => curve(P('mut','t'),P('db','r')), 'axp-wf-dash');
+    link('wdsec', () => `M${P('wd','t')} V515 H505 V170 H${P('sec','b')[0]} V${P('sec','b')[1]}`, 'axp-wf-dash');
+    link('wddb', () => `M${P('wd','r')} H995 V${P('db','r')[1]} H${P('db','r')[0]}`, 'axp-wf-dash');
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle'); dot.id='axp-wf-dot'; dot.setAttribute('r',6); svg.appendChild(dot);
+    // Urutan paket: [garis, node tujuan, status]
+    const S = [[null,'merchant','Merchant'],['api','api','Payload valid'],['sec','sec','Keamanan OK'],['sys','sys','Diproses Sistem'],['sysdb','db','Tersimpan'],['prov','prov','Provider'],['qris','qris','QRIS Terbit'],['res','res','Respon terkirim'],['cust','cust','Pelanggan scan'],['page','page','Halaman Bayar'],['mut','mut','Cek Mutasi'],['mutdb','db','Mutasi Lunas'],['if','if','Mutasi valid: true'],['hook','hook','Webhook Terkirim'],['srv','srv','HTTP 200 OK'],['wd','wd','Penarikan Siap'],['wdsec','sec','Validasi penarikan'],['wddb','db','Audit selesai']];
+    let i=0, t=0, last=0, raf=0, speed=.5, sim=false, trail=[];
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const light = k => { Object.values(el).forEach(e=>e.classList.remove('axp-wf-lit')); el[k].classList.add('axp-wf-lit'); };
+    const term=$('out'); let follow=true;
+    $('follow').onclick=e=>{ follow=!follow; e.target.setAttribute('aria-pressed',String(follow)); e.target.textContent=follow?'Ikuti otomatis':'Ikuti manual'; camera(); };
+    $('clear').onclick=()=>term.textContent='';
+    function write(){
+      const n=N.find(x=>x[0]===S[i][1]), d=document.createElement('div');
+      const stick=term.scrollHeight-term.scrollTop-term.clientHeight<30;
+      d.innerHTML=`<time>${new Date().toLocaleTimeString('id-ID')}</time> <b>[${String(i+1).padStart(2,'0')}]</b> ${n[4]} <span>${S[i][2]}</span><small>${n[8]}</small>`;
+      term.appendChild(d); while(term.children.length>100) term.firstChild.remove();
+      if(stick) term.scrollTop=term.scrollHeight;
+    }
+    function arrive(){ write(); light(S[i][1]); if(sim){ trail.push(S[i][2]); log.textContent=`Simulasi: ${trail.join(' → ')}`; } }
+    const SRC={sysdb:'sys',prov:'sys',mutdb:'mut',if:'mut',hook:'if',wdsec:'wd',wddb:'wd'};
+    let view='';
+    function camera(){
+      const b=$('scroll'), W=b.clientWidth; if(!W) return;
+      let z=Math.min(1,W/1240), x=(W-1240*z)/2, y=0, h=750*z;
+      if(follow && W<900){
+        const k=S[i][0]||'api', to=S[i][0]?S[i][1]:'api', from=SRC[k]||(S[i][0]?S[i-1][1]:'merchant'), g=E[k].p.getBBox();
+        let l=g.x, t=g.y, r=g.x+g.width, d=g.y+g.height;
+        [el[from],el[to]].forEach(n=>{ l=Math.min(l,n.offsetLeft); t=Math.min(t,n.offsetTop); r=Math.max(r,n.offsetLeft+n.offsetWidth); d=Math.max(d,n.offsetTop+n.offsetHeight); });
+        l-=24; t-=24; r+=24; d+=24; h=380;
+        z=Math.min(1,W/(r-l),h/(d-t)); x=W/2-(l+r)/2*z; y=h/2-(t+d)/2*z;
+      }
+      const next=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(4)})`;
+      if(next!==view){ view=next; canvas.style.transform=next; $('size').style.height=h+'px'; }
+    }
+    function place(){ const e=E[S[i][0] || 'api'].p, len=e.getTotalLength(), pt=e.getPointAtLength(S[i][0]?len*Math.min(t,1):0); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y);
+      camera(); }
+    function tick(now){
+      const dt=Math.min(now-last,50); last=now; t+=dt*speed/900;
+      if(t>=1){ arrive(); t=0; if(++i===S.length){ i=0; if(sim){ sim=false; log.textContent+=' ✓ Selesai'; } } }
+      place(); raf=requestAnimationFrame(tick);
+    }
+    function run(){ cancelAnimationFrame(raf); raf=0; canvas.classList.toggle('axp-wf-paused',paused); $('play').textContent=paused?'Lanjutkan':'Jeda'; if(!paused && !panel.hidden){ last=performance.now(); raf=requestAnimationFrame(tick); } }
+    function draw(){
+      if(panel.hidden) return;
+      Object.values(E).forEach(e=>e.p.setAttribute('d',e.fn())); place();
+    }
+    function restart(){ i=0; t=0; trail=[]; light('merchant'); draw(); }
+    function setSpeed(v){ speed=v; canvas.style.setProperty('--axp-wf-dur',(1/v)+'s'); panel.querySelectorAll('[data-axp-wf-speed]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.axpWfSpeed===v))); }
+    $('sim').onclick = () => { restart(); sim=true; paused=false; run(); };
+    $('play').onclick = () => { paused=!paused; run(); };
+    $('reset').onclick = () => { sim=false; info.hidden=true; log.textContent='Pilih salah satu tahap untuk melihat penjelasan proses.'; setSpeed(.5); restart(); };
+    panel.querySelectorAll('[data-axp-wf-speed]').forEach(b=>b.onclick=()=>setSpeed(+b.dataset.axpWfSpeed));
+    // Workflow memakai pengendali tab bersama; animasi hanya berjalan saat panel aktif.
+    window.addEventListener('axp:status-view-change', event => {
+      if (event.detail?.view === 'workflow') {
+        draw();
+        run();
+      } else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    if('ResizeObserver' in window) new ResizeObserver(draw).observe($('scroll')); else addEventListener('resize',draw);
+  })();
+  </script>
+
+<style id="axp-aurora-status-controls">
+  .axp-status-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin: 18px 0 20px !important;
+  }
+  .axp-status-tab {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    min-height: 78px !important;
+    padding: 12px 14px !important;
+    border: 1px solid rgba(255,255,255,.94) !important;
+    border-radius: 19px !important;
+    background: linear-gradient(140deg, rgba(255,255,255,.88), rgba(239,244,255,.84)) !important;
+    color: #506483 !important;
+    text-align: left !important;
+    box-shadow: 0 8px 22px rgba(64,83,148,.075), inset 0 1px 0 #fff !important;
+    cursor: pointer !important;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+  }
+  .axp-status-tab:hover { transform: translateY(-2px) !important; border-color: rgba(117,126,222,.4) !important; }
+  .axp-status-tab.is-active {
+    border-color: rgba(112,119,220,.52) !important;
+    background: linear-gradient(125deg, #e8efff 0%, #eee9ff 52%, #e0f8f1 100%) !important;
+    color: #344f91 !important;
+    box-shadow: 0 11px 27px rgba(86,99,187,.14), inset 0 0 0 1px rgba(255,255,255,.75) !important;
+  }
+  .axp-status-tab-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg, #edf2ff, #e1f7f3) !important;
+    color: #5572c5 !important;
+    box-shadow: 0 4px 12px rgba(76,101,169,.075), inset 0 1px 0 #fff !important;
+  }
+  .axp-status-tab.is-active .axp-status-tab-icon {
+    background: linear-gradient(135deg, #dce7ff, #e6ddff 56%, #d9f4ed) !important;
+    color: #5264c0 !important;
+  }
+  .axp-status-tab-copy { display: grid !important; gap: 4px !important; min-width: 0 !important; }
+  .axp-status-tab-title-row { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 6px !important; }
+  .axp-status-tab strong { color: #2d4165 !important; font-size: 13px !important; font-weight: 900 !important; line-height: 1.2 !important; }
+  .axp-status-tab small { color: #7788a5 !important; font-size: 10.5px !important; font-weight: 650 !important; line-height: 1.35 !important; }
+  .axp-tab-badge { border-radius: 999px !important; background: linear-gradient(110deg, rgba(105,128,225,.14), rgba(24,176,155,.13)) !important; color: #5669b7 !important; font-size: 8px !important; font-weight: 950 !important; letter-spacing: .08em !important; }
+
+  #refreshCloudflare, #refreshStatus {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-width: 132px !important;
+    min-height: 42px !important;
+    padding: 10px 15px !important;
+    border: 1px solid rgba(255,255,255,.55) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(112deg, #426fe4 0%, #7862df 56%, #19a99f 100%) !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: .01em !important;
+    box-shadow: 0 8px 19px rgba(82,100,197,.20), inset 0 1px 0 rgba(255,255,255,.25) !important;
+    cursor: pointer !important;
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease !important;
+  }
+  #refreshCloudflare:hover:not(:disabled), #refreshStatus:hover:not(:disabled) { transform: translateY(-1px) !important; box-shadow: 0 11px 22px rgba(82,100,197,.24) !important; }
+  #refreshCloudflare:disabled, #refreshStatus:disabled { opacity: .64 !important; cursor: wait !important; transform: none !important; }
+
+  .axp-wf-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 12px !important;
+    padding: 10px !important;
+    border: 1px solid rgba(255,255,255,.85) !important;
+    border-radius: 17px !important;
+    background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(234,239,255,.76) 55%, rgba(224,247,242,.82)) !important;
+    box-shadow: 0 7px 20px rgba(68,86,151,.07), inset 0 1px 0 #fff !important;
+  }
+  .axp-wf-bar button, .axp-wf-term-head button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 37px !important;
+    padding: 8px 12px !important;
+    border: 1px solid rgba(119,139,194,.24) !important;
+    border-radius: 11px !important;
+    background: rgba(255,255,255,.86) !important;
+    color: #53658d !important;
+    font-size: 10.5px !important;
+    font-weight: 850 !important;
+    line-height: 1.2 !important;
+    box-shadow: 0 3px 9px rgba(72,91,152,.06), inset 0 1px 0 #fff !important;
+    cursor: pointer !important;
+    transition: transform .16s ease, border-color .16s ease, background .16s ease !important;
+  }
+  .axp-wf-bar button:hover, .axp-wf-term-head button:hover { transform: translateY(-1px) !important; border-color: rgba(115,122,220,.48) !important; }
+  .axp-wf-bar button[aria-pressed="true"], #axp-wf-sim {
+    border-color: transparent !important;
+    background: linear-gradient(112deg, #426fe4, #7862df 56%, #19a99f) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 15px rgba(82,100,197,.18) !important;
+  }
+  .axp-wf-bar span[role="group"] { display: inline-flex !important; gap: 5px !important; padding: 3px !important; border: 1px solid rgba(134,151,199,.2) !important; border-radius: 13px !important; background: rgba(255,255,255,.5) !important; }
+  #axp-wf-panel { min-width: 0 !important; animation: axp-wf-aurora-in .25s ease both; }
+  #axp-wf-panel[hidden], .axp-wf-info[hidden] { display: none !important; }
+  .axp-wf-info { margin-top: 10px !important; padding: 14px !important; border: 1px solid rgba(255,255,255,.88) !important; border-radius: 15px !important; background: linear-gradient(125deg, rgba(238,243,255,.98), rgba(240,235,255,.96) 55%, rgba(226,248,242,.98)) !important; color: #53658d !important; font-size: 12px !important; font-weight: 650 !important; line-height: 1.7 !important; overflow-wrap: anywhere !important; box-shadow: 0 7px 18px rgba(72,91,152,.07) !important; }
+  @keyframes axp-wf-aurora-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .axp-wf-log { padding: 11px 14px !important; margin-bottom: 11px !important; border: 1px solid rgba(255,255,255,.85) !important; border-radius: 13px !important; background: linear-gradient(120deg, rgba(232,239,255,.95), rgba(239,232,255,.95) 54%, rgba(224,248,242,.95)) !important; color: #50658c !important; font-size: 11px !important; font-weight: 750 !important; line-height: 1.55 !important; }
+  .axp-wf-term { border: 1px solid rgba(123,144,194,.28) !important; border-radius: 15px !important; background: #111a2c !important; box-shadow: 0 10px 25px rgba(34,49,89,.10) !important; }
+  .axp-wf-term-head { min-height: 42px !important; padding: 8px 12px !important; background: linear-gradient(110deg, #304a91, #6858ba 58%, #167f84) !important; color: #fff !important; font-size: 10px !important; }
+  .axp-wf-term-head button { min-height: 29px !important; padding: 5px 10px !important; border-color: rgba(255,255,255,.28) !important; background: rgba(255,255,255,.14) !important; color: #fff !important; }
+  #axp-wf-out { height: 210px !important; padding: 10px 12px !important; color: #d8e2f6 !important; font-size: 10px !important; line-height: 1.65 !important; }
+  #axp-wf-out time { color: #91a6cd !important; }
+  #axp-wf-out b { color: #9eb8ff !important; }
+  #axp-wf-out span { color: #70e0c0 !important; }
+  #axp-wf-out small { color: #98a6c0 !important; }
+  .axp-wf-node { border-color: rgba(255,255,255,.14) !important; box-shadow: 0 9px 24px rgba(7,13,27,.26) !important; }
+  .axp-wf-node.axp-wf-lit { border-color: #78e3c4 !important; box-shadow: 0 0 0 3px rgba(120,227,196,.24), 0 0 25px rgba(58,203,176,.4) !important; }
+
+  @media (max-width: 680px) {
+    .axp-status-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; }
+    .axp-status-tab { min-height: 83px !important; flex-direction: column !important; justify-content: center !important; gap: 7px !important; padding: 9px 5px !important; text-align: center !important; border-radius: 15px !important; }
+    .axp-status-tab-icon { width: 36px !important; height: 36px !important; flex-basis: 36px !important; border-radius: 12px !important; }
+    .axp-status-tab-icon svg { width: 19px !important; height: 19px !important; }
+    .axp-status-tab-copy { display: block !important; width: 100% !important; }
+    .axp-status-tab-title-row { justify-content: center !important; }
+    .axp-status-tab strong { font-size: 10px !important; }
+    .axp-status-tab small, .axp-tab-badge { display: none !important; }
+    #refreshCloudflare, #refreshStatus { min-width: 116px !important; min-height: 39px !important; padding: 8px 11px !important; }
+    .axp-wf-bar { gap: 6px !important; padding: 8px !important; }
+    .axp-wf-bar button { min-height: 35px !important; padding: 7px 9px !important; font-size: 10px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #axp-wf-panel { animation: none !important; }
+    .axp-status-tab, .axp-wf-bar button { transition: none !important; }
+  }
+</style>
+
+</body>
+
+</html>
