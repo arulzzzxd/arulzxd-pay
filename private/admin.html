@@ -1,0 +1,4396 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <link rel="icon" href="/assets/favicon.ico?v=20261213" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261213">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261213">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261213">
+  <meta name="theme-color" content="#05070b">
+
+<script id="axp-instant-cache">
+(() => {
+  const nativeFetch = window.fetch.bind(window);
+  const prefix = 'axp:data:v3:';
+  const cacheable = (url, method) => method === 'GET' && /^\/api\/(dashboard\/me|transactions(?:\?|$)|merchant\/accounts|merchant\/connection-status)/.test(url);
+  const keyFor = url => prefix + url;
+  const removeAll = () => {
+    try {
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith('axp:data:v2:') || key.startsWith(prefix)) sessionStorage.removeItem(key);
+      }
+    } catch {}
+  };
+  const save = async (key, response) => {
+    if (!response || !response.ok) return;
+    try {
+      const body = await response.clone().text();
+      sessionStorage.setItem(key, JSON.stringify({ body, status: response.status, statusText: response.statusText, headers: [...response.headers], savedAt: Date.now() }));
+    } catch {}
+  };
+  const inFlight = new Map();
+  const refresh = (key, input, init) => {
+    if (inFlight.has(key)) return inFlight.get(key);
+    const task = nativeFetch(input, { ...init, cache: 'no-store' }).then(async response => {
+      if (response.ok) await save(key, response);
+      else if (response.status === 401 || response.status === 403) removeAll();
+      return response;
+    }).finally(() => inFlight.delete(key));
+    inFlight.set(key, task);
+    return task;
+  };
+  window.fetch = function(input, init = {}) {
+    let url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = String(init.method || (input && input.method) || 'GET').toUpperCase();
+    try { const parsed = new URL(url, location.href); url = parsed.pathname + parsed.search; } catch {}
+    if (!cacheable(url, method)) {
+      return nativeFetch(input, init).then(response => {
+        if (method !== 'GET' && response.ok && url.startsWith('/api/')) removeAll();
+        if ((response.status === 401 || response.status === 403) && url.startsWith('/api/')) removeAll();
+        return response;
+      });
+    }
+    const key = keyFor(url);
+    if (init.cache === 'no-store') {
+      return nativeFetch(input, init).then(async response => {
+        if (response.ok) await save(key, response);
+        else if (response.status === 401 || response.status === 403) removeAll();
+        return response;
+      });
+    }
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch {}
+    if (cached && typeof cached.body === 'string') {
+      void refresh(key, input, init).catch(() => {});
+      return Promise.resolve(new Response(cached.body, {
+        status: cached.status || 200,
+        statusText: cached.statusText || 'OK',
+        headers: cached.headers || []
+      }));
+    }
+    try { sessionStorage.removeItem(key); } catch {}
+    return refresh(key, input, init);
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === 'axp:logout') removeAll();
+  });
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Admin Command Center · ArulzXD Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/axp-aurora-theme.css">
+<style id="axp-admin-aurora-v2">
+:root {
+  color-scheme: light;
+  --axp-ink: #0f1f3d;
+  --axp-body: #2d4363;
+  --axp-muted: #5d7494;
+  --axp-glass: rgba(255, 255, 255, 0.84);
+  --axp-glass-strong: rgba(255, 255, 255, 0.96);
+  --axp-border: rgba(133, 162, 212, 0.28);
+  --axp-border-bright: rgba(255, 255, 255, 0.92);
+  --axp-aurora-grad: linear-gradient(135deg, #2563eb 0%, #6366f1 52%, #0d9488 100%);
+  --axp-aurora-northern: linear-gradient(130deg, #0ea5e9 0%, #6366f1 50%, #10b981 100%);
+  --axp-aurora-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.11), rgba(99, 102, 241, 0.1) 50%, rgba(13, 148, 136, 0.11));
+  --axp-primary: #2563eb;
+  --axp-indigo: #6366f1;
+  --axp-teal: #0d9488;
+  --axp-emerald: #10b981;
+  --axp-shadow-lg: 0 22px 54px rgba(27, 52, 98, 0.095), 0 4px 14px rgba(37, 99, 235, 0.04);
+  --axp-shadow-md: 0 10px 28px rgba(27, 52, 98, 0.065);
+  --axp-shadow-sm: 0 4px 12px rgba(27, 52, 98, 0.045);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 16px 18px 44px;
+  width: 100%;
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  color: var(--axp-body);
+  background: linear-gradient(138deg, #ebf4ff 0%, #f3f0ff 38%, #e8fbf7 74%, #f4f9ff 100%) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(68px);
+}
+
+body::before {
+  top: -12%;
+  left: -8%;
+  width: min(620px, 85vw);
+  height: min(620px, 85vw);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(99, 102, 241, 0.22) 48%, transparent 74%);
+  animation: axpAuroraDriftA 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  right: -10%;
+  bottom: -14%;
+  width: min(640px, 88vw);
+  height: min(640px, 88vw);
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(139, 92, 246, 0.2) 50%, transparent 75%);
+  animation: axpAuroraDriftB 22s ease-in-out infinite alternate;
+}
+
+@keyframes axpAuroraDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(4%, 5%, 0) scale(1.08); }
+}
+
+@keyframes axpAuroraDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.04); }
+  100% { transform: translate3d(-5%, -4%, 0) scale(0.96); }
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  max-width: 100%;
+  color: var(--axp-ink) !important;
+  background: var(--axp-glass-strong) !important;
+  border: 1px solid rgba(133, 162, 212, 0.36) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #8296b2 !important;
+  opacity: 1;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: var(--axp-primary) !important;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16) !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* FLOATING AURORA GLASS HEADER & PAGE TABS */
+#axpChatAdminHeader {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid var(--axp-border-bright);
+  border-radius: 24px;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 247, 255, 0.86) 54%, rgba(235, 252, 248, 0.88) 100%);
+  box-shadow: var(--axp-shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.axp-admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.axp-admin-avatar-wrap {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--axp-aurora-grad);
+  box-shadow: 0 10px 24px rgba(59, 91, 219, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.axp-admin-svg-avatar {
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.axp-admin-live-dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--axp-emerald);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+}
+
+.axp-brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#axpChatAdminHeader h1 {
+  margin: 0;
+  font-size: clamp(17px, 2.1vw, 22px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  background: linear-gradient(120deg, #0f1f3d 0%, #1e40af 58%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.axp-aurora-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--axp-aurora-soft);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  color: #3730a3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#axpChatAdminHeader p {
+  margin: 3px 0 0;
+  color: var(--axp-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.axp-admin-nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 17px;
+  background: rgba(235, 243, 255, 0.78);
+  border: 1px solid rgba(133, 162, 212, 0.26);
+  box-shadow: inset 0 1px 2px rgba(27, 52, 98, 0.04);
+}
+
+.axp-nav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: #354d70;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.axp-nav-tab svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.axp-nav-tab:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(133, 162, 212, 0.28);
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.axp-nav-tab:hover svg {
+  opacity: 1;
+}
+
+.axp-nav-tab.is-active {
+  background: var(--axp-aurora-grad);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(47, 84, 219, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.axp-nav-tab.is-active svg {
+  opacity: 1;
+}
+
+.axp-nav-tab:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.34);
+  outline-offset: 2px;
+}
+
+.axp-nav-dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28), 0 2px 8px rgba(16, 185, 129, 0.65);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.axp-nav-dot[hidden] {
+  display: none !important;
+}
+
+.axp-nav-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #10b981;
+  animation: axpGreenSonar 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@keyframes axpGreenSonar {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+#adminNotice {
+  margin: 0;
+  padding: 13px 17px;
+  border-radius: 16px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: linear-gradient(120deg, rgba(239, 246, 255, 0.94), rgba(236, 253, 245, 0.94));
+  color: #1e3a6e;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: var(--axp-shadow-sm);
+  backdrop-filter: blur(14px);
+  overflow-wrap: anywhere;
+}
+
+#adminNotice[hidden] {
+  display: none;
+}
+
+[data-page-section][hidden] {
+  display: none !important;
+}
+
+[data-page-section]:not([hidden]) {
+  animation: axpPageReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes axpPageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 248, 255, 0.87) 60%, rgba(238, 252, 249, 0.89) 100%) !important;
+  border: 1px solid var(--axp-border) !important;
+  border-radius: 24px !important;
+  padding: 22px !important;
+  box-shadow: var(--axp-shadow-lg), inset 0 1px 0 var(--axp-border-bright) !important;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  color: var(--axp-body) !important;
+}
+
+.panel h2 {
+  margin: 0;
+  color: var(--axp-ink) !important;
+  font-size: clamp(16px, 1.9vw, 19px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.axp-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--axp-aurora-soft);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: #3730a3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+/* PAGE 1: LIVE CHAT SPLIT WORKSPACE */
+.axp-chat-workspace {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 350px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.axp-chat-workspace > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.axp-users-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.axp-users-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.axp-user-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 30px;
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--axp-aurora-grad);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+.axp-user-search-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.axp-user-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: #6b82a3;
+  pointer-events: none;
+}
+
+#axpUserSearch {
+  width: 100%;
+  height: 40px;
+  padding: 0 34px 0 36px;
+  border-radius: 13px !important;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+#axpUserSearchClear {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 8px;
+  background: #edf3fc;
+  color: #4f6788;
+  font-size: 15px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+#axpUserSearchClear[hidden] {
+  display: none;
+}
+
+.axp-users-scroll-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0;
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+
+.axp-users-scroll-wrap.has-scroll {
+  grid-template-columns: minmax(0, 1fr) 38px;
+}
+
+#users.users {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: min(64vh, 620px);
+  min-height: 120px;
+  padding: 2px 4px 8px 1px;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 114, 196, 0.55) rgba(133, 162, 212, 0.14);
+  scroll-behavior: smooth;
+}
+
+#users.users::-webkit-scrollbar,
+.conversation::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+#users.users::-webkit-scrollbar-track,
+.conversation::-webkit-scrollbar-track {
+  border-radius: 99px;
+  background: rgba(133, 162, 212, 0.12);
+}
+
+#users.users::-webkit-scrollbar-thumb,
+.conversation::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(79, 114, 196, 0.45);
+}
+
+.axp-users-scroll-controls {
+  display: flex;
+  align-self: center;
+  justify-self: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.axp-users-scroll-controls[hidden] {
+  display: none !important;
+}
+
+.axp-users-scroll-controls button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(113, 145, 206, 0.34);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #ffffff, #ebf3ff);
+  color: #365994;
+  box-shadow: var(--axp-shadow-sm);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.axp-users-scroll-controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(145deg, #ebf3ff, #e4faf5);
+}
+
+.axp-users-scroll-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.axp-users-scroll-controls svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.user {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 62px;
+  text-align: left;
+  padding: 13px 14px 13px 16px;
+  border-radius: 16px !important;
+  border: 1px solid rgba(133, 162, 212, 0.28) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--axp-ink) !important;
+  box-shadow: var(--axp-shadow-sm) !important;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.user::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.user:hover {
+  transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.48) !important;
+  background: linear-gradient(135deg, #ffffff, #f0f7ff) !important;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.09) !important;
+}
+
+.user:active {
+  transform: scale(0.99);
+}
+
+.user.active {
+  border-color: #3b82f6 !important;
+  background: linear-gradient(130deg, #e9f2ff 0%, #eef0ff 52%, #e5fbf5 100%) !important;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.13), 0 0 0 2px rgba(59, 130, 246, 0.14) !important;
+}
+
+.user.active::before {
+  background: var(--axp-aurora-grad);
+}
+
+.user strong {
+  display: block;
+  width: 100%;
+  color: #0f1f3d !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.user small {
+  display: block;
+  width: 100%;
+  margin-top: 4px !important;
+  color: #5d7494 !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.unread {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px !important;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #dcfce7, #d1fae5);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  color: #065f46 !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+}
+
+.axp-chat-pane {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.axp-chat-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(133, 162, 212, 0.24);
+}
+
+.axp-chat-title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.axp-mobile-users-jump {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 102, 241, 0.26);
+  background: rgba(238, 244, 255, 0.9);
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+#chatTitle {
+  min-width: 0;
+  font-size: 16.5px !important;
+  color: var(--axp-ink) !important;
+  overflow-wrap: anywhere;
+}
+
+.axp-chat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ecfdf5, #eff6ff);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #047857;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.axp-chat-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.conversation {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: min(58vh, 540px) !important;
+  min-height: 320px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 16px !important;
+  margin: 14px 0 !important;
+  border-radius: 19px !important;
+  border: 1px solid rgba(133, 162, 212, 0.26) !important;
+  background-color: #f2f7fe !important;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.12), transparent 44%),
+    radial-gradient(at 90% 15%, rgba(99, 102, 241, 0.1), transparent 42%),
+    radial-gradient(at 80% 90%, rgba(16, 185, 129, 0.11), transparent 44%),
+    radial-gradient(rgba(79, 111, 139, 0.1) 0.75px, transparent 0.75px) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 16px 16px !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+}
+
+.bubble {
+  width: fit-content !important;
+  max-width: min(82%, 530px) !important;
+  padding: 10px 14px 8px !important;
+  border-radius: 17px 17px 17px 5px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(133, 162, 212, 0.26) !important;
+  color: #193152 !important;
+  box-shadow: 0 4px 12px rgba(27, 52, 98, 0.05) !important;
+  font-size: 13px !important;
+  line-height: 1.52 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y !important;
+}
+
+.bubble.admin {
+  align-self: flex-end !important;
+  border-radius: 17px 17px 5px 17px !important;
+  background: linear-gradient(135deg, #e0f2fe 0%, #e8eeff 52%, #dcfce7 100%) !important;
+  border: 1px solid rgba(59, 130, 246, 0.26) !important;
+  color: #132d4e !important;
+}
+
+.bubble .sender-name {
+  display: block;
+  color: #2563eb;
+  font-size: 10.5px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.bubble.admin .sender-name {
+  color: #0f766e;
+}
+
+.bubble .quoted-message {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 3px 0 8px;
+  padding: 7px 10px;
+  border-left: 3px solid #4f46e5;
+  border-radius: 8px;
+  background: rgba(79, 70, 229, 0.07);
+}
+
+.bubble .quoted-message strong {
+  font-size: 10.5px;
+  color: #3730a3;
+}
+
+.bubble .quoted-message span {
+  font-size: 11px;
+  color: #4f6682;
+}
+
+.bubble small {
+  display: block !important;
+  margin-top: 5px !important;
+  color: #6c819d !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  text-align: right !important;
+}
+
+.bubble.admin small {
+  color: #466c75 !important;
+}
+
+.bubble img {
+  display: block !important;
+  max-width: min(260px, 100%) !important;
+  max-height: 240px !important;
+  margin: 0 0 7px !important;
+  border-radius: 12px !important;
+  object-fit: contain !important;
+}
+
+.bubble .message-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  min-height: 16px;
+  margin-top: 4px;
+}
+
+.bubble .message-actions button {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.day-separator {
+  align-self: center;
+  margin: 4px 0;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(133, 162, 212, 0.25);
+  color: #546c8c;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.empty-state {
+  align-self: center;
+  width: 100%;
+  margin: auto;
+  padding: 0 12px;
+  color: #667d9c;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+#replyContext {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(99, 102, 241, 0.26);
+  border-left: 3.5px solid #4f46e5;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #eff6ff, #f3f0ff 55%, #ecfdf5);
+  color: #365273;
+  font-size: 11.5px;
+}
+
+#replyContext[hidden] {
+  display: none;
+}
+
+#replyContext strong {
+  color: #3730a3;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+#replyContext span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+#replyContext button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(79, 70, 229, 0.1);
+  color: #4338ca;
+  font-size: 19px;
+}
+
+#preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 8px;
+}
+
+#preview:empty {
+  display: none;
+}
+
+#preview img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(133, 162, 212, 0.36);
+}
+
+#preview button {
+  border: 0;
+  background: #fee2e2;
+  color: #b91c1c;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.compose {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 9px !important;
+  border: 1px solid rgba(133, 162, 212, 0.3) !important;
+  border-radius: 17px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: var(--axp-shadow-sm);
+}
+
+.compose label {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 41px;
+  width: 41px;
+  height: 41px;
+  padding: 0 !important;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eff6ff, #eef2ff);
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  color: #2563eb;
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.compose label:hover {
+  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+  transform: translateY(-1px);
+}
+
+.compose input[type=text] {
+  flex: 1 !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  border-radius: 12px !important;
+  padding: 0 14px !important;
+  font-size: 13px !important;
+}
+
+.compose button#send {
+  flex-shrink: 0;
+  min-height: 42px !important;
+  padding: 0 21px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--axp-aurora-grad) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px rgba(47, 84, 219, 0.25);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.compose button#send:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.compose button#send:disabled {
+  opacity: 0.55;
+  cursor: wait !important;
+}
+
+/* PAGES 2, 3, 4: PENARIKAN, GATEWAY, PENGGUNA */
+.admin-panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(133, 162, 212, 0.22);
+}
+
+.axp-panel-sub {
+  margin: 6px 0 16px;
+  color: var(--axp-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+#axpAdminPanel .admin-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.admin-info-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(133, 162, 212, 0.28);
+  border-radius: 19px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(243, 248, 255, 0.9));
+  box-shadow: var(--axp-shadow-md);
+}
+
+.admin-info-card small,
+.admin-info-card label {
+  display: block;
+  color: #546c8c;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.admin-info-card b {
+  display: block;
+  color: var(--axp-ink);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.admin-info-card input,
+.admin-info-card textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px !important;
+  font-size: 13px;
+}
+
+.admin-info-card button,
+.admin-panel-title button,
+.admin-action {
+  border: 0;
+  border-radius: 12px;
+  background: var(--axp-aurora-grad);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 7px 18px rgba(47, 84, 219, 0.22);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.admin-info-card button {
+  margin-top: 12px;
+}
+
+.admin-info-card button:hover,
+.admin-panel-title button:hover,
+.admin-action:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.admin-action.reject {
+  background: linear-gradient(135deg, #f43f5e, #be123c);
+  box-shadow: 0 7px 18px rgba(225, 29, 72, 0.2);
+}
+
+.admin-panel-message {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e40af;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+#adminWithdrawalsList,
+#adminUsersList {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-panel-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(133, 162, 212, 0.26);
+  border-radius: 17px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 12.5px;
+  box-shadow: var(--axp-shadow-sm);
+}
+
+.admin-panel-table th,
+.admin-panel-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(133, 162, 212, 0.18);
+  text-align: left;
+  vertical-align: top;
+}
+
+.admin-panel-table th {
+  background: linear-gradient(120deg, #ebf3ff, #eef2ff 52%, #e8fbf6);
+  color: #263f63;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-panel-table tbody tr:hover td {
+  background: rgba(238, 245, 255, 0.72);
+}
+
+.admin-panel-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-panel-table td .admin-action {
+  margin: 2px 4px 2px 0;
+}
+
+.admin-purpose {
+  max-width: 320px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #435a7a;
+}
+
+.admin-users-review-note {
+  margin: 0 0 14px;
+  padding: 13px 15px;
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  border-radius: 15px;
+  background: linear-gradient(120deg, #eff6ff, #f3f0ff 52%, #ecfdf5);
+  color: #29456b;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.admin-user-review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.admin-user-review-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(133, 162, 212, 0.28);
+  border-radius: 19px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(241, 247, 255, 0.92));
+  box-shadow: var(--axp-shadow-md);
+}
+
+.admin-user-review-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-user-review-top > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-user-review-top strong {
+  font-size: 14.5px;
+  color: var(--axp-ink);
+  overflow-wrap: anywhere;
+}
+
+.admin-user-review-top small {
+  font-size: 11.5px;
+  color: var(--axp-muted);
+  overflow-wrap: anywhere;
+}
+
+.admin-user-review-top code {
+  font-size: 10.5px;
+  color: #6b809e;
+  overflow-wrap: anywhere;
+}
+
+.admin-review-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: #e7f1ff;
+  color: #1d4ed8;
+}
+
+.admin-review-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-review-status.suspended {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.admin-review-status.approved {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.admin-user-purpose {
+  margin-top: 12px;
+  padding: 12px 13px;
+  border: 1px solid rgba(133, 162, 212, 0.22);
+  border-radius: 13px;
+  background: linear-gradient(120deg, #f0f6ff, #edfcf8);
+}
+
+.admin-user-purpose span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #5a7294;
+}
+
+.admin-user-purpose p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #283f5e;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-user-reason {
+  margin: 9px 0 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.admin-user-review-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(133, 162, 212, 0.2);
+}
+
+.admin-user-review-bottom > small {
+  color: #7b8fa9;
+  font-size: 10.5px;
+}
+
+.admin-user-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-user-review-actions .admin-action {
+  min-height: 38px;
+  padding: 8px 14px;
+}
+
+.admin-user-no-action {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6c819e;
+}
+
+@media (max-width: 960px) {
+  #axpChatAdminHeader {
+    top: 8px;
+    padding: 13px 14px;
+    border-radius: 20px;
+    gap: 12px;
+  }
+
+  .axp-admin-nav-pills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 15px;
+  }
+
+  .axp-nav-tab {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 50px;
+    padding: 7px 4px;
+    font-size: 11px;
+    border-radius: 11px;
+  }
+
+  .axp-nav-dot {
+    top: 5px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .axp-chat-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  #users.users {
+    max-height: min(34dvh, 290px);
+    min-height: 110px;
+  }
+
+  .axp-mobile-users-jump {
+    display: inline-flex;
+  }
+
+  .conversation {
+    height: min(52dvh, 460px) !important;
+    min-height: 250px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 8px 9px 26px;
+  }
+
+  .wrap {
+    gap: 13px;
+  }
+
+  #axpChatAdminHeader {
+    top: 6px;
+    padding: 11px 12px;
+    border-radius: 18px;
+  }
+
+  .axp-admin-avatar-wrap {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+
+  #axpChatAdminHeader h1 {
+    font-size: 16.5px;
+  }
+
+  #axpChatAdminHeader p {
+    font-size: 11px;
+  }
+
+  .axp-nav-tab {
+    min-height: 46px;
+    font-size: 10.5px;
+  }
+
+  .panel {
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .conversation {
+    height: 48dvh !important;
+    min-height: 230px !important;
+    padding: 11px !important;
+    border-radius: 15px !important;
+  }
+
+  .bubble {
+    max-width: 90% !important;
+    padding: 9px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .compose {
+    gap: 6px !important;
+    padding: 7px !important;
+  }
+
+  .compose button#send {
+    padding: 0 15px !important;
+    font-size: 12.5px !important;
+  }
+
+  .admin-user-review-list,
+  #axpAdminPanel .admin-panel-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .admin-panel-table {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .axp-nav-dot::after,
+  [data-page-section] {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<style id="axp-sqlite-user-control-style">
+.axp-uc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.axp-uc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--axp-aurora-grad);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 7px 18px rgba(47, 84, 219, 0.24);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.axp-uc-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.axp-uc-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.axp-uc-btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(113, 145, 206, 0.34);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff, #ebf3ff);
+  color: #1e40af;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: var(--axp-shadow-sm);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.axp-uc-btn-soft:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(145deg, #ebf3ff, #e6faf5);
+}
+
+.axp-uc-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f43f5e, #be123c);
+  color: #ffffff;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 7px 18px rgba(225, 29, 72, 0.22);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.axp-uc-btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.axp-uc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.axp-uc-kpi {
+  padding: 13px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(133, 162, 212, 0.28);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(240, 247, 255, 0.9));
+  box-shadow: var(--axp-shadow-sm);
+}
+
+.axp-uc-kpi span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5a7294;
+}
+
+.axp-uc-kpi strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--axp-ink);
+}
+
+.axp-uc-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 18px;
+  border: 1px solid rgba(133, 162, 212, 0.26);
+  background: rgba(244, 248, 255, 0.85);
+}
+
+.axp-uc-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.axp-uc-search-box {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 200px;
+}
+
+.axp-uc-search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: #6b82a3;
+  pointer-events: none;
+}
+
+.axp-uc-search-box input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 36px;
+  border-radius: 12px !important;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.axp-uc-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.axp-uc-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.axp-uc-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(133, 162, 212, 0.3);
+  background: #ffffff;
+  color: #3d567a;
+  font-size: 11.5px;
+  font-weight: 800;
+  transition: all 0.14s ease;
+}
+
+.axp-uc-pill:hover {
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.axp-uc-pill.is-active {
+  background: var(--axp-aurora-grad);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+.axp-uc-view-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: #e6effc;
+  border: 1px solid rgba(133, 162, 212, 0.28);
+}
+
+.axp-uc-view-toggle button {
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #466084;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.axp-uc-view-toggle button.is-active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 6px rgba(27, 52, 98, 0.08);
+}
+
+.axp-uc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.axp-uc-meta-box {
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(133, 162, 212, 0.2);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.axp-uc-meta-box span {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #657d9e;
+}
+
+.axp-uc-meta-box strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--axp-ink);
+  overflow-wrap: anywhere;
+}
+
+.axp-uc-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.axp-uc-role-badge.admin {
+  background: linear-gradient(120deg, #dbeafe, #ccfbf1);
+  color: #0f766e;
+  border: 1px solid rgba(13, 148, 136, 0.3);
+}
+
+.axp-uc-id-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.axp-uc-copy-btn {
+  padding: 2px 7px;
+  border: 1px solid rgba(133, 162, 212, 0.32);
+  border-radius: 7px;
+  background: #f4f8ff;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* Modal Backdrop & Dialog */
+.axp-uc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 31, 61, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: axpModalFadeIn 0.16s ease;
+}
+
+.axp-uc-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+@keyframes axpModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.axp-uc-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 247, 255, 0.96) 60%, rgba(236, 252, 248, 0.96) 100%);
+  box-shadow: 0 28px 70px rgba(15, 31, 61, 0.28);
+  overflow: hidden;
+}
+
+.axp-uc-modal.is-compact {
+  max-width: 480px;
+}
+
+.axp-uc-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(133, 162, 212, 0.24);
+}
+
+.axp-uc-modal-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--axp-ink);
+}
+
+.axp-uc-modal-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--axp-muted);
+}
+
+.axp-uc-modal-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid rgba(133, 162, 212, 0.3);
+  border-radius: 11px;
+  background: #ffffff;
+  color: #3d567a;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.axp-uc-modal-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 22px;
+  background: rgba(235, 243, 255, 0.72);
+  border-bottom: 1px solid rgba(133, 162, 212, 0.22);
+  overflow-x: auto;
+}
+
+.axp-uc-modal-tab {
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #3d567a;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.axp-uc-modal-tab.is-active {
+  background: var(--axp-aurora-grad);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
+}
+
+.axp-uc-modal-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.axp-uc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.axp-uc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.axp-uc-field.full {
+  grid-column: 1 / -1;
+}
+
+.axp-uc-field label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4f6788;
+}
+
+.axp-uc-help {
+  color: #71829c;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.axp-uc-field input,
+.axp-uc-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.axp-uc-field textarea.axp-uc-json-editor {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 270px;
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+.axp-uc-inline-input {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.axp-uc-inline-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.axp-uc-quick-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.axp-uc-quick-chips button {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.axp-uc-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(133, 162, 212, 0.24);
+  background: rgba(246, 250, 255, 0.92);
+}
+
+.axp-uc-modal-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e40af;
+  flex: 1;
+  min-width: 160px;
+}
+
+.axp-uc-modal-status.is-error {
+  color: #be123c;
+}
+
+.axp-uc-modal-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.axp-uc-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(244, 63, 94, 0.26);
+  background: #fff1f2;
+  color: #881337;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.axp-uc-check-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #e11d48;
+}
+
+@media (max-width: 640px) {
+  .axp-uc-form-grid,
+  .axp-uc-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .axp-uc-modal {
+    max-height: 94dvh;
+    border-radius: 18px;
+  }
+  .axp-uc-modal-head,
+  .axp-uc-modal-body,
+  .axp-uc-modal-foot {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+</style>
+
+<style id="axp-admin-chat-reply-touch">
+#messages .message-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#messages .axp-admin-reply-btn{display:inline-flex;align-items:center;min-height:26px;padding:3px 9px;border:1px solid rgba(105,115,210,.22);border-radius:9px;background:linear-gradient(115deg,#eef1ff,#e9fbf7);color:#5866b6;font:800 10px/1.2 'Plus Jakarta Sans',sans-serif;touch-action:manipulation}
+#messages .axp-admin-reply-btn:active{transform:scale(.97)}
+#messages .bubble{touch-action:pan-y!important}
+</style>
+
+<link rel="stylesheet" href="/assets/axp-money-input.css?v=20261213-money1">
+
+<style id="axp-admin-responsive-aurora-fix">
+.admin-panel-table{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+.admin-panel-table th,.admin-panel-table td{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;vertical-align:top}
+.admin-panel-table th{font-size:10px;line-height:1.35}
+.admin-panel-table td{font-size:11px;line-height:1.45}
+#adminWithdrawalsList,#adminUsersList{width:100%;max-width:100%;min-width:0;overflow-x:hidden!important}
+#adminWithdrawalsList>table,#adminUsersList>table{width:100%;max-width:100%;table-layout:fixed}
+#adminWithdrawalsList code,#adminUsersList code{white-space:normal;overflow-wrap:anywhere}
+.admin-panel-table .admin-action{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+.axp-admin-global-setting{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:18px;margin-top:17px;padding:17px;border:1px solid rgba(126,145,206,.2);border-radius:18px;background:linear-gradient(130deg,rgba(255,255,255,.94),rgba(239,241,255,.92) 52%,rgba(229,250,245,.92));box-shadow:0 9px 24px rgba(79,94,156,.07)}
+.axp-admin-global-setting-copy h3{margin:4px 0 5px;font-size:14px;font-weight:950;letter-spacing:.02em;color:#384e85;overflow-wrap:anywhere}
+.axp-admin-global-setting-copy p{margin:0;color:#7c8ca9;font-size:11px;line-height:1.55}
+.axp-admin-global-setting-control label{display:block;margin-bottom:6px;font-size:10px;font-weight:850;color:#65779a}
+.axp-admin-global-setting-row{display:flex;gap:8px;min-width:0}
+.axp-admin-global-setting-row input{width:100%;min-width:0;padding:10px 12px;border-radius:11px;background:linear-gradient(120deg,#fff,#f0f2ff 60%,#e8f8f5)!important;border:1px solid rgba(113,132,202,.28)!important;color:#30456e!important}
+.axp-admin-global-setting-row button{flex:0 0 auto;padding:9px 15px;border:0;border-radius:11px;background:linear-gradient(115deg,#5877e8,#8b72e0 56%,#23b5a8);color:#fff;font-size:11px;font-weight:900;box-shadow:0 6px 14px rgba(83,104,211,.2)}
+#axpJumlahTransaksiTambahanStatus{display:block;margin-top:6px;color:#8291ac;font-size:10px}
+@media(max-width:760px){.axp-admin-global-setting{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:820px){
+  .admin-panel-table{display:block!important;width:100%!important;table-layout:auto!important}
+  .admin-panel-table thead{display:none!important}
+  .admin-panel-table tbody{display:block!important;width:100%!important}
+  .admin-panel-table tr{display:block!important;width:100%!important;margin:0 0 10px!important;padding:7px 10px!important;border:1px solid rgba(124,145,207,.22)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(241,243,255,.92) 58%,rgba(234,250,246,.94))!important;box-shadow:0 5px 14px rgba(70,88,150,.055)!important}
+  .admin-panel-table td{display:grid!important;grid-template-columns:minmax(88px,31%) minmax(0,1fr)!important;gap:9px!important;width:100%!important;padding:8px 0!important;border:0!important;border-bottom:1px dashed rgba(128,147,200,.17)!important}
+  .admin-panel-table td:last-child{border-bottom:0!important}
+  .admin-panel-table td::before{content:attr(data-label);font-size:9px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;color:#8795b1}
+  .admin-panel-table td .admin-action{justify-self:start}
+  #adminWithdrawalsList,#adminUsersList{overflow-x:hidden!important}
+  .admin-panel-table td .admin-action{padding:6px 8px;font-size:10px}
+}
+</style>
+
+<!-- =========================================================
+     CUSTOM SELECT AURORA GRADIENT NUANSA UTARA (STYLE)
+     ========================================================= -->
+<style id="axp-aurora-custom-select-style">
+.axp-aurora-dd-shell {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.axp-aurora-dd-native {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+.axp-aurora-dd-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 41px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 255, 0.94) 52%, rgba(232, 252, 247, 0.94) 100%);
+  color: #0f1f3d;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+  text-align: left;
+  box-shadow:
+    0 5px 15px rgba(30, 64, 175, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.axp-aurora-dd-trigger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(99, 102, 241, 0.55);
+  background:
+    linear-gradient(135deg, #ffffff 0%, #e7f1ff 50%, #dffaf3 100%);
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.13),
+    0 0 0 2px rgba(16, 185, 129, 0.12);
+}
+
+.axp-aurora-dd-trigger[aria-expanded="true"],
+.axp-aurora-dd-trigger:focus-visible {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow:
+    0 0 0 3.5px rgba(56, 189, 248, 0.22),
+    0 10px 24px rgba(37, 99, 235, 0.16);
+}
+
+.axp-aurora-dd-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.axp-aurora-dd-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.axp-aurora-dd-chevron {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(99, 102, 241, 0.16) 55%, rgba(16, 185, 129, 0.16));
+  color: #1d4ed8;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.18s ease, color 0.18s ease;
+}
+
+.axp-aurora-dd-trigger[aria-expanded="true"] .axp-aurora-dd-chevron {
+  transform: rotate(180deg);
+  background: var(--axp-aurora-northern);
+  color: #ffffff;
+}
+
+/* Backdrop & Floating Aurora Portal Menu */
+.axp-aurora-dd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10058;
+  background: rgba(10, 22, 46, 0.36);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: axpAuroraFade 0.16s ease;
+}
+
+.axp-aurora-dd-backdrop[hidden],
+.axp-aurora-dd-portal[hidden] {
+  display: none !important;
+}
+
+@keyframes axpAuroraFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.axp-aurora-dd-portal {
+  position: fixed;
+  z-index: 10059;
+  display: flex;
+  flex-direction: column;
+  max-height: min(62dvh, 380px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, 0.24), transparent 48%),
+    radial-gradient(ellipse at 88% 8%, rgba(99, 102, 241, 0.22), transparent 46%),
+    radial-gradient(ellipse at 50% 100%, rgba(16, 185, 129, 0.22), transparent 52%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 247, 255, 0.97) 52%, rgba(235, 253, 248, 0.97) 100%);
+  box-shadow:
+    0 24px 60px rgba(15, 31, 61, 0.26),
+    0 4px 16px rgba(14, 165, 233, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  overflow: hidden;
+  animation: axpAuroraPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes axpAuroraPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.axp-aurora-dd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(133, 162, 212, 0.24);
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.1) 50%, rgba(16, 185, 129, 0.12));
+}
+
+.axp-aurora-dd-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1e3a6e;
+}
+
+.axp-aurora-dd-head-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--axp-aurora-northern);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.axp-aurora-dd-close {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(133, 162, 212, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #3d567a;
+  font-size: 16px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.axp-aurora-dd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 114, 196, 0.45) transparent;
+}
+
+.axp-aurora-dd-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 41px;
+  padding: 9px 13px;
+  border: 1px solid rgba(133, 162, 212, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #162b4d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.axp-aurora-dd-option:hover:not(:disabled) {
+  transform: translateX(2px);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(120deg, #eff8ff 0%, #eef2ff 52%, #ecfdf5 100%);
+  color: #1d4ed8;
+}
+
+.axp-aurora-dd-option[aria-selected="true"] {
+  border-color: transparent;
+  background: var(--axp-aurora-northern);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.axp-aurora-dd-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.axp-aurora-dd-check {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* 5-Part Aurora Date & Time Grid (Tanggal, Bulan, Tahun, Jam, Menit) */
+.axp-dt-aurora-card {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(56, 189, 248, 0.16), transparent 52%),
+    radial-gradient(ellipse at 100% 100%, rgba(16, 185, 129, 0.16), transparent 52%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(239, 246, 255, 0.92) 52%, rgba(235, 252, 248, 0.92));
+  box-shadow: 0 8px 22px rgba(27, 52, 98, 0.06);
+}
+
+.axp-dt-aurora-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.axp-dt-aurora-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  color: #1e3a6e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.axp-dt-aurora-now-btn {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--axp-aurora-northern);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.axp-dt-aurora-now-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.axp-dt-aurora-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr 0.95fr 0.85fr 0.85fr;
+  gap: 8px;
+}
+
+.axp-dt-aurora-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.axp-dt-aurora-col > span {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4c6487;
+  padding-left: 2px;
+}
+
+@media (max-width: 640px) {
+  .axp-dt-aurora-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .axp-aurora-dd-portal {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    max-height: 64dvh;
+    border-radius: 22px;
+  }
+}
+</style>
+
+<link rel="stylesheet" href="/assets/axp-swal-aurora.css?v=20261213">
+<script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script defer src="/assets/axp-swal-aurora.js?v=20261213"></script>
+
+</head>
+<body>
+<main class="wrap">
+  <!-- HEADER & DEDICATED PAGE NAVIGATION -->
+  <header id="axpChatAdminHeader">
+    <div class="axp-admin-brand">
+      <div class="axp-admin-avatar-wrap">
+        <span class="axp-admin-svg-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 13a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2h-2v-6h4M4 12v6h4v-6H4Z"/>
+            <path d="M9 20h6M12 3v2"/>
+          </svg>
+        </span>
+        <span class="axp-admin-live-dot" aria-hidden="true"></span>
+      </div>
+      <div>
+        <div class="axp-brand-title-row">
+          <h1>Admin Control Center</h1>
+          <span class="axp-aurora-chip">Aurora Live</span>
+        </div>
+        <p id="axpHeaderSubtitle">Kelola percakapan pelanggan, penarikan saldo, gateway, dan pengguna.</p>
+      </div>
+    </div>
+
+    <nav class="axp-admin-nav-pills" role="tablist" aria-label="Halaman Admin">
+      <button type="button" class="axp-nav-tab is-active" role="tab" aria-selected="true" data-target-page="live-chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Live Chat</span>
+        <span class="axp-nav-dot" data-dot-for="live-chat" title="Ada pesan terbaru" aria-label="Ada pembaruan Live Chat" hidden></span>
+      </button>
+
+      <button type="button" class="axp-nav-tab" role="tab" aria-selected="false" data-target-page="penarikan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <path d="M2 10h20M16 14h2"/>
+        </svg>
+        <span>Penarikan</span>
+        <span class="axp-nav-dot" data-dot-for="penarikan" title="Ada permintaan penarikan terbaru" aria-label="Ada pembaruan Penarikan" hidden></span>
+      </button>
+
+      <button type="button" class="axp-nav-tab" role="tab" aria-selected="false" data-target-page="gateway">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>
+        </svg>
+        <span>Gateway</span>
+        <span class="axp-nav-dot" data-dot-for="gateway" title="Ada pembaruan gateway" aria-label="Ada pembaruan Gateway" hidden></span>
+      </button>
+
+      <button type="button" class="axp-nav-tab" role="tab" aria-selected="false" data-target-page="pengguna">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Pengguna</span>
+        <span class="axp-nav-dot" data-dot-for="pengguna" title="Ada data pengguna terbaru" aria-label="Ada pembaruan Pengguna" hidden></span>
+      </button>
+    </nav>
+  </header>
+
+  <div id="adminNotice" role="status" hidden></div>
+
+  <!-- HALAMAN 1: LIVE CHAT -->
+  <div class="axp-chat-workspace" id="axpChatWorkspace" data-page-section="live-chat" role="tabpanel">
+    <section class="panel axp-users-panel" aria-label="Daftar Pengguna">
+      <div class="axp-users-head">
+        <div>
+          <span class="axp-section-eyebrow">Live Support</span>
+          <h2>Daftar Pengguna</h2>
+        </div>
+        <span class="axp-user-count" id="axpUserCount" title="Jumlah pengguna">0</span>
+      </div>
+
+      <div class="axp-user-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="axpUserSearch" type="search" placeholder="Cari nama atau email pengguna…" autocomplete="off" aria-label="Cari pengguna">
+        <button id="axpUserSearchClear" type="button" aria-label="Hapus pencarian" hidden>×</button>
+      </div>
+
+      <div class="axp-users-scroll-wrap">
+        <div class="users" id="users" tabindex="0" aria-label="Daftar pengguna">
+          <p style="color:#5d7494;font-size:13px;margin:4px 0">Memuat pengguna…</p>
+        </div>
+        <div class="axp-users-scroll-controls" id="axpUsersScrollControls" aria-label="Kontrol scroll daftar pengguna" hidden>
+          <button type="button" id="axpUsersScrollUp" aria-label="Scroll pengguna ke atas" title="Scroll ke atas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+          </button>
+          <button type="button" id="axpUsersScrollDown" aria-label="Scroll pengguna ke bawah" title="Scroll ke bawah">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel axp-chat-pane" id="axpChatPane" aria-label="Ruang Percakapan">
+      <div class="axp-chat-pane-head">
+        <div class="axp-chat-title-group">
+          <button type="button" class="axp-mobile-users-jump" id="axpMobileUsersJump" title="Kembali ke daftar pengguna">↑ Pengguna</button>
+          <h2 id="chatTitle">Pilih pengguna</h2>
+        </div>
+        <span class="axp-chat-badge">24/7 Live</span>
+      </div>
+
+      <div class="conversation" id="messages">
+        <p class="empty-state">Pilih pengguna di daftar untuk mulai membalas percakapan.</p>
+      </div>
+
+      <div id="replyContext" hidden></div>
+      <div id="preview"></div>
+
+      <div class="compose">
+        <label title="Lampirkan gambar" aria-label="Lampirkan gambar">＋<input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+        <input id="reply" type="text" maxlength="4000" placeholder="Tulis balasan…">
+        <button id="send" type="button">Kirim</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- HALAMAN 2: PERMINTAAN PENARIKAN -->
+  <section class="panel" id="axpAdminWithdrawals" data-page-section="penarikan" role="tabpanel" hidden>
+    <div class="admin-panel-title">
+      <div>
+        <span class="axp-section-eyebrow">Settlement &amp; Payout</span>
+        <h2>Permintaan Penarikan</h2>
+      </div>
+      <button type="button" id="adminRefreshWithdrawals">Refresh Data</button>
+    </div>
+    <div id="adminWithdrawalsList">Memuat data…</div>
+  </section>
+
+  <!-- HALAMAN 3: PENGATURAN PEMBAYARAN GATEWAY -->
+  <section class="panel" id="axpAdminPanel" data-page-section="gateway" role="tabpanel" hidden>
+    <span class="axp-section-eyebrow">Konfigurasi Sistem</span>
+    <h2>Pengaturan Pembayaran Administrator</h2>
+    <p class="axp-panel-sub">Koneksi penyedia pembayaran disimpan pada akun administrator. Akun pengguna tidak perlu menghubungkan akun provider.</p>
+
+    <div id="gatewaySummary" class="admin-panel-grid">
+      <div class="admin-info-card">
+        <small>Status koneksi</small>
+        <b>Memuat…</b>
+      </div>
+    </div>
+
+    <div class="admin-panel-grid" style="margin-top:16px">
+      <div class="admin-info-card">
+        <label for="adminGatewayPhone">Nomor akun pembayaran</label>
+        <input id="adminGatewayPhone" type="tel" placeholder="08xxxxxxxxxx">
+        <button type="button" id="adminGatewayRequestOtp">Kirim OTP</button>
+      </div>
+      <div class="admin-info-card">
+        <label for="adminGatewayOtp">Kode OTP</label>
+        <input id="adminGatewayOtp" inputmode="numeric" maxlength="8" placeholder="Kode OTP">
+        <label for="adminGatewayQris" style="margin-top:13px">String QRIS statis</label>
+        <textarea id="adminGatewayQris" rows="3" placeholder="000201..."></textarea>
+        <button type="button" id="adminGatewayVerify">Verifikasi &amp; Simpan</button>
+      </div>
+    </div>
+    <div class="axp-admin-global-setting">
+      <div class="axp-admin-global-setting-copy">
+        <span class="axp-section-eyebrow">Pengaturan Sistem</span>
+        <h3>JUMLAH_TRANSAKSI_TAMBAHAN</h3>
+        <p>Mengatur jumlah riwayat mutasi terbaru yang diperiksa saat pencocokan pembayaran masuk. Nilai berlaku global untuk semua merchant.</p>
+      </div>
+      <div class="axp-admin-global-setting-control">
+        <label for="axpJumlahTransaksiTambahan">Jumlah transaksi tambahan</label>
+        <div class="axp-admin-global-setting-row">
+          <input id="axpJumlahTransaksiTambahan" class="axp-aurora-number" type="number" min="1" max="200" step="1" value="30" inputmode="numeric">
+          <button type="button" id="axpSaveJumlahTransaksiTambahan">Simpan</button>
+        </div>
+        <small id="axpJumlahTransaksiTambahanStatus" role="status">Memuat pengaturan…</small>
+      </div>
+    </div>
+    <p id="gatewayAdminMessage" class="admin-panel-message" role="status"></p>
+  </section>
+
+  <!-- HALAMAN 4: DATA PENGGUNA & TUJUAN PENGGUNAAN -->
+  <section class="panel" id="axpAdminUsers" data-page-section="pengguna" role="tabpanel" hidden>
+    <div class="admin-panel-title">
+      <div>
+        <span class="axp-section-eyebrow">Manajemen Akun</span>
+        <h2>Data Pengguna &amp; Tujuan Penggunaan</h2>
+      </div>
+      <button type="button" id="adminRefreshUsers">Refresh Data</button>
+    </div>
+    <div id="adminUsersList">Memuat data…</div>
+  </section>
+</main>
+
+<!-- MODALS: SQLITE USER CONTROL (EDIT, CREATE, DELETE) -->
+<div class="axp-uc-modal-backdrop" id="axpUserEditModal" hidden role="dialog" aria-modal="true" aria-labelledby="axpEditModalTitle">
+  <div class="axp-uc-modal">
+    <div class="axp-uc-modal-head">
+      <div>
+        <h3 id="axpEditModalTitle">Edit User SQLite</h3>
+        <p id="axpEditModalSubtitle">ID: AXP-00000000</p>
+      </div>
+      <button type="button" class="axp-uc-modal-close" data-close-uc-modal="axpUserEditModal" aria-label="Tutup">×</button>
+    </div>
+
+    <div class="axp-uc-modal-tabs" role="tablist">
+      <button type="button" class="axp-uc-modal-tab is-active" data-uc-tab="profile">1. Profil &amp; Status</button>
+      <button type="button" class="axp-uc-modal-tab" data-uc-tab="wallet">2. Saldo &amp; API</button>
+      <button type="button" class="axp-uc-modal-tab" data-uc-tab="raw">3. Raw SQLite JSON</button>
+    </div>
+
+    <div class="axp-uc-modal-body">
+      <!-- TAB 1: PROFIL & STATUS -->
+      <div data-uc-tab-pane="profile">
+        <div class="axp-uc-form-grid">
+          <div class="axp-uc-field">
+            <label for="ucEditId">ID SQLite (Primary Key)</label>
+            <input id="ucEditId" type="text" readonly>
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditRole">Role Akun</label>
+            <select id="ucEditRole" data-aurora-label="Pilih Role Akun">
+              <option value="user">user (Pengguna Reguler)</option>
+              <option value="admin">admin (Administrator)</option>
+            </select>
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditName">Nama Lengkap</label>
+            <input id="ucEditName" type="text" placeholder="Nama user">
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditEmail">Email</label>
+            <input id="ucEditEmail" type="email" placeholder="email@domain.com">
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditStatus">Status Moderasi</label>
+            <select id="ucEditStatus" data-aurora-label="Pilih Status Moderasi">
+              <option value="approved">approved (Aktif)</option>
+              <option value="pending">pending (Menunggu Review)</option>
+              <option value="suspended">suspended (Ditangguhkan)</option>
+            </select>
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditPassword">Reset Password Baru (Opsional)</label>
+            <input id="ucEditPassword" type="password" autocomplete="new-password" placeholder="Kosongkan jika tidak diubah">
+          </div>
+          <div class="axp-uc-field full">
+            <label for="ucEditSuspensionReason">Alasan Suspend / Catatan Moderasi</label>
+            <input id="ucEditSuspensionReason" type="text" placeholder="Diisi jika status suspended">
+          </div>
+          <div class="axp-uc-field full">
+            <label for="ucEditPurpose">Tujuan Penggunaan Layanan</label>
+            <textarea id="ucEditPurpose" rows="3" placeholder="Tujuan penggunaan akun..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SALDO & API -->
+      <div data-uc-tab-pane="wallet" hidden>
+        <div class="axp-uc-form-grid">
+          <div class="axp-uc-field">
+            <label>Saldo Aktif Saat Ini (SQLite Ledger)</label>
+            <input id="ucEditCurrentBalance" type="text" readonly>
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditTargetBalance">Atur Saldo Aktif Baru</label>
+            <input id="ucEditTargetBalance" type="text" inputmode="numeric" data-money-input placeholder="0">
+            <div class="axp-uc-quick-chips">
+              <button type="button" data-add-balance="10000">+10rb</button>
+              <button type="button" data-add-balance="50000">+50rb</button>
+              <button type="button" data-add-balance="100000">+100rb</button>
+              <button type="button" data-set-balance="0">Set 0</button>
+            </div>
+          </div>
+          <div class="axp-uc-field full">
+            <label for="ucEditAdditionalTransactions">Jumlah Catatan Riwayat Tambahan</label>
+            <input id="ucEditAdditionalTransactions" type="number" min="1" max="10000" step="1" inputmode="numeric" value="1" placeholder="1">
+            <div class="axp-uc-quick-chips">
+              <button type="button" data-set-extra-trx="1">1 Catatan</button>
+              <button type="button" data-set-extra-trx="10">10 Catatan</button>
+              <button type="button" data-set-extra-trx="25">25 Catatan</button>
+              <button type="button" data-set-extra-trx="50">50 Catatan</button>
+              <button type="button" data-set-extra-trx="100">100 Catatan</button>
+            </div>
+            <small class="axp-uc-help">Membagi perubahan saldo menjadi catatan ledger admin, bukan membuat invoice QRIS palsu. Jika saldo tidak berubah, tidak ada catatan Rp0 yang dibuat.</small>
+          </div>
+          <div class="axp-uc-field full">
+            <label>Tanggal &amp; Jam Dasar Riwayat (WIB)</label>
+            <input id="ucEditHistoryAt" type="hidden">
+            <div id="ucEditHistoryAtAuroraPicker"></div>
+            <small class="axp-uc-help">Waktu ini menjadi entri terbaru. Catatan lainnya dibuat mundur dengan interval 1 menit agar urut dan konsisten.</small>
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditFeePayer">Penanggung Biaya QRIS (Fee Payer)</label>
+            <select id="ucEditFeePayer" data-aurora-label="Penanggung Biaya QRIS">
+              <option value="merchant">merchant (Dipotong dari Merchant)</option>
+              <option value="customer">customer (Dibebankan ke Pembeli)</option>
+            </select>
+          </div>
+          <div class="axp-uc-field">
+            <label for="ucEditWebhookUrl">Webhook URL</label>
+            <input id="ucEditWebhookUrl" type="url" placeholder="https://...">
+          </div>
+          <div class="axp-uc-field full">
+            <label for="ucEditApiKey">API Key (`axp_live_...`)</label>
+            <div class="axp-uc-inline-input">
+              <input id="ucEditApiKey" type="text">
+              <button type="button" class="axp-uc-btn-soft" id="ucRegenApiKey">Regenerate</button>
+            </div>
+          </div>
+          <div class="axp-uc-field full">
+            <label for="ucEditWebhookSecret">Webhook Secret (`whsec_...`)</label>
+            <div class="axp-uc-inline-input">
+              <input id="ucEditWebhookSecret" type="text">
+              <button type="button" class="axp-uc-btn-soft" id="ucRegenWebhookSecret">Regenerate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: RAW SQLITE JSON -->
+      <div data-uc-tab-pane="raw" hidden>
+        <div class="axp-uc-field full">
+          <label for="ucEditRawJson">Dokumen JSON Langsung di Tabel `users` SQLite</label>
+          <textarea id="ucEditRawJson" class="axp-uc-json-editor" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="axp-uc-modal-foot">
+      <span class="axp-uc-modal-status" id="ucEditStatusText"></span>
+      <div class="axp-uc-modal-btns">
+        <button type="button" class="axp-uc-btn-soft" data-close-uc-modal="axpUserEditModal">Batal</button>
+        <button type="button" class="axp-uc-btn-primary" id="ucSaveEditBtn">Simpan Perubahan SQLite</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TAMBAH USER BARU KE SQLITE -->
+<div class="axp-uc-modal-backdrop" id="axpUserCreateModal" hidden role="dialog" aria-modal="true" aria-labelledby="axpCreateModalTitle">
+  <div class="axp-uc-modal is-compact">
+    <div class="axp-uc-modal-head">
+      <div>
+        <h3 id="axpCreateModalTitle">Tambah User Baru ke SQLite</h3>
+        <p>ID format AXP-XXXXXXXX akan dibuat otomatis.</p>
+      </div>
+      <button type="button" class="axp-uc-modal-close" data-close-uc-modal="axpUserCreateModal" aria-label="Tutup">×</button>
+    </div>
+    <div class="axp-uc-modal-body">
+      <div class="axp-uc-field">
+        <label for="ucCreateName">Nama Lengkap</label>
+        <input id="ucCreateName" type="text" placeholder="Contoh: Budi Santoso">
+      </div>
+      <div class="axp-uc-field">
+        <label for="ucCreateEmail">Email</label>
+        <input id="ucCreateEmail" type="email" placeholder="budi@example.com">
+      </div>
+      <div class="axp-uc-field">
+        <label for="ucCreatePassword">Password Awal (min. 6 karakter)</label>
+        <input id="ucCreatePassword" type="password" placeholder="Minimal 6 karakter">
+      </div>
+      <div class="axp-uc-form-grid">
+        <div class="axp-uc-field">
+          <label for="ucCreateRole">Role</label>
+          <select id="ucCreateRole" data-aurora-label="Pilih Role">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div class="axp-uc-field">
+          <label for="ucCreateStatus">Status Awal</label>
+          <select id="ucCreateStatus" data-aurora-label="Pilih Status Awal">
+            <option value="approved">approved (Langsung Aktif)</option>
+            <option value="pending">pending</option>
+          </select>
+        </div>
+      </div>
+      <div class="axp-uc-field">
+        <label for="ucCreatePurpose">Tujuan Penggunaan</label>
+        <textarea id="ucCreatePurpose" rows="2" placeholder="Pembayaran toko online / integrasi API..."></textarea>
+      </div>
+    </div>
+    <div class="axp-uc-modal-foot">
+      <span class="axp-uc-modal-status" id="ucCreateStatusText"></span>
+      <div class="axp-uc-modal-btns">
+        <button type="button" class="axp-uc-btn-soft" data-close-uc-modal="axpUserCreateModal">Batal</button>
+        <button type="button" class="axp-uc-btn-primary" id="ucConfirmCreateBtn">Buat User SQLite</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: KONFIRMASI HAPUS USER DARI SQLITE -->
+<div class="axp-uc-modal-backdrop" id="axpUserDeleteModal" hidden role="dialog" aria-modal="true" aria-labelledby="axpDeleteModalTitle">
+  <div class="axp-uc-modal is-compact">
+    <div class="axp-uc-modal-head">
+      <div>
+        <h3 id="axpDeleteModalTitle">Hapus User dari SQLite?</h3>
+        <p id="axpDeleteTargetInfo">Tindakan ini permanen dan tidak dapat dibatalkan.</p>
+      </div>
+      <button type="button" class="axp-uc-modal-close" data-close-uc-modal="axpUserDeleteModal" aria-label="Tutup">×</button>
+    </div>
+    <div class="axp-uc-modal-body">
+      <div class="admin-info-card" id="axpDeleteSummaryCard"></div>
+      <label class="axp-uc-check-row">
+        <input type="checkbox" id="ucDeleteCascadeCheck" checked>
+        <span>Hapus juga seluruh riwayat transaksi, penarikan, API logs, rate counters, dan sesi chat milik user ini dari database.</span>
+      </label>
+    </div>
+    <div class="axp-uc-modal-foot">
+      <span class="axp-uc-modal-status" id="ucDeleteStatusText"></span>
+      <div class="axp-uc-modal-btns">
+        <button type="button" class="axp-uc-btn-soft" data-close-uc-modal="axpUserDeleteModal">Batal</button>
+        <button type="button" class="axp-uc-btn-danger" id="ucConfirmDeleteBtn">Hapus Permanen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     CUSTOM SELECT AURORA GRADIENT & 5-PART DATE/TIME ENGINE
+     ========================================================= -->
+<script id="axp-aurora-custom-select-engine">
+(() => {
+  'use strict';
+
+  const MONTH_NAMES = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const getWibNowParts = () => {
+    const d = new Date(Date.now() + 7 * 60 * 60 * 1000);
+    return {
+      year: d.getUTCFullYear(),
+      month: d.getUTCMonth() + 1,
+      day: d.getUTCDate(),
+      hour: d.getUTCHours(),
+      minute: d.getUTCMinutes()
+    };
+  };
+
+  // Shared Aurora Portal & Backdrop
+  const backdrop = document.createElement('div');
+  backdrop.className = 'axp-aurora-dd-backdrop';
+  backdrop.hidden = true;
+
+  const portal = document.createElement('div');
+  portal.className = 'axp-aurora-dd-portal';
+  portal.hidden = true;
+  portal.setAttribute('role', 'listbox');
+
+  const portalHead = document.createElement('div');
+  portalHead.className = 'axp-aurora-dd-head';
+  portalHead.innerHTML = `
+    <span class="axp-aurora-dd-head-title"><i class="axp-aurora-dd-head-dot" aria-hidden="true"></i><span id="axpAuroraDdTitle">Pilih Opsi</span></span>
+    <button type="button" class="axp-aurora-dd-close" aria-label="Tutup pilihan">×</button>
+  `;
+
+  const portalList = document.createElement('div');
+  portalList.className = 'axp-aurora-dd-list';
+
+  portal.append(portalHead, portalList);
+  document.body.append(backdrop, portal);
+
+  const portalTitleEl = portalHead.querySelector('#axpAuroraDdTitle');
+  const portalCloseBtn = portalHead.querySelector('.axp-aurora-dd-close');
+
+  let activeInstance = null;
+
+  const closePortal = () => {
+    if (!activeInstance) return;
+    activeInstance.trigger.setAttribute('aria-expanded', 'false');
+    activeInstance = null;
+    portal.hidden = true;
+    backdrop.hidden = true;
+  };
+
+  backdrop.addEventListener('click', closePortal);
+  portalCloseBtn.addEventListener('click', closePortal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeInstance) {
+      e.stopPropagation();
+      const prevTrigger = activeInstance.trigger;
+      closePortal();
+      prevTrigger.focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (activeInstance) activeInstance.position();
+  }, { passive: true });
+
+  const instances = new WeakMap();
+
+  function enhanceSelect(select) {
+    if (!select || select.dataset.axpAuroraEnhanced === '1') return;
+    if (select.multiple || select.size > 1 || select.closest('.swal2-container')) return;
+
+    select.dataset.axpAuroraEnhanced = '1';
+
+    const shell = document.createElement('div');
+    shell.className = 'axp-aurora-dd-shell';
+    select.parentNode.insertBefore(shell, select);
+    shell.appendChild(select);
+    select.classList.add('axp-aurora-dd-native');
+    select.tabIndex = -1;
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'axp-aurora-dd-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'axp-aurora-dd-label';
+
+    const chevronSpan = document.createElement('span');
+    chevronSpan.className = 'axp-aurora-dd-chevron';
+    chevronSpan.setAttribute('aria-hidden', 'true');
+    chevronSpan.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+
+    trigger.append(labelSpan, chevronSpan);
+    shell.appendChild(trigger);
+
+    const getTitle = () => {
+      if (select.dataset.auroraLabel) return select.dataset.auroraLabel;
+      if (select.getAttribute('aria-label')) return select.getAttribute('aria-label');
+      if (select.id) {
+        const lbl = document.querySelector(`label[for="${CSS.escape(select.id)}"]`);
+        if (lbl) return lbl.textContent.trim();
+      }
+      return 'Pilih Opsi';
+    };
+
+    const syncLabel = () => {
+      const opt = select.selectedOptions[0] || select.options[0];
+      labelSpan.textContent = opt ? opt.textContent.trim() : 'Pilih…';
+      trigger.disabled = Boolean(select.disabled);
+    };
+
+    const position = () => {
+      if (window.innerWidth <= 640) {
+        portal.style.left = '';
+        portal.style.right = '';
+        portal.style.top = '';
+        portal.style.bottom = '';
+        portal.style.width = '';
+        return;
+      }
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.max(rect.width, 190);
+      const maxLeft = window.innerWidth - width - 12;
+      const left = Math.max(12, Math.min(rect.left, maxLeft));
+      portal.style.width = `${width}px`;
+      portal.style.left = `${left}px`;
+      portal.style.right = 'auto';
+
+      const spaceBelow = window.innerHeight - rect.bottom - 14;
+      const spaceAbove = rect.top - 14;
+      if (spaceBelow >= 210 || spaceBelow >= spaceAbove) {
+        portal.style.top = `${Math.min(window.innerHeight - 120, rect.bottom + 6)}px`;
+        portal.style.bottom = 'auto';
+      } else {
+        portal.style.bottom = `${window.innerHeight - rect.top + 6}px`;
+        portal.style.top = 'auto';
+      }
+    };
+
+    const open = () => {
+      if (select.disabled) return;
+      if (activeInstance && activeInstance.select === select) {
+        closePortal();
+        return;
+      }
+      closePortal();
+      activeInstance = instance;
+      trigger.setAttribute('aria-expanded', 'true');
+      portalTitleEl.textContent = getTitle();
+      portalList.replaceChildren();
+
+      let selectedBtn = null;
+      Array.from(select.options).forEach((opt, idx) => {
+        if (opt.hidden) return;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'axp-aurora-dd-option';
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', opt.selected ? 'true' : 'false');
+        item.disabled = Boolean(opt.disabled);
+
+        const txt = document.createElement('span');
+        txt.textContent = opt.textContent.trim();
+        item.appendChild(txt);
+
+        if (opt.selected) {
+          const check = document.createElement('span');
+          check.className = 'axp-aurora-dd-check';
+          check.textContent = '✓';
+          item.appendChild(check);
+          selectedBtn = item;
+        }
+
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          select.selectedIndex = idx;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          syncLabel();
+          closePortal();
+        });
+
+        portalList.appendChild(item);
+      });
+
+      backdrop.hidden = false;
+      portal.hidden = false;
+      position();
+
+      if (selectedBtn) {
+        requestAnimationFrame(() => {
+          selectedBtn.scrollIntoView({ block: 'center' });
+        });
+      }
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      open();
+    });
+
+    select.addEventListener('change', syncLabel);
+    new MutationObserver(syncLabel).observe(select, { childList: true, subtree: true, attributes: true });
+
+    const instance = { select, trigger, syncLabel, position };
+    instances.set(select, instance);
+    syncLabel();
+  }
+
+  // Intercept programmatic `select.value = ...` so custom trigger label always stays in sync
+  const nativeSelectValDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  if (nativeSelectValDesc && nativeSelectValDesc.set) {
+    Object.defineProperty(HTMLSelectElement.prototype, 'value', {
+      configurable: true,
+      get() {
+        return nativeSelectValDesc.get.call(this);
+      },
+      set(val) {
+        nativeSelectValDesc.set.call(this, val);
+        const inst = instances.get(this);
+        if (inst) inst.syncLabel();
+      }
+    });
+  }
+
+  // =========================================================
+  // 5-PART AURORA DATE & TIME PICKER (TANGGAL, BULAN, TAHUN, JAM, MENIT)
+  // =========================================================
+  function initAuroraDateTimePicker() {
+    const hiddenInput = document.getElementById('ucEditHistoryAt');
+    const host = document.getElementById('ucEditHistoryAtAuroraPicker');
+    if (!hiddenInput || !host || host.dataset.axpDtInit === '1') return;
+    host.dataset.axpDtInit = '1';
+
+    const card = document.createElement('div');
+    card.className = 'axp-dt-aurora-card';
+
+    const topbar = document.createElement('div');
+    topbar.className = 'axp-dt-aurora-topbar';
+
+    const previewBadge = document.createElement('span');
+    previewBadge.className = 'axp-dt-aurora-preview';
+
+    const nowBtn = document.createElement('button');
+    nowBtn.type = 'button';
+    nowBtn.className = 'axp-dt-aurora-now-btn';
+    nowBtn.textContent = 'Waktu Sekarang (WIB)';
+
+    topbar.append(previewBadge, nowBtn);
+
+    const grid = document.createElement('div');
+    grid.className = 'axp-dt-aurora-grid';
+
+    const makeCol = (caption, labelTitle) => {
+      const col = document.createElement('div');
+      col.className = 'axp-dt-aurora-col';
+      const cap = document.createElement('span');
+      cap.textContent = caption;
+      const sel = document.createElement('select');
+      sel.dataset.auroraLabel = labelTitle;
+      col.append(cap, sel);
+      grid.appendChild(col);
+      return sel;
+    };
+
+    const daySel = makeCol('Tanggal', 'Pilih Tanggal');
+    const monthSel = makeCol('Bulan', 'Pilih Bulan');
+    const yearSel = makeCol('Tahun', 'Pilih Tahun');
+    const hourSel = makeCol('Jam', 'Pilih Jam (WIB)');
+    const minSel = makeCol('Menit', 'Pilih Menit');
+
+    // Populate Months
+    MONTH_NAMES.forEach((name, idx) => {
+      const opt = document.createElement('option');
+      opt.value = pad2(idx + 1);
+      opt.textContent = name;
+      monthSel.appendChild(opt);
+    });
+
+    // Populate Years
+    const baseYear = getWibNowParts().year;
+    for (let y = baseYear - 5; y <= baseYear + 5; y += 1) {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      yearSel.appendChild(opt);
+    }
+
+    // Populate Hours (00..23)
+    for (let h = 0; h < 24; h += 1) {
+      const opt = document.createElement('option');
+      opt.value = pad2(h);
+      opt.textContent = pad2(h);
+      hourSel.appendChild(opt);
+    }
+
+    // Populate Minutes (00..59)
+    for (let m = 0; m < 60; m += 1) {
+      const opt = document.createElement('option');
+      opt.value = pad2(m);
+      opt.textContent = pad2(m);
+      minSel.appendChild(opt);
+    }
+
+    const rebuildDays = (yearNum, monthNum, keepDay) => {
+      const maxDays = new Date(yearNum, monthNum, 0).getDate() || 31;
+      const targetDay = Math.min(Math.max(1, keepDay), maxDays);
+      daySel.replaceChildren();
+      for (let d = 1; d <= maxDays; d += 1) {
+        const opt = document.createElement('option');
+        opt.value = pad2(d);
+        opt.textContent = pad2(d);
+        if (d === targetDay) opt.selected = true;
+        daySel.appendChild(opt);
+      }
+      const inst = instances.get(daySel);
+      if (inst) inst.syncLabel();
+    };
+
+    let syncingFromInput = false;
+
+    const updatePreviewAndHidden = () => {
+      const y = yearSel.value || String(baseYear);
+      const mo = monthSel.value || '01';
+      const d = daySel.value || '01';
+      const h = hourSel.value || '00';
+      const mi = minSel.value || '00';
+
+      const monthIdx = Math.max(0, Math.min(11, parseInt(mo, 10) - 1));
+      previewBadge.textContent = `${d} ${MONTH_NAMES[monthIdx]} ${y} · ${h}:${mi} WIB`;
+
+      if (!syncingFromInput) {
+        const formatted = `${y}-${mo}-${d}T${h}:${mi}`;
+        nativeInputValDesc.set.call(hiddenInput, formatted);
+        hiddenInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    };
+
+    const syncFromString = (isoLocal) => {
+      syncingFromInput = true;
+      const now = getWibNowParts();
+      const match = String(isoLocal || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      const y = match ? parseInt(match[1], 10) : now.year;
+      const mo = match ? parseInt(match[2], 10) : now.month;
+      const d = match ? parseInt(match[3], 10) : now.day;
+      const h = match ? parseInt(match[4], 10) : now.hour;
+      const mi = match ? parseInt(match[5], 10) : now.minute;
+
+      if (!Array.from(yearSel.options).some((o) => o.value === String(y))) {
+        const extraOpt = document.createElement('option');
+        extraOpt.value = String(y);
+        extraOpt.textContent = String(y);
+        yearSel.appendChild(extraOpt);
+      }
+
+      yearSel.value = String(y);
+      monthSel.value = pad2(mo);
+      rebuildDays(y, mo, d);
+      hourSel.value = pad2(h);
+      minSel.value = pad2(mi);
+      updatePreviewAndHidden();
+      syncingFromInput = false;
+    };
+
+    [daySel, monthSel, yearSel, hourSel, minSel].forEach((sel) => {
+      sel.addEventListener('change', () => {
+        if (sel === monthSel || sel === yearSel) {
+          rebuildDays(parseInt(yearSel.value, 10), parseInt(monthSel.value, 10), parseInt(daySel.value || '1', 10));
+        }
+        updatePreviewAndHidden();
+      });
+    });
+
+    nowBtn.addEventListener('click', () => {
+      const now = getWibNowParts();
+      const val = `${now.year}-${pad2(now.month)}-${pad2(now.day)}T${pad2(now.hour)}:${pad2(now.minute)}`;
+      hiddenInput.value = val;
+    });
+
+    // Intercept `hiddenInput.value = ...` so openEditModal auto-updates all 5 custom selects
+    const nativeInputValDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    Object.defineProperty(hiddenInput, 'value', {
+      configurable: true,
+      get() {
+        return nativeInputValDesc.get.call(this);
+      },
+      set(val) {
+        nativeInputValDesc.set.call(this, val);
+        syncFromString(val);
+      }
+    });
+
+    card.append(topbar, grid);
+    host.appendChild(card);
+
+    [daySel, monthSel, yearSel, hourSel, minSel].forEach(enhanceSelect);
+    syncFromString(hiddenInput.value);
+  }
+
+  // Enhance all existing & future <select> elements across the page
+  const scanAllSelects = (root = document) => {
+    root.querySelectorAll?.('select').forEach(enhanceSelect);
+  };
+
+  initAuroraDateTimePicker();
+  scanAllSelects(document);
+
+  new MutationObserver((records) => {
+    records.forEach((rec) => {
+      rec.addedNodes.forEach((node) => {
+        if (node.nodeType !== 1) return;
+        if (node.matches?.('select')) enhanceSelect(node);
+        scanAllSelects(node);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<script id="axp-admin-spa-router-and-dots">
+(() => {
+  'use strict';
+
+  const PAGES = ['live-chat', 'penarikan', 'gateway', 'pengguna'];
+  const LEGACY_HASH_MAP = {
+    '#axpChatWorkspace': 'live-chat',
+    '#live-chat': 'live-chat',
+    '#axpAdminWithdrawals': 'penarikan',
+    '#penarikan': 'penarikan',
+    '#axpAdminPanel': 'gateway',
+    '#gateway': 'gateway',
+    '#axpAdminUsers': 'pengguna',
+    '#pengguna': 'pengguna'
+  };
+  const PAGE_SUBTITLES = {
+    'live-chat': 'Balas pesan pelanggan secara real-time dengan dukungan lampiran gambar.',
+    'penarikan': 'Tinjau, setujui, atau tolak permintaan penarikan saldo pengguna.',
+    'gateway': 'Kelola koneksi provider pembayaran, verifikasi OTP, dan QRIS statis.',
+    'pengguna': 'Verifikasi pendaftaran akun baru serta tinjau tujuan penggunaan layanan.'
+  };
+
+  const tabButtons = Array.from(document.querySelectorAll('.axp-nav-tab[data-target-page]'));
+  const pageSections = Array.from(document.querySelectorAll('[data-page-section]'));
+  const subtitleEl = document.getElementById('axpHeaderSubtitle');
+
+  const STORAGE_SEEN_PREFIX = 'axp:admin:seen:v1:';
+  const STORAGE_ACTIVE_PAGE = 'axp:admin:activePage:v1';
+
+  const latestSignatures = {
+    'live-chat': '',
+    'penarikan': '',
+    'gateway': '',
+    'pengguna': ''
+  };
+
+  const getSeenSignature = (page) => {
+    try {
+      return localStorage.getItem(STORAGE_SEEN_PREFIX + page) || '';
+    } catch {
+      return '';
+    }
+  };
+
+  const setSeenSignature = (page, sig) => {
+    if (!sig) return;
+    try {
+      localStorage.setItem(STORAGE_SEEN_PREFIX + page, sig);
+    } catch {}
+  };
+
+  const setDotVisible = (page, visible) => {
+    const dot = document.querySelector(`.axp-nav-dot[data-dot-for="${page}"]`);
+    if (dot) dot.hidden = !visible;
+  };
+
+  let activePage = 'live-chat';
+
+  const resolveInitialPage = () => {
+    const hash = (window.location.hash || '').trim();
+    if (LEGACY_HASH_MAP[hash]) return LEGACY_HASH_MAP[hash];
+    try {
+      const saved = sessionStorage.getItem(STORAGE_ACTIVE_PAGE);
+      if (saved && PAGES.includes(saved)) return saved;
+    } catch {}
+    return 'live-chat';
+  };
+
+  const switchPage = (targetPage, options = {}) => {
+    const page = PAGES.includes(targetPage) ? targetPage : 'live-chat';
+    activePage = page;
+
+    tabButtons.forEach((btn) => {
+      const isMatch = btn.dataset.targetPage === page;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    pageSections.forEach((sec) => {
+      const isMatch = sec.dataset.pageSection === page;
+      sec.hidden = !isMatch;
+    });
+
+    if (subtitleEl && PAGE_SUBTITLES[page]) {
+      subtitleEl.textContent = PAGE_SUBTITLES[page];
+    }
+
+    if (latestSignatures[page]) {
+      setSeenSignature(page, latestSignatures[page]);
+    }
+    setDotVisible(page, false);
+
+    try {
+      sessionStorage.setItem(STORAGE_ACTIVE_PAGE, page);
+    } catch {}
+
+    if (options.updateHash !== false) {
+      const nextHash = '#' + page;
+      if (window.location.hash !== nextHash) {
+        try {
+          history.replaceState(null, '', nextHash);
+        } catch {
+          window.location.hash = nextHash;
+        }
+      }
+    }
+
+    if (options.scrollTop !== false) {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  };
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchPage(btn.dataset.targetPage, { updateHash: true, scrollTop: true });
+    });
+  });
+
+  window.addEventListener('hashchange', () => {
+    const mapped = LEGACY_HASH_MAP[(window.location.hash || '').trim()];
+    if (mapped && mapped !== activePage) {
+      switchPage(mapped, { updateHash: false, scrollTop: true });
+    }
+  });
+
+  const isTransientLoading = (text) => {
+    const clean = (text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return !clean || clean === 'memuat…' || clean === 'memuat data…' || clean === 'memuat pengguna…';
+  };
+
+  const evaluatePageState = (page, signature, hasActionableBadge) => {
+    if (!signature) return;
+    latestSignatures[page] = signature;
+
+    const seen = getSeenSignature(page);
+    if (activePage === page) {
+      setSeenSignature(page, signature);
+      setDotVisible(page, false);
+      return;
+    }
+
+    const hasChanged = seen !== signature;
+    if (hasChanged && (seen !== '' || hasActionableBadge)) {
+      setDotVisible(page, true);
+    } else if (!seen) {
+      setSeenSignature(page, signature);
+    }
+  };
+
+  const usersHost = document.getElementById('users');
+  const messagesHost = document.getElementById('messages');
+  const checkLiveChatUpdates = () => {
+    if (!usersHost) return;
+    const raw = usersHost.textContent || '';
+    if (isTransientLoading(raw)) return;
+
+    const cards = Array.from(usersHost.querySelectorAll('.user'));
+    let unreadTotal = 0;
+    const parts = cards.map((card) => {
+      const badge = card.querySelector('.unread');
+      const num = badge ? (parseInt((badge.textContent || '').replace(/\D+/g, ''), 10) || 1) : 0;
+      unreadTotal += num;
+      return (card.textContent || '').replace(/\s+/g, ' ').trim();
+    });
+
+    const lastBubble = messagesHost ? messagesHost.querySelector('.bubble:last-of-type') : null;
+    const lastBubbleSig = lastBubble ? (lastBubble.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+    const sig = `u:${cards.length}|unread:${unreadTotal}|list:${parts.join('||')}|last:${lastBubbleSig}`;
+
+    if (activePage !== 'live-chat' && unreadTotal > 0) {
+      latestSignatures['live-chat'] = sig;
+      setDotVisible('live-chat', true);
+      return;
+    }
+
+    evaluatePageState('live-chat', sig, unreadTotal > 0);
+  };
+
+  const withdrawalsHost = document.getElementById('adminWithdrawalsList');
+  const checkWithdrawalsUpdates = () => {
+    if (!withdrawalsHost) return;
+    const clean = (withdrawalsHost.textContent || '').replace(/\s+/g, ' ').trim();
+    if (isTransientLoading(clean)) return;
+
+    const hasPending = /pending|menunggu|proses|approve|setujui/i.test(clean) && !/tidak ada|belum ada|kosong/i.test(clean);
+    const sig = `wd:${clean}`;
+    evaluatePageState('penarikan', sig, hasPending);
+  };
+
+  const gatewaySummaryHost = document.getElementById('gatewaySummary');
+  const gatewayMsgHost = document.getElementById('gatewayAdminMessage');
+  const checkGatewayUpdates = () => {
+    if (!gatewaySummaryHost) return;
+    const sumText = (gatewaySummaryHost.textContent || '').replace(/\s+/g, ' ').trim();
+    const msgText = gatewayMsgHost ? (gatewayMsgHost.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    if (isTransientLoading(sumText) && !msgText) return;
+
+    const sig = `gw:${sumText}|msg:${msgText}`;
+    const hasAlert = Boolean(msgText) || /terputus|disconnect|expired|gagal|perlu/i.test(sumText);
+    evaluatePageState('gateway', sig, hasAlert);
+  };
+
+  const adminUsersHost = document.getElementById('adminUsersList');
+  const checkUsersListUpdates = () => {
+    if (!adminUsersHost) return;
+    const clean = (adminUsersHost.textContent || '').replace(/\s+/g, ' ').trim();
+    if (isTransientLoading(clean)) return;
+
+    const hasPendingUser = Boolean(adminUsersHost.querySelector('.admin-review-status.pending')) ||
+      (/pending|menunggu/i.test(clean) && !/tidak ada|belum ada/i.test(clean));
+    const sig = `usr:${clean}`;
+    evaluatePageState('pengguna', sig, hasPendingUser);
+  };
+
+  const observeTarget = (el, handler) => {
+    if (!el) return;
+    const mo = new MutationObserver(() => handler());
+    mo.observe(el, { childList: true, subtree: true, characterData: true });
+  };
+
+  observeTarget(usersHost, checkLiveChatUpdates);
+  observeTarget(messagesHost, checkLiveChatUpdates);
+  observeTarget(withdrawalsHost, checkWithdrawalsUpdates);
+  observeTarget(gatewaySummaryHost, checkGatewayUpdates);
+  observeTarget(gatewayMsgHost, checkGatewayUpdates);
+  observeTarget(adminUsersHost, checkUsersListUpdates);
+
+  setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    if (activePage !== 'penarikan') {
+      document.getElementById('adminRefreshWithdrawals')?.click();
+    }
+    if (activePage !== 'pengguna') {
+      document.getElementById('adminRefreshUsers')?.click();
+    }
+  }, 25000);
+
+  switchPage(resolveInitialPage(), { updateHash: false, scrollTop: false });
+})();
+</script>
+
+<script id="axp-admin-ui-enhancer">
+(() => {
+  'use strict';
+  const usersHost = document.getElementById('users');
+  const searchInput = document.getElementById('axpUserSearch');
+  const clearBtn = document.getElementById('axpUserSearchClear');
+  const countBadge = document.getElementById('axpUserCount');
+  const chatPane = document.getElementById('axpChatPane');
+  const replyInput = document.getElementById('reply');
+  const scrollWrap = document.querySelector('.axp-users-scroll-wrap');
+  const scrollControls = document.getElementById('axpUsersScrollControls');
+  const scrollUp = document.getElementById('axpUsersScrollUp');
+  const scrollDown = document.getElementById('axpUsersScrollDown');
+  const mobileUsersJump = document.getElementById('axpMobileUsersJump');
+
+  if (!usersHost) return;
+
+  const updateUserScrollControls = () => {
+    if (!scrollControls) return;
+    const maxScroll = Math.max(0, usersHost.scrollHeight - usersHost.clientHeight);
+    const canScroll = maxScroll > 8;
+    scrollControls.hidden = !canScroll;
+    scrollWrap?.classList.toggle('has-scroll', canScroll);
+    if (scrollUp) scrollUp.disabled = !canScroll || usersHost.scrollTop <= 3;
+    if (scrollDown) scrollDown.disabled = !canScroll || usersHost.scrollTop >= maxScroll - 3;
+  };
+
+  const scrollUsers = (direction) => {
+    const distance = Math.max(150, Math.round(usersHost.clientHeight * 0.72));
+    usersHost.scrollBy({
+      top: direction * distance,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+  };
+
+  scrollUp?.addEventListener('click', () => scrollUsers(-1));
+  scrollDown?.addEventListener('click', () => scrollUsers(1));
+  usersHost.addEventListener('scroll', updateUserScrollControls, { passive: true });
+  window.addEventListener('resize', updateUserScrollControls, { passive: true });
+
+  mobileUsersJump?.addEventListener('click', () => {
+    const usersPanel = document.querySelector('.axp-users-panel');
+    usersPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const applyFilter = () => {
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    if (clearBtn) clearBtn.hidden = !query;
+
+    const cards = Array.from(usersHost.querySelectorAll('.user'));
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const text = (card.textContent || '').toLowerCase();
+      const match = !query || text.includes(query);
+      card.style.display = match ? '' : 'none';
+      if (match) visible += 1;
+    });
+
+    if (countBadge) {
+      countBadge.textContent = query ? `${visible}/${cards.length}` : String(cards.length);
+    }
+
+    let emptyFilterEl = usersHost.querySelector('.axp-user-filter-empty');
+    if (cards.length > 0 && visible === 0) {
+      if (!emptyFilterEl) {
+        emptyFilterEl = document.createElement('p');
+        emptyFilterEl.className = 'axp-user-filter-empty';
+        emptyFilterEl.style.cssText = 'color:#5d7494;font-size:12.5px;font-weight:600;margin:8px 4px;';
+        usersHost.appendChild(emptyFilterEl);
+      }
+      emptyFilterEl.textContent = 'Tidak ada pengguna yang cocok dengan pencarian.';
+    } else if (emptyFilterEl) {
+      emptyFilterEl.remove();
+    }
+  };
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+  }
+  if (clearBtn && searchInput) {
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilter();
+      searchInput.focus();
+    });
+  }
+
+  const observer = new MutationObserver(() => {
+    applyFilter();
+    requestAnimationFrame(updateUserScrollControls);
+  });
+  observer.observe(usersHost, { childList: true, subtree: false });
+
+  if (window.ResizeObserver) {
+    const resizeObserver = new ResizeObserver(updateUserScrollControls);
+    resizeObserver.observe(usersHost);
+  }
+
+  usersHost.addEventListener('click', (event) => {
+    const card = event.target.closest('.user');
+    if (!card) return;
+
+    if (window.innerWidth <= 960 && chatPane) {
+      requestAnimationFrame(() => {
+        chatPane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    } else if (replyInput && window.innerWidth > 960) {
+      setTimeout(() => replyInput.focus({ preventScroll: true }), 60);
+    }
+  });
+
+  applyFilter();
+  requestAnimationFrame(updateUserScrollControls);
+})();
+</script>
+<script src="/assets/axp-money-input.js?v=20261213-money1" defer></script>
+<script src="/assets/axp-admin-panel.js?v=20261213-adminfix2" defer></script>
+<script src="/assets/axp-admin-chat.js?v=20261213-replyfix4" defer></script>
+
+<script id="axp-sqlite-user-control-script" defer>
+(() => {
+  'use strict';
+
+  const usersSection = document.getElementById('axpAdminUsers');
+  const usersListHost = document.getElementById('adminUsersList');
+  const refreshBtn = document.getElementById('adminRefreshUsers');
+  if (!usersSection || !usersListHost) return;
+
+  const titleBar = usersSection.querySelector('.admin-panel-title');
+  if (titleBar && refreshBtn && !document.getElementById('axpOpenCreateUserBtn')) {
+    const actionWrap = document.createElement('div');
+    actionWrap.className = 'axp-uc-header-actions';
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.id = 'axpOpenCreateUserBtn';
+    addBtn.className = 'axp-uc-btn-primary';
+    addBtn.textContent = '+ Tambah User';
+    refreshBtn.parentNode.insertBefore(actionWrap, refreshBtn);
+    actionWrap.appendChild(addBtn);
+    actionWrap.appendChild(refreshBtn);
+  }
+
+  const state = {
+    users: [],
+    search: '',
+    filterStatus: 'all',
+    sortBy: 'newest',
+    viewMode: 'cards',
+    editingUser: null,
+    activeEditTab: 'profile',
+    deletingUser: null,
+    isRendering: false,
+    loading: false
+  };
+
+  const esc = (val) => String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const formatIDR = (num) => {
+    const n = Math.round(Number(num || 0));
+    return 'Rp ' + n.toLocaleString('id-ID');
+  };
+
+  const formatDate = (iso) => {
+    if (!iso) return '-';
+    try {
+      return new Date(iso).toLocaleString('id-ID', {
+        timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }) + ' WIB';
+    } catch {
+      return String(iso);
+    }
+  };
+
+  const randomHex = (bytes) => {
+    const arr = new Uint8Array(bytes);
+    crypto.getRandomValues(arr);
+    return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  const openModal = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = false;
+  };
+
+  const closeModal = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+  };
+
+  document.querySelectorAll('[data-close-uc-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeUcModal));
+  });
+
+  document.querySelectorAll('.axp-uc-modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.hidden = true;
+    });
+  });
+
+  async function loadSqliteUsers(silent = false) {
+    if (state.loading) return;
+    state.loading = true;
+    if (!silent && state.users.length === 0) {
+      state.isRendering = true;
+      usersListHost.innerHTML = '<p style="color:#5d7494;font-size:13px;font-weight:600">Memuat seluruh data user dari SQLite…</p>';
+      state.isRendering = false;
+    }
+    try {
+      const res = await fetch('/api/admin/users?full=1', { cache: 'no-store', credentials: 'same-origin' });
+      const data = await res.json();
+      if (!res.ok || !data.status) {
+        throw new Error(data.message || 'Gagal memuat data user SQLite.');
+      }
+      state.users = Array.isArray(data.users) ? data.users : [];
+      renderUsersControl();
+    } catch (err) {
+      state.isRendering = true;
+      usersListHost.innerHTML = `<div class="admin-users-review-note" style="border-color:rgba(244,63,94,0.35);background:#fff1f2;color:#9f1239">${esc(err.message)}</div>`;
+      state.isRendering = false;
+    } finally {
+      state.loading = false;
+    }
+  }
+
+  function getFilteredUsers() {
+    const q = state.search.trim().toLowerCase();
+    const list = state.users.filter((u) => {
+      const status = String(u.moderationStatus || 'approved').toLowerCase();
+      const role = String(u.role || 'user').toLowerCase();
+      if (state.filterStatus === 'admin' && role !== 'admin') return false;
+      if (['approved', 'pending', 'suspended'].includes(state.filterStatus) && status !== state.filterStatus) return false;
+      if (!q) return true;
+      const hay = [
+        u.id, u.userId, u.name, u.email, u.role, status, u.purpose, u.apiKey
+      ].map((x) => String(x || '').toLowerCase()).join(' ');
+      return hay.includes(q);
+    });
+
+    list.sort((a, b) => {
+      if (state.sortBy === 'balance') {
+        return Number(b.availableBalance || 0) - Number(a.availableBalance || 0);
+      }
+      if (state.sortBy === 'name') {
+        return String(a.name || '').localeCompare(String(b.name || ''), 'id');
+      }
+      return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+    });
+
+    return list;
+  }
+
+  function renderUsersControl() {
+    const total = state.users.length;
+    const approvedCount = state.users.filter((u) => (u.moderationStatus || 'approved') === 'approved').length;
+    const pendingCount = state.users.filter((u) => u.moderationStatus === 'pending').length;
+    const suspendedCount = state.users.filter((u) => u.moderationStatus === 'suspended').length;
+    const totalBalance = state.users.reduce((sum, u) => sum + Math.max(0, Number(u.availableBalance || 0)), 0);
+
+    const filtered = getFilteredUsers();
+
+    const kpiHtml = `
+      <div class="axp-uc-kpi-grid">
+        <div class="axp-uc-kpi"><span>Total User SQLite</span><strong>${total}</strong></div>
+        <div class="axp-uc-kpi"><span>Aktif (Approved)</span><strong style="color:#059669">${approvedCount}</strong></div>
+        <div class="axp-uc-kpi"><span>Pending Review</span><strong style="color:#d97706">${pendingCount}</strong></div>
+        <div class="axp-uc-kpi"><span>Suspended</span><strong style="color:#e11d48">${suspendedCount}</strong></div>
+        <div class="axp-uc-kpi"><span>Total Saldo User</span><strong style="color:#1d4ed8">${formatIDR(totalBalance)}</strong></div>
+      </div>
+    `;
+
+    const toolbarHtml = `
+      <div class="axp-uc-toolbar">
+        <div class="axp-uc-toolbar-row">
+          <div class="axp-uc-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="axpUcSearchInput" type="search" value="${esc(state.search)}" placeholder="Cari ID AXP-..., nama, email, atau tujuan...">
+          </div>
+          <div class="axp-uc-controls-right">
+            <select id="axpUcSortSelect" data-aurora-label="Urutkan Daftar User" aria-label="Urutkan user">
+              <option value="newest" ${state.sortBy === 'newest' ? 'selected' : ''}>Urut: Terbaru</option>
+              <option value="balance" ${state.sortBy === 'balance' ? 'selected' : ''}>Urut: Saldo Tertinggi</option>
+              <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Urut: Nama (A-Z)</option>
+            </select>
+            <div class="axp-uc-view-toggle" role="group" aria-label="Mode tampilan">
+              <button type="button" data-uc-view="cards" class="${state.viewMode === 'cards' ? 'is-active' : ''}">Kartu</button>
+              <button type="button" data-uc-view="table" class="${state.viewMode === 'table' ? 'is-active' : ''}">Tabel SQLite</button>
+            </div>
+          </div>
+        </div>
+        <div class="axp-uc-toolbar-row">
+          <div class="axp-uc-filter-pills">
+            <button type="button" class="axp-uc-pill ${state.filterStatus === 'all' ? 'is-active' : ''}" data-uc-filter="all">Semua (${total})</button>
+            <button type="button" class="axp-uc-pill ${state.filterStatus === 'approved' ? 'is-active' : ''}" data-uc-filter="approved">Approved (${approvedCount})</button>
+            <button type="button" class="axp-uc-pill ${state.filterStatus === 'pending' ? 'is-active' : ''}" data-uc-filter="pending">Pending (${pendingCount})</button>
+            <button type="button" class="axp-uc-pill ${state.filterStatus === 'suspended' ? 'is-active' : ''}" data-uc-filter="suspended">Suspended (${suspendedCount})</button>
+            <button type="button" class="axp-uc-pill ${state.filterStatus === 'admin' ? 'is-active' : ''}" data-uc-filter="admin">Admin</button>
+          </div>
+          <small style="color:#5d7494;font-weight:700">Menampilkan ${filtered.length} dari ${total} user</small>
+        </div>
+      </div>
+    `;
+
+    let bodyHtml = '';
+    if (filtered.length === 0) {
+      bodyHtml = `<div class="admin-users-review-note">Tidak ada user di SQLite yang cocok dengan filter saat ini.</div>`;
+    } else if (state.viewMode === 'table') {
+      const rows = filtered.map((u) => {
+        const uid = esc(u.userId || u.id);
+        const rawId = esc(u.id);
+        const st = String(u.moderationStatus || 'approved').toLowerCase();
+        const role = String(u.role || 'user').toLowerCase();
+        return `
+          <tr>
+            <td data-label="User &amp; ID">
+              <strong>${esc(u.name || '(Tanpa Nama)')}</strong><br>
+              <small style="color:#5d7494">${esc(u.email || '-')}</small><br>
+              <code>${uid}</code>
+            </td>
+            <td data-label="Role &amp; Status">
+              <span class="axp-uc-role-badge ${role === 'admin' ? 'admin' : ''}">${esc(role)}</span>
+              <div style="margin-top:5px"><span class="admin-review-status ${esc(st)}">${esc(st.toUpperCase())}</span></div>
+            </td>
+            <td data-label="Saldo Ledger">
+              <strong>${formatIDR(u.availableBalance)}</strong><br>
+              <small style="color:#5d7494">Masuk: ${formatIDR(u.totalIncome)} · ${Number(u.paidTransactions || 0).toLocaleString('id-ID')} Trx</small>
+            </td>
+            <td data-label="Pengaturan Biaya">
+              <strong>Penanggung Biaya QRIS</strong><br>
+              <small style="color:#5d7494">${esc(u.feePayer || 'merchant') === 'customer' ? 'Pembeli' : 'Merchant'}</small>
+            </td>
+            <td class="admin-purpose" data-label="Tujuan Penggunaan">${esc(u.purpose || '-')}</td>
+            <td data-label="Kontrol SQLite">
+              <button type="button" class="admin-action" data-uc-action="edit" data-uid="${rawId}">Edit</button>
+              <button type="button" class="admin-action reject" data-uc-action="delete" data-uid="${rawId}">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      bodyHtml = `
+        <table class="admin-panel-table">
+          <thead>
+            <tr>
+              <th>User &amp; ID SQLite</th>
+              <th>Role &amp; Status</th>
+              <th>Saldo Ledger</th>
+              <th>Pengaturan Biaya</th>
+              <th>Tujuan Penggunaan</th>
+              <th>Kontrol SQLite</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    } else {
+      const cards = filtered.map((u) => {
+        const uid = esc(u.userId || u.id);
+        const rawId = esc(u.id);
+        const st = String(u.moderationStatus || 'approved').toLowerCase();
+        const role = String(u.role || 'user').toLowerCase();
+        const apiKeyShort = u.apiKey ? `${String(u.apiKey).slice(0, 13)}…${String(u.apiKey).slice(-4)}` : '-';
+        return `
+          <article class="admin-user-review-card">
+            <div class="admin-user-review-top">
+              <div>
+                <strong>${esc(u.name || '(Tanpa Nama)')} <span class="axp-uc-role-badge ${role === 'admin' ? 'admin' : ''}">${esc(role)}</span></strong>
+                <small>${esc(u.email || '-')}</small>
+                <div class="axp-uc-id-row">
+                  <code>${uid}</code>
+                  <button type="button" class="axp-uc-copy-btn" data-uc-copy="${uid}">Salin ID</button>
+                </div>
+              </div>
+              <span class="admin-review-status ${esc(st)}">${esc(st.toUpperCase())}</span>
+            </div>
+
+            <div class="axp-uc-meta-grid">
+              <div class="axp-uc-meta-box">
+                <span>Saldo Aktif (${Number(u.paidTransactions || 0).toLocaleString('id-ID')} Trx)</span>
+                <strong style="color:#1d4ed8">${formatIDR(u.availableBalance)}</strong>
+              </div>
+              <div class="axp-uc-meta-box">
+                <span>Penanggung Biaya QRIS</span>
+                <strong>${esc(u.feePayer || 'merchant') === 'customer' ? 'Pembeli' : 'Merchant'}</strong>
+              </div>
+              <div class="axp-uc-meta-box">
+                <span>Konfigurasi Biaya</span>
+                <strong>Biaya mengikuti tarif sistem</strong>
+              </div>
+              <div class="axp-uc-meta-box">
+                <span>API Key</span>
+                <strong><code>${esc(apiKeyShort)}</code></strong>
+              </div>
+            </div>
+
+            <div class="admin-user-purpose">
+              <span>Tujuan Penggunaan</span>
+              <p>${esc(u.purpose || 'Belum diisi oleh pengguna.')}</p>
+            </div>
+
+            ${u.suspensionReason ? `<p class="admin-user-reason">Alasan Suspend: ${esc(u.suspensionReason)}</p>` : ''}
+
+            <div class="admin-user-review-bottom">
+              <small>Terdaftar: ${formatDate(u.createdAt)}</small>
+              <div class="admin-user-review-actions">
+                <button type="button" class="admin-action" data-uc-action="edit" data-uid="${rawId}">Edit SQLite</button>
+                ${st !== 'approved'
+                  ? `<button type="button" class="axp-uc-btn-soft" data-uc-action="quick-approve" data-uid="${rawId}">Approve</button>`
+                  : `<button type="button" class="axp-uc-btn-soft" data-uc-action="quick-suspend" data-uid="${rawId}">Suspend</button>`
+                }
+                <button type="button" class="admin-action reject" data-uc-action="delete" data-uid="${rawId}">Hapus</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      bodyHtml = `<div class="admin-user-review-list">${cards}</div>`;
+    }
+
+    state.isRendering = true;
+    usersListHost.innerHTML = kpiHtml + toolbarHtml + bodyHtml;
+    state.isRendering = false;
+  }
+
+  const syncObserver = new MutationObserver(() => {
+    if (state.isRendering) return;
+    const hasOurToolbar = Boolean(usersListHost.querySelector('.axp-uc-toolbar'));
+    if (!hasOurToolbar && !state.loading) {
+      loadSqliteUsers(true);
+    }
+  });
+  syncObserver.observe(usersListHost, { childList: true });
+
+  usersListHost.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'axpUcSearchInput') {
+      state.search = e.target.value;
+      const caret = e.target.selectionStart;
+      renderUsersControl();
+      const nextInput = document.getElementById('axpUcSearchInput');
+      if (nextInput) {
+        nextInput.focus();
+        try { nextInput.setSelectionRange(caret, caret); } catch {}
+      }
+    }
+  });
+
+  usersListHost.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'axpUcSortSelect') {
+      state.sortBy = e.target.value;
+      renderUsersControl();
+    }
+  });
+
+  usersListHost.addEventListener('click', async (e) => {
+    const filterBtn = e.target.closest('[data-uc-filter]');
+    if (filterBtn) {
+      state.filterStatus = filterBtn.dataset.ucFilter;
+      renderUsersControl();
+      return;
+    }
+
+    const viewBtn = e.target.closest('[data-uc-view]');
+    if (viewBtn) {
+      state.viewMode = viewBtn.dataset.ucView;
+      renderUsersControl();
+      return;
+    }
+
+    const copyBtn = e.target.closest('[data-uc-copy]');
+    if (copyBtn) {
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.ucCopy);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Tersalin!';
+        setTimeout(() => { copyBtn.textContent = orig; }, 1200);
+      } catch {}
+      return;
+    }
+
+    const actionBtn = e.target.closest('[data-uc-action]');
+    if (!actionBtn) return;
+
+    const uid = actionBtn.dataset.uid;
+    const action = actionBtn.dataset.ucAction;
+    const targetUser = state.users.find((item) => String(item.id) === String(uid));
+    if (!targetUser) return;
+
+    if (action === 'edit') {
+      openEditModal(targetUser);
+    } else if (action === 'delete') {
+      openDeleteModal(targetUser);
+    } else if (action === 'quick-approve' || action === 'quick-suspend') {
+      const nextStatus = action === 'quick-approve' ? 'approved' : 'suspended';
+      let reason = '';
+      if (nextStatus === 'suspended') {
+        const reasonResult = await window.Swal.fire({
+          icon: 'warning', title: 'Alasan suspend akun',
+          input: 'textarea', inputValue: targetUser.suspensionReason || 'Ditangguhkan oleh administrator.',
+          showCancelButton: true, confirmButtonText: 'Lanjutkan', cancelButtonText: 'Batal',
+          customClass: { popup: 'axp-swal-popup', confirmButton: 'axp-swal-confirm', cancelButton: 'axp-swal-cancel' },
+          buttonsStyling: false
+        });
+        if (!reasonResult.isConfirmed) return;
+        reason = String(reasonResult.value || '').trim();
+        if (!reason) return;
+      }
+      actionBtn.disabled = true;
+      try {
+        const res = await fetch(`/api/admin/users/${encodeURIComponent(targetUser.id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ moderationStatus: nextStatus, suspensionReason: reason })
+        });
+        const data = await res.json();
+        if (!res.ok || !(data.status === true || data.ok === true)) throw new Error(data.message || 'Gagal memperbarui status user.');
+        await loadSqliteUsers(true);
+      } catch (err) {
+        window.axpSwalFire?.({ icon: 'error', title: 'Gagal memperbarui akun', text: err.message });
+      } finally {
+        actionBtn.disabled = false;
+      }
+    }
+  });
+
+  const editTabs = Array.from(document.querySelectorAll('[data-uc-tab]'));
+  const editPanes = Array.from(document.querySelectorAll('[data-uc-tab-pane]'));
+
+  function switchEditTab(tabName) {
+    state.activeEditTab = tabName;
+    editTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.ucTab === tabName));
+    editPanes.forEach((p) => { p.hidden = p.dataset.ucTabPane !== tabName; });
+  }
+
+  editTabs.forEach((btn) => {
+    btn.addEventListener('click', () => switchEditTab(btn.dataset.ucTab));
+  });
+
+  const currentLocalDateTimeValue = () => new Date(Date.now() + (7 * 60 * 60 * 1000)).toISOString().slice(0, 16);
+
+  async function openEditModal(user) {
+    state.editingUser = user;
+    switchEditTab('profile');
+    document.getElementById('axpEditModalTitle').textContent = `Edit User: ${user.name || user.email || user.id}`;
+    document.getElementById('axpEditModalSubtitle').textContent = `Primary Key SQLite: ${user.userId || user.id} · Dibuat: ${formatDate(user.createdAt)}`;
+    document.getElementById('ucEditStatusText').textContent = '';
+    document.getElementById('ucEditStatusText').classList.remove('is-error');
+
+    document.getElementById('ucEditId').value = user.userId || user.id;
+    document.getElementById('ucEditRole').value = user.role || 'user';
+    document.getElementById('ucEditName').value = user.name || '';
+    document.getElementById('ucEditEmail').value = user.email || '';
+    document.getElementById('ucEditStatus').value = user.moderationStatus || 'approved';
+    document.getElementById('ucEditPassword').value = '';
+    document.getElementById('ucEditSuspensionReason').value = user.suspensionReason || '';
+    document.getElementById('ucEditPurpose').value = user.purpose || '';
+
+    const bal = Math.max(0, Math.round(Number(user.availableBalance || 0)));
+    document.getElementById('ucEditCurrentBalance').value = formatIDR(bal);
+    window.axpSetMoneyInput ? window.axpSetMoneyInput('ucEditTargetBalance', bal) : (document.getElementById('ucEditTargetBalance').value = bal);
+    const extraTrxEl = document.getElementById('ucEditAdditionalTransactions');
+    if (extraTrxEl) extraTrxEl.value = '1';
+    const historyAtEl = document.getElementById('ucEditHistoryAt');
+    if (historyAtEl) historyAtEl.value = currentLocalDateTimeValue();
+    document.getElementById('ucEditFeePayer').value = user.feePayer === 'customer' ? 'customer' : 'merchant';
+    document.getElementById('ucEditWebhookUrl').value = user.webhookUrl || '';
+    document.getElementById('ucEditApiKey').value = user.apiKey || '';
+    document.getElementById('ucEditWebhookSecret').value = user.webhookSecret || '';
+
+    const rawDoc = user.rawDocument || user;
+    document.getElementById('ucEditRawJson').value = JSON.stringify(rawDoc, null, 2);
+
+    openModal('axpUserEditModal');
+
+    try {
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(user.id)}`, { cache: 'no-store', credentials: 'same-origin' });
+      const data = await res.json();
+      if (res.ok && data.status && data.user) {
+        state.editingUser = data.user;
+        const fresh = data.user;
+        const freshBal = Math.max(0, Math.round(Number(fresh.availableBalance || 0)));
+        document.getElementById('ucEditCurrentBalance').value = formatIDR(freshBal);
+        window.axpSetMoneyInput ? window.axpSetMoneyInput('ucEditTargetBalance', freshBal) : (document.getElementById('ucEditTargetBalance').value = freshBal);
+        document.getElementById('ucEditRawJson').value = JSON.stringify(fresh.rawDocument || fresh, null, 2);
+      }
+    } catch {}
+  }
+
+  document.querySelectorAll('[data-add-balance]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById('ucEditTargetBalance');
+      const cur = Math.max(0, window.axpParseMoney ? window.axpParseMoney(input.value) : Number(input.value || 0));
+      window.axpSetMoneyInput ? window.axpSetMoneyInput(input, cur + Number(btn.dataset.addBalance || 0)) : (input.value = cur + Number(btn.dataset.addBalance || 0));
+    });
+  });
+
+  document.querySelectorAll('[data-set-balance]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.axpSetMoneyInput ? window.axpSetMoneyInput('ucEditTargetBalance', Number(btn.dataset.setBalance || 0)) : (document.getElementById('ucEditTargetBalance').value = Number(btn.dataset.setBalance || 0));
+    });
+  });
+
+  document.querySelectorAll('[data-set-extra-trx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById('ucEditAdditionalTransactions');
+      if (input) input.value = String(Math.max(1, Math.min(100000, Math.round(Number(btn.dataset.setExtraTrx || 1)))));
+    });
+  });
+
+  document.getElementById('ucRegenApiKey')?.addEventListener('click', () => {
+    document.getElementById('ucEditApiKey').value = 'axp_live_' + randomHex(24);
+  });
+
+  document.getElementById('ucRegenWebhookSecret')?.addEventListener('click', () => {
+    document.getElementById('ucEditWebhookSecret').value = 'whsec_' + randomHex(20);
+  });
+
+  document.getElementById('ucSaveEditBtn')?.addEventListener('click', async () => {
+    const user = state.editingUser;
+    if (!user) return;
+    const statusEl = document.getElementById('ucEditStatusText');
+    const saveBtn = document.getElementById('ucSaveEditBtn');
+    statusEl.classList.remove('is-error');
+    statusEl.textContent = 'Menyimpan ke SQLite…';
+    saveBtn.disabled = true;
+
+    try {
+      if (state.activeEditTab === 'raw') {
+        let parsed;
+        try {
+          parsed = JSON.parse(document.getElementById('ucEditRawJson').value);
+        } catch (parseErr) {
+          throw new Error('Format JSON tidak valid: ' + parseErr.message);
+        }
+        const res = await fetch(`/api/admin/users/${encodeURIComponent(user.id)}/raw`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ document: parsed })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.status) throw new Error(data.message || 'Gagal menyimpan JSON SQLite.');
+      } else {
+        const payload = {
+          name: document.getElementById('ucEditName').value.trim(),
+          email: document.getElementById('ucEditEmail').value.trim().toLowerCase(),
+          role: document.getElementById('ucEditRole').value,
+          moderationStatus: document.getElementById('ucEditStatus').value,
+          suspensionReason: document.getElementById('ucEditSuspensionReason').value.trim(),
+          purpose: document.getElementById('ucEditPurpose').value.trim(),
+          newPassword: document.getElementById('ucEditPassword').value,
+          targetBalance: Math.max(0, Math.round(window.axpParseMoney ? window.axpParseMoney(document.getElementById('ucEditTargetBalance').value) : Number(document.getElementById('ucEditTargetBalance').value || 0))),
+          additionalTransactions: Math.max(1, Math.min(10000, Math.round(Number(document.getElementById('ucEditAdditionalTransactions')?.value || 1)))),
+          historyAt: (() => { const value = document.getElementById('ucEditHistoryAt')?.value; return value ? new Date(`${value}:00+07:00`).toISOString() : new Date().toISOString(); })(),
+          feePayer: document.getElementById('ucEditFeePayer').value,
+          webhookUrl: document.getElementById('ucEditWebhookUrl').value.trim(),
+          apiKey: document.getElementById('ucEditApiKey').value.trim(),
+          webhookSecret: document.getElementById('ucEditWebhookSecret').value.trim()
+        };
+
+        const res = await fetch(`/api/admin/users/${encodeURIComponent(user.id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !(data.status === true || data.ok === true)) throw new Error(data.message || 'Gagal memperbarui data user.');
+      }
+
+      statusEl.textContent = 'Berhasil disimpan ke SQLite!';
+      await loadSqliteUsers(true);
+      window.axpSwalFire?.({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: 'Perubahan user tersimpan',
+        text: 'Semua perubahan berhasil diproses.',
+        showConfirmButton: false,
+        timer: 1800
+      });
+      setTimeout(() => closeModal('axpUserEditModal'), 450);
+    } catch (err) {
+      statusEl.classList.add('is-error');
+      statusEl.textContent = err.message || 'Gagal memperbarui data user.';
+      window.axpSwalFire?.({ icon: 'error', title: 'Gagal menyimpan perubahan', text: statusEl.textContent, confirmButtonText: 'Mengerti' });
+    } finally {
+      saveBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('axpOpenCreateUserBtn')?.addEventListener('click', () => {
+    document.getElementById('ucCreateName').value = '';
+    document.getElementById('ucCreateEmail').value = '';
+    document.getElementById('ucCreatePassword').value = '';
+    document.getElementById('ucCreateRole').value = 'user';
+    document.getElementById('ucCreateStatus').value = 'approved';
+    document.getElementById('ucCreatePurpose').value = '';
+    const st = document.getElementById('ucCreateStatusText');
+    st.textContent = '';
+    st.classList.remove('is-error');
+    openModal('axpUserCreateModal');
+  });
+
+  document.getElementById('ucConfirmCreateBtn')?.addEventListener('click', async () => {
+    const statusEl = document.getElementById('ucCreateStatusText');
+    const btn = document.getElementById('ucConfirmCreateBtn');
+    statusEl.classList.remove('is-error');
+    statusEl.textContent = 'Menyimpan user baru…';
+    btn.disabled = true;
+
+    try {
+      const payload = {
+        name: document.getElementById('ucCreateName').value.trim(),
+        email: document.getElementById('ucCreateEmail').value.trim().toLowerCase(),
+        password: document.getElementById('ucCreatePassword').value,
+        role: document.getElementById('ucCreateRole').value,
+        moderationStatus: document.getElementById('ucCreateStatus').value,
+        purpose: document.getElementById('ucCreatePurpose').value.trim()
+      };
+      const res = await fetch('/api/admin/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.status) throw new Error(data.message || 'Gagal membuat user.');
+      statusEl.textContent = 'User baru berhasil ditambahkan!';
+      await loadSqliteUsers(true);
+      setTimeout(() => closeModal('axpUserCreateModal'), 450);
+    } catch (err) {
+      statusEl.classList.add('is-error');
+      statusEl.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function openDeleteModal(user) {
+    state.deletingUser = user;
+    const st = document.getElementById('ucDeleteStatusText');
+    st.textContent = '';
+    st.classList.remove('is-error');
+    document.getElementById('ucDeleteCascadeCheck').checked = true;
+    document.getElementById('axpDeleteSummaryCard').innerHTML = `
+      <small>Target Penghapusan SQLite</small>
+      <b>${esc(user.name || '(Tanpa Nama)')} (${esc(user.userId || user.id)})</b>
+      <div style="margin-top:6px;font-size:12px;color:#4f6788">
+        Email: <strong>${esc(user.email || '-')}</strong><br>
+        Saldo Aktif: <strong>${formatIDR(user.availableBalance)}</strong> · Role: <strong>${esc(user.role || 'user')}</strong>
+      </div>
+    `;
+    openModal('axpUserDeleteModal');
+  }
+
+  document.getElementById('ucConfirmDeleteBtn')?.addEventListener('click', async () => {
+    const user = state.deletingUser;
+    if (!user) return;
+    const statusEl = document.getElementById('ucDeleteStatusText');
+    const btn = document.getElementById('ucConfirmDeleteBtn');
+    const cascade = document.getElementById('ucDeleteCascadeCheck').checked;
+
+    statusEl.classList.remove('is-error');
+    statusEl.textContent = 'Menghapus dari SQLite…';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(user.id)}?cascade=${cascade ? '1' : '0'}`, {
+        method: 'DELETE',
+        credentials: 'same-origin'
+      });
+      const data = await res.json();
+      if (!res.ok || !data.status) throw new Error(data.message || 'Gagal menghapus user dari SQLite.');
+      statusEl.textContent = 'User berhasil dihapus!';
+      await loadSqliteUsers(true);
+      setTimeout(() => closeModal('axpUserDeleteModal'), 400);
+    } catch (err) {
+      statusEl.classList.add('is-error');
+      statusEl.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  refreshBtn?.addEventListener('click', () => loadSqliteUsers(false));
+  document.querySelector('.axp-nav-tab[data-target-page="pengguna"]')?.addEventListener('click', () => {
+    loadSqliteUsers(true);
+  });
+
+  loadSqliteUsers(false);
+})();
+</script>
+</body>
+</html>
