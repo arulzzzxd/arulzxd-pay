@@ -1,0 +1,31 @@
+{
+  "name": "arulzxd-pay-gateway",
+  "version": "1.4.0",
+  "description": "ArulzXD Pay — SQLite core database with MongoDB live chat",
+  "type": "module",
+  "main": "api/index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node api/index.js",
+    "dev": "node --watch api/index.js",
+    "migrate:sqlite": "node scripts/migrate-mongodb-to-sqlite.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "jsqr": "^1.4.0",
+    "mongoose": "^9.11.2",
+    "multer": "^2.4.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.34.1",
+    "better-sqlite3": "^12.10.0",
+    "archiver": "^7.0.1"
+  }
+}
